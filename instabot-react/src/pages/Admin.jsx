@@ -1,0 +1,293 @@
+import React, { useState, useEffect } from 'react'
+import Navbar from '../components/Navbar.jsx'
+import { sbGet, sbPost, sbPatch, generateKey, ADMIN_SECRET } from '../supabase.js'
+
+const PLAN_CREDITS = { starter: 650, growth: 3000, pro: 10000 }
+
+export default function Admin() {
+  const [authed, setAuthed]     = useState(() => sessionStorage.getItem('ib_admin') === '1')
+  const [password, setPassword] = useState('')
+  const [keys, setKeys]         = useState([])
+  const [usage, setUsage]       = useState([])
+  const [loading, setLoading]   = useState(false)
+  const [search, setSearch]     = useState('')
+  const [tab, setTab]           = useState('keys')
+  const [modal, setModal]       = useState(null)  // 'create' | 'credits' | null
+  const [form, setForm]         = useState({ email: '', plan: 'starter', credits: '', key: '' })
+  const [msg, setMsg]           = useState('')
+
+  useEffect(() => { if (authed) loadAll() }, [authed])
+
+  async function loadAll() {
+    setLoading(true)
+    try {
+      const k = await sbGet('license_keys', { 'order': 'created_at.desc', 'select': 'license_key,email,plan,credits_remaining,credits_total,credits_used,success_count,last_used,revoked,created_at' })
+      setKeys(k || [])
+      const u = await sbGet('usage_log', { 'order': 'created_at.desc', 'limit': '200', 'select': 'created_at,license_key,post_url,comment,status' })
+      setUsage(u || [])
+    } finally { setLoading(false) }
+  }
+
+  function login() {
+    if (password === ADMIN_SECRET) { sessionStorage.setItem('ib_admin', '1'); setAuthed(true) }
+    else setMsg('Wrong password')
+  }
+
+  async function createKey() {
+    const credits = parseInt(form.credits) || PLAN_CREDITS[form.plan] || 650
+    const key = form.key || generateKey()
+    const result = await sbPost('license_keys', {
+      license_key: key, email: form.email, plan: form.plan,
+      credits_total: credits, credits_remaining: credits,
+      credits_used: 0, success_count: 0, revoked: false,
+      created_at: new Date().toISOString()
+    })
+    if (result?.code) { setMsg('Error: ' + (result.message || 'Failed')); return }
+    setMsg(`✓ Created: ${key}`)
+    setModal(null)
+    setForm({ email: '', plan: 'starter', credits: '', key: '' })
+    loadAll()
+  }
+
+  async function addCredits() {
+    const cur = keys.find(k => k.license_key === form.key)
+    if (!cur) { setMsg('Key not found'); return }
+    const add = parseInt(form.credits)
+    if (!add) { setMsg('Enter amount'); return }
+    await sbPatch('license_keys', { 'license_key': `eq.${form.key}` }, {
+      credits_remaining: cur.credits_remaining + add,
+      credits_total: cur.credits_total + add
+    })
+    setMsg(`✓ Added ${add} credits to ${form.key}`)
+    setModal(null)
+    loadAll()
+  }
+
+  async function revokeKey(key) {
+    if (!confirm(`Revoke ${key}?`)) return
+    await sbPatch('license_keys', { 'license_key': `eq.${key}` }, { revoked: true })
+    loadAll()
+  }
+
+  function exportCSV() {
+    const rows = [['Key', 'Email', 'Plan', 'Credits Left', 'Credits Used', 'Comments', 'Last Used', 'Revoked']]
+    keys.forEach(k => rows.push([k.license_key, k.email, k.plan, k.credits_remaining, k.credits_used, k.success_count, k.last_used || '', k.revoked]))
+    const csv = rows.map(r => r.join(',')).join('\n')
+    const a = document.createElement('a')
+    a.href = 'data:text/csv,' + encodeURIComponent(csv)
+    a.download = 'instabot-keys.csv'
+    a.click()
+  }
+
+  function fmt(ts) {
+    if (!ts) return '—'
+    return new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+  }
+
+  const filteredKeys = keys.filter(k =>
+    k.license_key?.toLowerCase().includes(search.toLowerCase()) ||
+    k.email?.toLowerCase().includes(search.toLowerCase())
+  )
+
+  const totalRevenue = keys.filter(k => !k.revoked).reduce((sum, k) => {
+    const prices = { starter: 9, growth: 39, pro: 99 }
+    return sum + (prices[k.plan] || 0)
+  }, 0)
+
+  if (!authed) return (
+    <div style={{ minHeight: '100vh', background: '#080808', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 20, padding: '48px 40px', maxWidth: 400, width: '100%', textAlign: 'center' }}>
+        <div style={{ fontSize: 40, marginBottom: 20 }}>🔐</div>
+        <h2 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 26, marginBottom: 24 }}>Admin Access</h2>
+        <input type="password" placeholder="Admin password" value={password}
+          onChange={e => setPassword(e.target.value)}
+          onKeyDown={e => e.key === 'Enter' && login()}
+          style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 10, color: '#f2f2f2', padding: '13px 16px', fontSize: 14, marginBottom: 12 }}
+        />
+        {msg && <div style={{ color: '#f87171', fontSize: 12, marginBottom: 12 }}>{msg}</div>}
+        <button onClick={login} style={{
+          width: '100%', background: '#a3e635', color: '#080808', padding: '13px',
+          borderRadius: 10, fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 15, cursor: 'pointer'
+        }}>Login →</button>
+      </div>
+    </div>
+  )
+
+  return (
+    <div style={{ minHeight: '100vh', background: '#080808' }}>
+      <Navbar />
+      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '100px 24px 80px' }}>
+
+        {/* Header */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32, flexWrap: 'wrap', gap: 16 }}>
+          <h1 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 32 }}>Admin Panel</h1>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <button onClick={() => setModal('create')} style={{ background: '#a3e635', color: '#080808', padding: '10px 20px', borderRadius: 8, fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>+ Create Key</button>
+            <button onClick={() => setModal('credits')} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, fontFamily: 'DM Mono, monospace', fontSize: 13, cursor: 'pointer' }}>+ Add Credits</button>
+            <button onClick={exportCSV} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, fontFamily: 'DM Mono, monospace', fontSize: 13, cursor: 'pointer' }}>⬇ Export</button>
+          </div>
+        </div>
+
+        {/* Stats */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16, marginBottom: 32 }}>
+          {[
+            { label: 'Total Keys', value: keys.length, color: '#f2f2f2' },
+            { label: 'Active Keys', value: keys.filter(k => !k.revoked).length, color: '#a3e635' },
+            { label: 'Total Comments', value: keys.reduce((s, k) => s + (k.success_count || 0), 0).toLocaleString(), color: '#60a5fa' },
+            { label: 'Est. Revenue', value: '$' + totalRevenue, color: '#fbbf24' },
+          ].map((s, i) => (
+            <div key={i} style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 14, padding: '24px' }}>
+              <div style={{ color: '#5a5a66', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>{s.label}</div>
+              <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 32, color: s.color }}>{s.value}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Tabs */}
+        <div style={{ display: 'flex', gap: 4, marginBottom: 20, background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 10, padding: 4, width: 'fit-content' }}>
+          {[['keys', 'License Keys'], ['usage', 'Usage Log']].map(([t, label]) => (
+            <button key={t} onClick={() => setTab(t)} style={{
+              padding: '8px 20px', borderRadius: 7, border: 'none', cursor: 'pointer',
+              background: tab === t ? '#1f1f24' : 'transparent',
+              color: tab === t ? '#f2f2f2' : '#5a5a66',
+              fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 13,
+              transition: 'all 0.2s'
+            }}>{label}</button>
+          ))}
+        </div>
+
+        {/* Search */}
+        {tab === 'keys' && (
+          <input placeholder="Search by key or email..." value={search} onChange={e => setSearch(e.target.value)}
+            style={{ width: '100%', maxWidth: 400, background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 8, color: '#f2f2f2', padding: '10px 14px', fontSize: 13, marginBottom: 16 }}
+          />
+        )}
+
+        {/* Keys Table */}
+        {tab === 'keys' && (
+          <div style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 16, overflow: 'hidden' }}>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid #1f1f24' }}>
+                    {['Key', 'Email', 'Plan', 'Credits Left', 'Used', 'Comments', 'Last Used', 'Status', 'Actions'].map(h => (
+                      <th key={h} style={{ padding: '14px 16px', textAlign: 'left', color: '#5a5a66', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500, whiteSpace: 'nowrap' }}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredKeys.map((k, i) => (
+                    <tr key={i} style={{ borderBottom: '1px solid #161618', transition: 'background 0.15s' }}
+                      onMouseEnter={e => e.currentTarget.style.background = '#121214'}
+                      onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                    >
+                      <td style={{ padding: '12px 16px', color: '#a3e635', fontSize: 12, whiteSpace: 'nowrap', fontFamily: 'DM Mono, monospace' }}>{k.license_key}</td>
+                      <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.email}</td>
+                      <td style={{ padding: '12px 16px' }}>
+                        <span style={{ background: '#1f1f24', color: '#8a8a99', padding: '3px 10px', borderRadius: 6, fontSize: 11, textTransform: 'uppercase' }}>{k.plan}</span>
+                      </td>
+                      <td style={{ padding: '12px 16px', color: k.credits_remaining < 50 ? '#f87171' : '#f2f2f2', fontSize: 13, fontWeight: 600 }}>{k.credits_remaining?.toLocaleString()}</td>
+                      <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.credits_used?.toLocaleString()}</td>
+                      <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.success_count?.toLocaleString() || 0}</td>
+                      <td style={{ padding: '12px 16px', color: '#5a5a66', fontSize: 12, whiteSpace: 'nowrap' }}>{fmt(k.last_used)}</td>
+                      <td style={{ padding: '12px 16px' }}>
+                        <span style={{ background: k.revoked ? 'rgba(248,113,113,0.1)' : 'rgba(163,230,53,0.1)', color: k.revoked ? '#f87171' : '#a3e635', border: `1px solid ${k.revoked ? '#7f1d1d' : '#2d6e11'}`, padding: '3px 10px', borderRadius: 6, fontSize: 11 }}>
+                          {k.revoked ? 'revoked' : 'active'}
+                        </span>
+                      </td>
+                      <td style={{ padding: '12px 16px' }}>
+                        {!k.revoked && (
+                          <button onClick={() => revokeKey(k.license_key)} style={{ background: 'transparent', border: '1px solid #3f1010', color: '#f87171', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'DM Mono, monospace' }}>Revoke</button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {filteredKeys.length === 0 && <div style={{ padding: '48px', textAlign: 'center', color: '#5a5a66' }}>No keys found</div>}
+            </div>
+          </div>
+        )}
+
+        {/* Usage Table */}
+        {tab === 'usage' && (
+          <div style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 16, overflow: 'hidden' }}>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid #1f1f24' }}>
+                    {['Time', 'Key', 'Post', 'Comment', 'Status'].map(h => (
+                      <th key={h} style={{ padding: '14px 16px', textAlign: 'left', color: '#5a5a66', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500 }}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {usage.map((row, i) => (
+                    <tr key={i} style={{ borderBottom: '1px solid #161618' }}>
+                      <td style={{ padding: '10px 16px', color: '#5a5a66', fontSize: 12, whiteSpace: 'nowrap' }}>{fmt(row.created_at)}</td>
+                      <td style={{ padding: '10px 16px', color: '#a3e635', fontSize: 11, fontFamily: 'DM Mono, monospace' }}>{row.license_key}</td>
+                      <td style={{ padding: '10px 16px', fontSize: 12, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <a href={row.post_url} target="_blank" rel="noreferrer" style={{ color: '#60a5fa' }}>
+                          {(row.post_url||'').replace('https://www.instagram.com/','').replace(/\/$/,'')}
+                        </a>
+                      </td>
+                      <td style={{ padding: '10px 16px', color: '#f2f2f2', fontSize: 12, maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>"{row.comment}"</td>
+                      <td style={{ padding: '10px 16px' }}>
+                        <span style={{ background: row.status === 'success' ? 'rgba(163,230,53,0.1)' : 'rgba(248,113,113,0.1)', color: row.status === 'success' ? '#a3e635' : '#f87171', border: `1px solid ${row.status === 'success' ? '#2d6e11' : '#7f1d1d'}`, padding: '3px 10px', borderRadius: 6, fontSize: 11 }}>{row.status}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Message */}
+        {msg && <div style={{ marginTop: 16, color: msg.startsWith('✓') ? '#a3e635' : '#f87171', fontSize: 13 }}>{msg}</div>}
+      </div>
+
+      {/* Modals */}
+      {modal && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200, backdropFilter: 'blur(4px)' }}
+          onClick={e => { if (e.target === e.currentTarget) setModal(null) }}
+        >
+          <div style={{ background: '#0e0e0e', border: '1px solid #2e2e35', borderRadius: 16, padding: '36px', width: '100%', maxWidth: 440 }}>
+            <h3 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 22, marginBottom: 24 }}>
+              {modal === 'create' ? 'Create License Key' : 'Add Credits'}
+            </h3>
+
+            {modal === 'create' && <>
+              <input placeholder="Email *" value={form.email} onChange={e => setForm({...form, email: e.target.value})}
+                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 10 }} />
+              <select value={form.plan} onChange={e => setForm({...form, plan: e.target.value, credits: ''})}
+                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 10 }}>
+                <option value="starter">Starter (650 credits)</option>
+                <option value="growth">Growth (3,000 credits)</option>
+                <option value="pro">Pro (10,000 credits)</option>
+              </select>
+              <input placeholder={`Custom credits (default: ${PLAN_CREDITS[form.plan]})`} value={form.credits} onChange={e => setForm({...form, credits: e.target.value})}
+                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 10 }} />
+              <input placeholder="Custom key (optional — auto-generated if empty)" value={form.key} onChange={e => setForm({...form, key: e.target.value.toUpperCase()})}
+                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 20, fontFamily: 'DM Mono, monospace' }} />
+              <button onClick={createKey} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 8, fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>Create Key</button>
+            </>}
+
+            {modal === 'credits' && <>
+              <select value={form.key} onChange={e => setForm({...form, key: e.target.value})}
+                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 12, marginBottom: 10, fontFamily: 'DM Mono, monospace' }}>
+                <option value="">Select a key...</option>
+                {keys.filter(k => !k.revoked).map(k => (
+                  <option key={k.license_key} value={k.license_key}>{k.license_key} — {k.email} ({k.credits_remaining} left)</option>
+                ))}
+              </select>
+              <input type="number" placeholder="Credits to add" value={form.credits} onChange={e => setForm({...form, credits: e.target.value})}
+                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 20 }} />
+              <button onClick={addCredits} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 8, fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>Add Credits</button>
+            </>}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
