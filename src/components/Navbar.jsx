@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+  const user = JSON.parse(localStorage.getItem('ib_user') || 'null')
   const isLanding = location.pathname === '/'
 
   useEffect(() => {
@@ -15,29 +16,26 @@ export default function Navbar() {
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-      padding: '0 48px',
-      height: '64px',
+      padding: '0 48px', height: '64px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       background: scrolled ? 'rgba(8,8,8,0.92)' : 'transparent',
       backdropFilter: scrolled ? 'blur(20px)' : 'none',
       borderBottom: scrolled ? '1px solid #1f1f24' : '1px solid transparent',
       transition: 'all 0.3s ease',
     }}>
-      {/* Logo */}
       <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         <div style={{
           width: 32, height: 32, borderRadius: 8,
           background: 'linear-gradient(135deg, #a3e635, #4ade80)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 16, fontWeight: 900, color: '#080808',
-          fontFamily: 'Syne, sans-serif'
+          fontFamily: 'Barlow Condensed, sans-serif'
         }}>I</div>
-        <span style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 18, letterSpacing: '-0.5px' }}>
+        <span style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.5px' }}>
           insta<span style={{ color: '#5a5a66' }}>bot</span>
         </span>
       </Link>
 
-      {/* Nav Links */}
       {isLanding && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
           {['Features', 'Pricing', 'How it works', 'FAQ'].map(item => (
@@ -51,27 +49,30 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* CTA */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <Link to="/dashboard" style={{
-          color: '#8a8a99', fontSize: 13, padding: '8px 16px',
-          border: '1px solid #1f1f24', borderRadius: 8,
-          transition: 'all 0.2s',
-        }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' }}
-          onMouseLeave={e => { e.currentTarget.style.borderColor = '#1f1f24'; e.currentTarget.style.color = '#8a8a99' }}
-        >Dashboard</Link>
-
-        {isLanding && (
-          <a href="#pricing" style={{
-            background: '#a3e635', color: '#080808',
-            fontSize: 13, fontWeight: 600, padding: '8px 18px',
-            borderRadius: 8, fontFamily: 'Syne, sans-serif',
-            transition: 'background 0.2s',
-          }}
-            onMouseEnter={e => e.currentTarget.style.background = '#84cc16'}
-            onMouseLeave={e => e.currentTarget.style.background = '#a3e635'}
-          >Get Started →</a>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        {user ? (
+          <>
+            <Link to="/dashboard" style={{ color: '#8a8a99', fontSize: 13, padding: '8px 16px', border: '1px solid #1f1f24', borderRadius: 8, transition: 'all 0.2s' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = '#1f1f24'; e.currentTarget.style.color = '#8a8a99' }}
+            >Dashboard</Link>
+            <button onClick={() => { localStorage.removeItem('ib_token'); localStorage.removeItem('ib_user'); window.location.href = '/login' }}
+              style={{ background: 'transparent', border: '1px solid #1f1f24', color: '#5a5a66', fontSize: 13, padding: '8px 16px', borderRadius: 8, cursor: 'pointer', fontFamily: 'DM Mono, monospace', transition: 'all 0.2s' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = '#f87171'; e.currentTarget.style.color = '#f87171' }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = '#1f1f24'; e.currentTarget.style.color = '#5a5a66' }}
+            >Sign out</button>
+          </>
+        ) : (
+          <>
+            <Link to="/login" style={{ color: '#8a8a99', fontSize: 13, padding: '8px 16px', border: '1px solid #1f1f24', borderRadius: 8, transition: 'all 0.2s' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = '#1f1f24'; e.currentTarget.style.color = '#8a8a99' }}
+            >Login</Link>
+            <Link to="/signup" style={{ background: '#a3e635', color: '#080808', fontSize: 14, fontWeight: 700, padding: '8px 18px', borderRadius: 8, fontFamily: 'Barlow Condensed, sans-serif', transition: 'background 0.2s' }}
+              onMouseEnter={e => e.currentTarget.style.background = '#84cc16'}
+              onMouseLeave={e => e.currentTarget.style.background = '#a3e635'}
+            >Sign up →</Link>
+          </>
         )}
       </div>
     </nav>

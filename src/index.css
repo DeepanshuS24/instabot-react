@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -34,10 +34,11 @@ body {
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
+  overflow: visible;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -54,12 +55,10 @@ input, textarea {
   outline: none;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg2); }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
 
-/* Animations */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -91,7 +90,6 @@ input, textarea {
 .fade-up { animation: fadeUp 0.6s ease forwards; }
 .fade-in { animation: fadeIn 0.4s ease forwards; }
 
-/* Gradient text */
 .gradient-text {
   background: linear-gradient(135deg, var(--accent3) 0%, var(--accent) 50%, #4ade80 100%);
   -webkit-background-clip: text;
@@ -99,7 +97,6 @@ input, textarea {
   background-clip: text;
 }
 
-/* Glass card */
 .glass {
   background: rgba(255,255,255,0.03);
   border: 1px solid var(--border);
