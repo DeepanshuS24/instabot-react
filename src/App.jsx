@@ -4,6 +4,7 @@ import Landing from './pages/Landing.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Admin from './pages/Admin.jsx'
 import { Login, Signup } from './pages/Auth.jsx'
+import Success from './pages/Success.jsx'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Route path="/admin"     element={<Admin />} />
       <Route path="/login"     element={<Login />} />
       <Route path="/signup"    element={<Signup />} />
+      <Route path="/success"   element={<Success />} />
     </Routes>
   )
 }
