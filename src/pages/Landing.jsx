@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 
@@ -66,19 +66,27 @@ function PricingCard({ name, price, comments, features, popular }) {
         </div>
       ))}
       
-        href={`/signup?plan=${name.toLowerCase()}`}
+        href={'/signup?plan=' + name.toLowerCase()}
         style={{
           display: 'block', marginTop: 28, padding: '13px 0',
           background: popular ? '#a3e635' : 'transparent',
-          border: `1px solid ${popular ? '#a3e635' : '#2e2e35'}`,
+          border: '1px solid ' + (popular ? '#a3e635' : '#2e2e35'),
           color: popular ? '#080808' : '#f2f2f2',
           borderRadius: 10, textAlign: 'center',
           fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14,
           transition: 'all 0.2s'
         }}
-        onMouseEnter={e => { if (!popular) { e.currentTarget.style.borderColor = '#a3e635'; e.currentTarget.style.color = '#a3e635' } else { e.currentTarget.style.background = '#84cc16' } }}
-        onMouseLeave={e => { if (!popular) { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' } else { e.currentTarget.style.background = '#a3e635' } }}
-      >Get {name} →</a>
+        onMouseEnter={e => {
+          if (!popular) { e.currentTarget.style.borderColor = '#a3e635'; e.currentTarget.style.color = '#a3e635' }
+          else { e.currentTarget.style.background = '#84cc16' }
+        }}
+        onMouseLeave={e => {
+          if (!popular) { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' }
+          else { e.currentTarget.style.background = '#a3e635' }
+        }}
+      >
+        Get {name} →
+      </a>
     </div>
   )
 }
@@ -100,7 +108,7 @@ export default function Landing() {
     <div>
       <Navbar />
 
-      {/* ── HERO ── */}
+      {/* HERO */}
       <section style={{
         minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '120px 24px 80px', textAlign: 'center', position: 'relative', overflow: 'hidden'
@@ -110,7 +118,6 @@ export default function Landing() {
           backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(163,230,53,0.08) 0%, transparent 60%), linear-gradient(rgba(163,230,53,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(163,230,53,0.03) 1px, transparent 1px)',
           backgroundSize: 'cover, 60px 60px, 60px 60px',
         }} />
-
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 800, margin: '0 auto' }}>
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -148,7 +155,9 @@ export default function Landing() {
           }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#a3e635', animation: 'pulse 1.5s infinite' }} />
             <span style={{ color: '#5a5a66', fontSize: 13 }}>Posting:</span>
-            <span style={{ color: '#f2f2f2', fontSize: 13, fontWeight: 500 }} key={commentIdx}>"{comments[commentIdx]}"</span>
+            <span style={{ color: '#f2f2f2', fontSize: 13, fontWeight: 500 }} key={commentIdx}>
+              "{comments[commentIdx]}"
+            </span>
           </div>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', animation: 'fadeUp 0.7s ease 0.4s both' }}>
@@ -172,7 +181,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── STATS MARQUEE ── */}
+      {/* STATS MARQUEE */}
       <div style={{ borderTop: '1px solid #1f1f24', borderBottom: '1px solid #1f1f24', padding: '20px 0', overflow: 'hidden', background: '#0a0a0a' }}>
         <div style={{ display: 'flex', gap: 80, animation: 'marquee 20s linear infinite', whiteSpace: 'nowrap' }}>
           {[...Array(2)].map((_, outer) => (
@@ -196,7 +205,7 @@ export default function Landing() {
         </div>
       </div>
 
-      {/* ── FEATURES ── */}
+      {/* FEATURES */}
       <section id="features" style={{ padding: '100px 48px', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ color: '#a3e635', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 16 }}>Features</div>
@@ -224,7 +233,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ── */}
+      {/* HOW IT WORKS */}
       <section id="how-it-works" style={{ padding: '100px 48px', background: '#0a0a0a', borderTop: '1px solid #1f1f24', borderBottom: '1px solid #1f1f24' }}>
         <div style={{ maxWidth: 900, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 64 }}>
@@ -247,7 +256,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── PRICING ── */}
+      {/* PRICING */}
       <section id="pricing" style={{ padding: '100px 48px', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ color: '#a3e635', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 16 }}>Pricing</div>
@@ -264,7 +273,7 @@ export default function Landing() {
         </p>
       </section>
 
-      {/* ── FAQ ── */}
+      {/* FAQ */}
       <section id="faq" style={{ padding: '100px 48px', background: '#0a0a0a', borderTop: '1px solid #1f1f24' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 64 }}>
@@ -284,7 +293,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* CTA */}
       <section style={{ padding: '100px 48px', textAlign: 'center' }}>
         <div style={{ maxWidth: 600, margin: '0 auto' }}>
           <h2 style={{ fontSize: 'clamp(36px, 6vw, 64px)', marginBottom: 20 }}>
@@ -304,11 +313,9 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
+      {/* FOOTER */}
       <footer style={{ borderTop: '1px solid #1f1f24', background: '#080808' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '64px 48px 32px' }}>
-
-          {/* Top */}
           <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 48, marginBottom: 56 }}>
             <div style={{ maxWidth: 280 }}>
               <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 22, marginBottom: 14 }}>
@@ -322,7 +329,6 @@ export default function Landing() {
                 <span style={{ color: '#a3e635', fontSize: 11, fontWeight: 500 }}>Service operational</span>
               </div>
             </div>
-
             <div style={{ display: 'flex', gap: 64, flexWrap: 'wrap' }}>
               <div>
                 <div style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 20 }}>Product</div>
@@ -353,8 +359,6 @@ export default function Landing() {
               </div>
             </div>
           </div>
-
-          {/* Bottom */}
           <div style={{ height: 1, background: '#1f1f24', marginBottom: 28 }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
             <span style={{ color: '#2e2e35', fontSize: 12 }}>© 2026 InstaBot. All rights reserved.</span>
