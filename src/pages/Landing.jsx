@@ -2,30 +2,6 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 
-// ── Animated counter ──────────────────────────────────────────────────────────
-function Counter({ end, duration = 2000, suffix = '' }) {
-  const [count, setCount] = useState(0)
-  const ref = useRef(null)
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        let start = 0
-        const step = end / (duration / 16)
-        const timer = setInterval(() => {
-          start = Math.min(start + step, end)
-          setCount(Math.floor(start))
-          if (start >= end) clearInterval(timer)
-        }, 16)
-        obs.disconnect()
-      }
-    })
-    if (ref.current) obs.observe(ref.current)
-    return () => obs.disconnect()
-  }, [end, duration])
-  return <span ref={ref}>{count.toLocaleString()}{suffix}</span>
-}
-
-// ── FAQ Item ──────────────────────────────────────────────────────────────────
 function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false)
   return (
@@ -38,7 +14,7 @@ function FAQItem({ q, a }) {
         width: '100%', padding: '20px 24px',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         background: 'none', color: '#f2f2f2',
-        fontFamily: 'Syne, sans-serif', fontSize: 15, fontWeight: 700,
+        fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 15, fontWeight: 700,
         textAlign: 'left', cursor: 'pointer'
       }}>
         {q}
@@ -56,8 +32,7 @@ function FAQItem({ q, a }) {
   )
 }
 
-// ── Pricing Card ──────────────────────────────────────────────────────────────
-function PricingCard({ name, price, comments, features, accent, popular }) {
+function PricingCard({ name, price, comments, features, popular }) {
   return (
     <div style={{
       border: `1px solid ${popular ? '#a3e635' : '#1f1f24'}`,
@@ -73,15 +48,15 @@ function PricingCard({ name, price, comments, features, accent, popular }) {
         <div style={{
           position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)',
           background: '#a3e635', color: '#080808', fontSize: 11, fontWeight: 700,
-          padding: '4px 14px', borderRadius: 100, fontFamily: 'Syne, sans-serif',
+          padding: '4px 14px', borderRadius: 100, fontFamily: 'Plus Jakarta Sans, sans-serif',
           letterSpacing: '0.05em'
         }}>MOST POPULAR</div>
       )}
       <div style={{ marginBottom: 8, fontSize: 12, color: '#5a5a66', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{name}</div>
-      <div style={{ fontFamily: 'Syne, sans-serif', fontSize: 48, fontWeight: 900, marginBottom: 4 }}>
+      <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 48, fontWeight: 900, marginBottom: 4 }}>
         ${price}<span style={{ fontSize: 18, color: '#5a5a66', fontWeight: 400 }}> one-time</span>
       </div>
-      <div style={{ color: '#a3e635', fontSize: 13, marginBottom: 24, fontWeight: 500 }}>
+      <div style={{ color: '#a3e635', fontSize: 13, marginBottom: 24, fontWeight: 600 }}>
         {comments.toLocaleString()} comments
       </div>
       <div style={{ height: 1, background: '#1f1f24', marginBottom: 24 }} />
@@ -90,15 +65,17 @@ function PricingCard({ name, price, comments, features, accent, popular }) {
           <span style={{ color: '#a3e635', flexShrink: 0 }}>✓</span> {f}
         </div>
       ))}
-      <a href="mailto:contact@instabot.com" style={{
-        display: 'block', marginTop: 28, padding: '13px 0',
-        background: popular ? '#a3e635' : 'transparent',
-        border: `1px solid ${popular ? '#a3e635' : '#2e2e35'}`,
-        color: popular ? '#080808' : '#f2f2f2',
-        borderRadius: 10, textAlign: 'center',
-        fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 14,
-        transition: 'all 0.2s'
-      }}
+      
+        href={`/signup?plan=${name.toLowerCase()}`}
+        style={{
+          display: 'block', marginTop: 28, padding: '13px 0',
+          background: popular ? '#a3e635' : 'transparent',
+          border: `1px solid ${popular ? '#a3e635' : '#2e2e35'}`,
+          color: popular ? '#080808' : '#f2f2f2',
+          borderRadius: 10, textAlign: 'center',
+          fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14,
+          transition: 'all 0.2s'
+        }}
         onMouseEnter={e => { if (!popular) { e.currentTarget.style.borderColor = '#a3e635'; e.currentTarget.style.color = '#a3e635' } else { e.currentTarget.style.background = '#84cc16' } }}
         onMouseLeave={e => { if (!popular) { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' } else { e.currentTarget.style.background = '#a3e635' } }}
       >Get {name} →</a>
@@ -128,7 +105,6 @@ export default function Landing() {
         minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '120px 24px 80px', textAlign: 'center', position: 'relative', overflow: 'hidden'
       }}>
-        {/* BG grid */}
         <div style={{
           position: 'absolute', inset: 0, zIndex: 0,
           backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(163,230,53,0.08) 0%, transparent 60%), linear-gradient(rgba(163,230,53,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(163,230,53,0.03) 1px, transparent 1px)',
@@ -147,8 +123,10 @@ export default function Landing() {
           </div>
 
           <h1 style={{
-            fontSize: 'clamp(48px, 8vw, 96px)', fontFamily: 'Syne, sans-serif',
-            fontWeight: 900, marginBottom: 24, lineHeight: 1,
+            fontSize: 'clamp(48px, 8vw, 96px)',
+            fontFamily: 'Plus Jakarta Sans, sans-serif',
+            fontWeight: 900, marginBottom: 24, lineHeight: 1.05,
+            overflow: 'visible', paddingBottom: 8,
             animation: 'fadeUp 0.7s ease 0.1s both'
           }}>
             Automate your<br />
@@ -162,7 +140,6 @@ export default function Landing() {
             Post rotating comments on hundreds of Instagram posts automatically. Grow your reach while you sleep.
           </p>
 
-          {/* Live comment preview */}
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 12,
             background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 12,
@@ -171,16 +148,13 @@ export default function Landing() {
           }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#a3e635', animation: 'pulse 1.5s infinite' }} />
             <span style={{ color: '#5a5a66', fontSize: 13 }}>Posting:</span>
-            <span style={{
-              color: '#f2f2f2', fontSize: 13, fontWeight: 500,
-              animation: 'fadeIn 0.3s ease', key: commentIdx
-            }} key={commentIdx}>"{comments[commentIdx]}"</span>
+            <span style={{ color: '#f2f2f2', fontSize: 13, fontWeight: 500 }} key={commentIdx}>"{comments[commentIdx]}"</span>
           </div>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', animation: 'fadeUp 0.7s ease 0.4s both' }}>
             <a href="#pricing" style={{
               background: '#a3e635', color: '#080808', padding: '14px 32px',
-              borderRadius: 10, fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 15,
+              borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 15,
               transition: 'all 0.2s', display: 'inline-block'
             }}
               onMouseEnter={e => { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.transform = 'translateY(-2px)' }}
@@ -188,7 +162,7 @@ export default function Landing() {
             >Start for $9 →</a>
             <Link to="/dashboard" style={{
               color: '#8a8a99', padding: '14px 32px', border: '1px solid #1f1f24',
-              borderRadius: 10, fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 15,
+              borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 15,
               transition: 'all 0.2s', display: 'inline-block'
             }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' }}
@@ -212,7 +186,7 @@ export default function Landing() {
                 ['100%', 'Safe & Secure'],
               ].map(([val, label]) => (
                 <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                  <span style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 20, color: '#a3e635' }}>{val}</span>
+                  <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 900, fontSize: 20, color: '#a3e635' }}>{val}</span>
                   <span style={{ color: '#5a5a66', fontSize: 13 }}>{label}</span>
                   <span style={{ color: '#1f1f24' }}>·</span>
                 </div>
@@ -229,7 +203,6 @@ export default function Landing() {
           <h2 style={{ fontSize: 'clamp(32px, 5vw, 52px)', marginBottom: 16 }}>Everything you need to<br />grow on Instagram</h2>
           <p style={{ color: '#8a8a99', fontSize: 15, maxWidth: 460, margin: '0 auto' }}>Built for creators, agencies, and brands who want real engagement at scale.</p>
         </div>
-
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
           {[
             { icon: '⚡', title: 'Lightning Fast', desc: 'Posts comments in under a second per post. Process hundreds of posts in minutes with smart rate limiting.' },
@@ -239,16 +212,12 @@ export default function Landing() {
             { icon: '📊', title: 'Full Analytics', desc: 'Track every comment — success, failures, timestamps. Export to CSV anytime.' },
             { icon: '⏰', title: 'Smart Scheduling', desc: 'Schedule runs at specific times every day. Set it once, let it run forever.' },
           ].map((f, i) => (
-            <div key={i} style={{
-              padding: '28px', borderRadius: 14,
-              border: '1px solid #1f1f24', background: '#0e0e0e',
-              transition: 'all 0.3s ease',
-            }}
+            <div key={i} style={{ padding: '28px', borderRadius: 14, border: '1px solid #1f1f24', background: '#0e0e0e', transition: 'all 0.3s ease' }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.background = '#121214'; e.currentTarget.style.transform = 'translateY(-2px)' }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = '#1f1f24'; e.currentTarget.style.background = '#0e0e0e'; e.currentTarget.style.transform = 'none' }}
             >
               <div style={{ fontSize: 28, marginBottom: 14 }}>{f.icon}</div>
-              <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 17, marginBottom: 10 }}>{f.title}</div>
+              <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 17, marginBottom: 10 }}>{f.title}</div>
               <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.7 }}>{f.desc}</div>
             </div>
           ))}
@@ -262,19 +231,15 @@ export default function Landing() {
             <div style={{ color: '#a3e635', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 16 }}>How it works</div>
             <h2 style={{ fontSize: 'clamp(32px, 5vw, 52px)' }}>Up and running in<br />3 simple steps</h2>
           </div>
-
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 32 }}>
             {[
               { step: '01', title: 'Install the Extension', desc: 'Download InstaBot from our website and add it to Chrome. Takes under a minute.' },
               { step: '02', title: 'Add Posts & Comments', desc: 'Browse Instagram, add posts to your queue. Write your comment variants — we\'ll rotate them.' },
               { step: '03', title: 'Hit Run & Relax', desc: 'Click Run and watch comments get posted automatically. Check your History tab for results.' },
             ].map((s, i) => (
-              <div key={i} style={{ position: 'relative' }}>
-                <div style={{
-                  fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 72,
-                  color: '#1f1f24', marginBottom: -16, lineHeight: 1
-                }}>{s.step}</div>
-                <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 12 }}>{s.title}</div>
+              <div key={i}>
+                <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 900, fontSize: 72, color: '#1f1f24', marginBottom: -16, lineHeight: 1 }}>{s.step}</div>
+                <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 12 }}>{s.title}</div>
                 <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.8 }}>{s.desc}</div>
               </div>
             ))}
@@ -289,22 +254,11 @@ export default function Landing() {
           <h2 style={{ fontSize: 'clamp(32px, 5vw, 52px)', marginBottom: 16 }}>Simple, one-time pricing</h2>
           <p style={{ color: '#8a8a99', fontSize: 15 }}>Buy credits once, use them whenever. No subscriptions, no surprises.</p>
         </div>
-
         <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <PricingCard
-            name="Starter" price={9} comments={650}
-            features={['650 comments', 'All features included', 'History & analytics', 'Email support', '~$0.014 per comment']}
-          />
-          <PricingCard
-            name="Growth" price={39} comments={3000} popular={true}
-            features={['3,000 comments', 'All features included', 'History & analytics', 'Priority support', '~$0.013 per comment']}
-          />
-          <PricingCard
-            name="Pro" price={99} comments={10000}
-            features={['10,000 comments', 'All features included', 'History & analytics', 'Dedicated support', '~$0.010 per comment']}
-          />
+          <PricingCard name="Starter" price={9} comments={650} features={['650 comments', 'All features included', 'History & analytics', 'Email support', '~$0.014 per comment']} />
+          <PricingCard name="Growth" price={39} comments={3000} popular={true} features={['3,000 comments', 'All features included', 'History & analytics', 'Priority support', '~$0.013 per comment']} />
+          <PricingCard name="Pro" price={99} comments={10000} features={['10,000 comments', 'All features included', 'History & analytics', 'Dedicated support', '~$0.010 per comment']} />
         </div>
-
         <p style={{ textAlign: 'center', color: '#5a5a66', fontSize: 12, marginTop: 32 }}>
           After purchase, you'll receive a license key via email. Paste it in the extension Settings tab.
         </p>
@@ -341,7 +295,7 @@ export default function Landing() {
           </p>
           <a href="#pricing" style={{
             background: '#a3e635', color: '#080808', padding: '16px 40px',
-            borderRadius: 12, fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 16,
+            borderRadius: 12, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 16,
             display: 'inline-block', transition: 'all 0.2s'
           }}
             onMouseEnter={e => { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 20px 60px rgba(163,230,53,0.25)' }}
@@ -351,20 +305,73 @@ export default function Landing() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ borderTop: '1px solid #1f1f24', padding: '40px 48px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20 }}>
-        <span style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 16 }}>
-          insta<span style={{ color: '#5a5a66' }}>bot</span>
-        </span>
-        <div style={{ display: 'flex', gap: 32 }}>
-          {[['/', 'Home'], ['/dashboard', 'Dashboard'], ['mailto:contact@instabot.com', 'Contact']].map(([href, label]) => (
-            <a key={label} href={href} style={{ color: '#5a5a66', fontSize: 13, transition: 'color 0.2s' }}
-              onMouseEnter={e => e.target.style.color = '#f2f2f2'}
-              onMouseLeave={e => e.target.style.color = '#5a5a66'}
-            >{label}</a>
-          ))}
+      <footer style={{ borderTop: '1px solid #1f1f24', background: '#080808' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '64px 48px 32px' }}>
+
+          {/* Top */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 48, marginBottom: 56 }}>
+            <div style={{ maxWidth: 280 }}>
+              <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 22, marginBottom: 14 }}>
+                insta<span style={{ color: '#5a5a66' }}>bot</span>
+              </div>
+              <p style={{ color: '#5a5a66', fontSize: 13, lineHeight: 1.8, marginBottom: 20 }}>
+                Automate your Instagram growth with rotating comments. Built for creators, agencies, and brands.
+              </p>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(163,230,53,0.08)', border: '1px solid rgba(163,230,53,0.15)', borderRadius: 100, padding: '6px 14px' }}>
+                <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#a3e635', animation: 'pulse 2s infinite' }} />
+                <span style={{ color: '#a3e635', fontSize: 11, fontWeight: 500 }}>Service operational</span>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: 64, flexWrap: 'wrap' }}>
+              <div>
+                <div style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 20 }}>Product</div>
+                {[['#features', 'Features'], ['#pricing', 'Pricing'], ['#how-it-works', 'How it works'], ['#faq', 'FAQ']].map(([href, label]) => (
+                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s' }}
+                    onMouseEnter={e => e.target.style.color = '#f2f2f2'}
+                    onMouseLeave={e => e.target.style.color = '#5a5a66'}
+                  >{label}</a>
+                ))}
+              </div>
+              <div>
+                <div style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 20 }}>Account</div>
+                {[['/login', 'Login'], ['/signup', 'Create account'], ['/dashboard', 'My dashboard']].map(([href, label]) => (
+                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s' }}
+                    onMouseEnter={e => e.target.style.color = '#f2f2f2'}
+                    onMouseLeave={e => e.target.style.color = '#5a5a66'}
+                  >{label}</a>
+                ))}
+              </div>
+              <div>
+                <div style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 20 }}>Support</div>
+                {[['mailto:contact@instabot.com', 'Contact us'], ['mailto:contact@instabot.com', 'Report an issue'], ['#faq', 'Help & FAQ']].map(([href, label]) => (
+                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s' }}
+                    onMouseEnter={e => e.target.style.color = '#f2f2f2'}
+                    onMouseLeave={e => e.target.style.color = '#5a5a66'}
+                  >{label}</a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom */}
+          <div style={{ height: 1, background: '#1f1f24', marginBottom: 28 }} />
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+            <span style={{ color: '#2e2e35', fontSize: 12 }}>© 2026 InstaBot. All rights reserved.</span>
+            <div style={{ display: 'flex', gap: 24 }}>
+              <a href="#" style={{ color: '#2e2e35', fontSize: 12, transition: 'color 0.2s' }}
+                onMouseEnter={e => e.target.style.color = '#5a5a66'}
+                onMouseLeave={e => e.target.style.color = '#2e2e35'}
+              >Privacy Policy</a>
+              <a href="#" style={{ color: '#2e2e35', fontSize: 12, transition: 'color 0.2s' }}
+                onMouseEnter={e => e.target.style.color = '#5a5a66'}
+                onMouseLeave={e => e.target.style.color = '#2e2e35'}
+              >Terms of Service</a>
+            </div>
+          </div>
         </div>
-        <span style={{ color: '#2e2e35', fontSize: 12 }}>© 2026 InstaBot. All rights reserved.</span>
       </footer>
+
     </div>
   )
 }
