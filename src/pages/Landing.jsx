@@ -65,7 +65,7 @@ function PricingCard({ name, price, comments, features, popular }) {
           <span style={{ color: '#a3e635', flexShrink: 0 }}>✓</span> {f}
         </div>
       ))}
-      
+      <a
         href={'/signup?plan=' + name.toLowerCase()}
         style={{
           display: 'block', marginTop: 28, padding: '13px 0',
@@ -74,7 +74,7 @@ function PricingCard({ name, price, comments, features, popular }) {
           color: popular ? '#080808' : '#f2f2f2',
           borderRadius: 10, textAlign: 'center',
           fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14,
-          transition: 'all 0.2s'
+          transition: 'all 0.2s', textDecoration: 'none'
         }}
         onMouseEnter={e => {
           if (!popular) { e.currentTarget.style.borderColor = '#a3e635'; e.currentTarget.style.color = '#a3e635' }
@@ -164,7 +164,7 @@ export default function Landing() {
             <a href="#pricing" style={{
               background: '#a3e635', color: '#080808', padding: '14px 32px',
               borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 15,
-              transition: 'all 0.2s', display: 'inline-block'
+              transition: 'all 0.2s', display: 'inline-block', textDecoration: 'none'
             }}
               onMouseEnter={e => { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.transform = 'translateY(-2px)' }}
               onMouseLeave={e => { e.currentTarget.style.background = '#a3e635'; e.currentTarget.style.transform = 'none' }}
@@ -172,7 +172,7 @@ export default function Landing() {
             <Link to="/dashboard" style={{
               color: '#8a8a99', padding: '14px 32px', border: '1px solid #1f1f24',
               borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 15,
-              transition: 'all 0.2s', display: 'inline-block'
+              transition: 'all 0.2s', display: 'inline-block', textDecoration: 'none'
             }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = '#1f1f24'; e.currentTarget.style.color = '#8a8a99' }}
@@ -217,7 +217,7 @@ export default function Landing() {
             { icon: '⚡', title: 'Lightning Fast', desc: 'Posts comments in under a second per post. Process hundreds of posts in minutes with smart rate limiting.' },
             { icon: '🔄', title: 'Rotating Comments', desc: 'Add dozens of comment variants. InstaBot rotates them automatically so they never look spammy.' },
             { icon: '🎯', title: 'Precise Targeting', desc: 'Add any post or reel to your queue via URL, right-click, or from your Instagram feed.' },
-            { icon: '🛡️', title: 'Safe & Undetected', desc: 'Human-like delays and jitter between comments. Uses Instagram\'s official mobile API.' },
+            { icon: '🛡️', title: 'Safe & Undetected', desc: "Human-like delays and jitter between comments. Uses Instagram's official mobile API." },
             { icon: '📊', title: 'Full Analytics', desc: 'Track every comment — success, failures, timestamps. Export to CSV anytime.' },
             { icon: '⏰', title: 'Smart Scheduling', desc: 'Schedule runs at specific times every day. Set it once, let it run forever.' },
           ].map((f, i) => (
@@ -243,7 +243,7 @@ export default function Landing() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 32 }}>
             {[
               { step: '01', title: 'Install the Extension', desc: 'Download InstaBot from our website and add it to Chrome. Takes under a minute.' },
-              { step: '02', title: 'Add Posts & Comments', desc: 'Browse Instagram, add posts to your queue. Write your comment variants — we\'ll rotate them.' },
+              { step: '02', title: 'Add Posts & Comments', desc: "Browse Instagram, add posts to your queue. Write your comment variants — we'll rotate them." },
               { step: '03', title: 'Hit Run & Relax', desc: 'Click Run and watch comments get posted automatically. Check your History tab for results.' },
             ].map((s, i) => (
               <div key={i}>
@@ -282,12 +282,12 @@ export default function Landing() {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {[
-              { q: 'Is InstaBot safe to use?', a: 'InstaBot uses Instagram\'s official mobile API with human-like delays between actions. We recommend keeping delay at 15+ seconds between comments to stay safe. Use responsibly.' },
+              { q: 'Is InstaBot safe to use?', a: "InstaBot uses Instagram's official mobile API with human-like delays between actions. We recommend keeping delay at 15+ seconds between comments to stay safe. Use responsibly." },
               { q: 'How do credits work?', a: '1 credit = 1 successfully posted comment. Credits never expire. You only pay once and use them whenever you want.' },
               { q: 'What happens when I run out of credits?', a: 'The extension will notify you when your balance is low. You can purchase more credits anytime from this page.' },
               { q: 'Do I need to keep Chrome open while running?', a: 'Yes, the extension runs in your Chrome browser. Keep the Instagram tab open for best results. You can schedule runs for convenient times.' },
               { q: 'Can I use this on multiple Instagram accounts?', a: 'Each license key is tied to one Instagram session. For multiple accounts, purchase separate credit packages.' },
-              { q: 'How do I get my license key after purchase?', a: 'After payment, email us at contact@instabot.com with your order confirmation. We\'ll send your key within 24 hours.' },
+              { q: 'How do I get my license key after purchase?', a: "After payment, email us at contact@instabot.com with your order confirmation. We'll send your key within 24 hours." },
             ].map((item, i) => <FAQItem key={i} {...item} />)}
           </div>
         </div>
@@ -305,7 +305,7 @@ export default function Landing() {
           <a href="#pricing" style={{
             background: '#a3e635', color: '#080808', padding: '16px 40px',
             borderRadius: 12, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 16,
-            display: 'inline-block', transition: 'all 0.2s'
+            display: 'inline-block', transition: 'all 0.2s', textDecoration: 'none'
           }}
             onMouseEnter={e => { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 20px 60px rgba(163,230,53,0.25)' }}
             onMouseLeave={e => { e.currentTarget.style.background = '#a3e635'; e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none' }}
@@ -333,7 +333,7 @@ export default function Landing() {
               <div>
                 <div style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 20 }}>Product</div>
                 {[['#features', 'Features'], ['#pricing', 'Pricing'], ['#how-it-works', 'How it works'], ['#faq', 'FAQ']].map(([href, label]) => (
-                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s' }}
+                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s', textDecoration: 'none' }}
                     onMouseEnter={e => e.target.style.color = '#f2f2f2'}
                     onMouseLeave={e => e.target.style.color = '#5a5a66'}
                   >{label}</a>
@@ -341,8 +341,8 @@ export default function Landing() {
               </div>
               <div>
                 <div style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 20 }}>Account</div>
-                {[['/login', 'Login'], ['/signup', 'Create account'], ['/dashboard', 'My dashboard']].map(([href, label]) => (
-                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s' }}
+                {[['/dashboard', 'My dashboard'], ['#pricing', 'Buy credits']].map(([href, label]) => (
+                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s', textDecoration: 'none' }}
                     onMouseEnter={e => e.target.style.color = '#f2f2f2'}
                     onMouseLeave={e => e.target.style.color = '#5a5a66'}
                   >{label}</a>
@@ -351,7 +351,7 @@ export default function Landing() {
               <div>
                 <div style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 20 }}>Support</div>
                 {[['mailto:contact@instabot.com', 'Contact us'], ['mailto:contact@instabot.com', 'Report an issue'], ['#faq', 'Help & FAQ']].map(([href, label]) => (
-                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s' }}
+                  <a key={label} href={href} style={{ display: 'block', color: '#5a5a66', fontSize: 13, marginBottom: 12, transition: 'color 0.2s', textDecoration: 'none' }}
                     onMouseEnter={e => e.target.style.color = '#f2f2f2'}
                     onMouseLeave={e => e.target.style.color = '#5a5a66'}
                   >{label}</a>
@@ -363,11 +363,11 @@ export default function Landing() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
             <span style={{ color: '#2e2e35', fontSize: 12 }}>© 2026 InstaBot. All rights reserved.</span>
             <div style={{ display: 'flex', gap: 24 }}>
-              <a href="#" style={{ color: '#2e2e35', fontSize: 12, transition: 'color 0.2s' }}
+              <a href="#" style={{ color: '#2e2e35', fontSize: 12, transition: 'color 0.2s', textDecoration: 'none' }}
                 onMouseEnter={e => e.target.style.color = '#5a5a66'}
                 onMouseLeave={e => e.target.style.color = '#2e2e35'}
               >Privacy Policy</a>
-              <a href="#" style={{ color: '#2e2e35', fontSize: 12, transition: 'color 0.2s' }}
+              <a href="#" style={{ color: '#2e2e35', fontSize: 12, transition: 'color 0.2s', textDecoration: 'none' }}
                 onMouseEnter={e => e.target.style.color = '#5a5a66'}
                 onMouseLeave={e => e.target.style.color = '#2e2e35'}
               >Terms of Service</a>
