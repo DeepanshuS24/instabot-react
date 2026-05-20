@@ -6,7 +6,8 @@ function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false)
   return (
     <div style={{
-      border: '1px solid', borderColor: open ? '#2e2e35' : '#1f1f24',
+      border: '1px solid',
+      borderColor: open ? '#2e2e35' : '#1f1f24',
       borderRadius: 12, overflow: 'hidden', transition: 'border-color 0.2s',
       background: open ? '#0e0e0e' : 'transparent'
     }}>
@@ -14,18 +15,29 @@ function FAQItem({ q, a }) {
         width: '100%', padding: '20px 24px',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         background: 'none', color: '#f2f2f2',
-        fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 15, fontWeight: 700,
-        textAlign: 'left', cursor: 'pointer'
+        fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 15, fontWeight: 600,
+        textAlign: 'left', cursor: 'pointer', gap: 16
       }}>
-        {q}
-        <span style={{
-          color: '#a3e635', fontSize: 20, flexShrink: 0, marginLeft: 16,
-          transform: open ? 'rotate(45deg)' : 'none', transition: 'transform 0.3s'
-        }}>+</span>
+        <span>{q}</span>
+        <svg
+          width="18" height="18" viewBox="0 0 18 18" fill="none"
+          style={{
+            flexShrink: 0,
+            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+            transition: 'transform 0.3s ease',
+            color: '#a3e635'
+          }}
+        >
+          <path d="M4 6.5L9 11.5L14 6.5" stroke="#a3e635" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
       </button>
       {open && (
-        <div style={{ padding: '0 24px 20px', color: '#8a8a99', lineHeight: 1.8, fontSize: 13 }}>
-          {a}
+        <div style={{
+          padding: '0 24px 22px',
+          color: '#8a8a99', lineHeight: 1.8, fontSize: 14,
+          borderTop: '1px solid #1f1f24'
+        }}>
+          <div style={{ paddingTop: 16 }}>{a}</div>
         </div>
       )}
     </div>
