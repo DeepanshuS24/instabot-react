@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import { useAuth } from '../useAuth.js'
-import { sbGet, validateKeyFormat } from '../supabase.js'
+import { sbGet } from '../supabase.js'
 
 function StatCard({ label, value, color }) {
   return (
@@ -41,7 +41,7 @@ function CreditRing({ used, total }) {
           <div style={{ height: '100%', width: `${pct * 100}%`, background: color, borderRadius: 2 }} />
         </div>
         {remaining < 100 && (
-          <Link to="/#pricing" style={{ display: 'inline-block', marginTop: 16, padding: '8px 18px', background: '#a3e635', color: '#080808', borderRadius: 8, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 13 }}>Buy more credits →</Link>
+          <a href="/#pricing" style={{ display: 'inline-block', marginTop: 16, padding: '8px 18px', background: '#a3e635', color: '#080808', borderRadius: 8, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 13, textDecoration: 'none' }}>Buy more credits</a>
         )}
       </div>
     </div>
@@ -88,7 +88,8 @@ export default function Dashboard() {
 
   function handleSubmit() {
     const k = inputKey.trim().toUpperCase()
-    if (!validateKeyFormat(k)) { setError('Invalid key format. Should be IBK-XXXX-XXXX-XXXX'); return }
+    if (!k.startsWith('IBK-') || k.length < 10) { setError('Invalid key. Should start with IBK-'); return }
+    setError('')
     localStorage.setItem('ib_license_key', k)
     setKey(k)
   }
@@ -125,6 +126,7 @@ export default function Dashboard() {
 
         {!key ? (
           <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+            {/* Enter key */}
             <div style={{ flex: 1, minWidth: 260, background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 16, padding: '32px' }}>
               <div style={{ fontSize: 32, marginBottom: 16 }}>🔑</div>
               <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10 }}>Enter your license key</h3>
@@ -133,35 +135,39 @@ export default function Dashboard() {
                 placeholder="IBK-XXXX-XXXX-XXXX"
                 value={inputKey}
                 onChange={e => {
-                  const raw = e.target.value.replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 16)
-                  const parts = raw.match(/.{1,4}/g) || []
-                  setInputKey(parts.join('-'))
+                  const val = e.target.value.toUpperCase().trim()
+                  setInputKey(val)
                 }}
                 onKeyDown={e => e.key === 'Enter' && handleSubmit()}
                 style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 10, color: '#f2f2f2', padding: '12px 14px', fontSize: 14, letterSpacing: '0.1em', textAlign: 'center', marginBottom: 12, fontFamily: 'DM Mono, monospace' }}
               />
               {error && <div style={{ color: '#f87171', fontSize: 12, marginBottom: 12 }}>{error}</div>}
-              <button onClick={handleSubmit} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '12px', borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14, cursor: 'pointer', border: 'none' }}>Activate Key →</button>
+              <button onClick={handleSubmit} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '12px', borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14, cursor: 'pointer', border: 'none' }}>Activate Key</button>
             </div>
+
+            {/* No key yet */}
             <div style={{ flex: 1, minWidth: 260, background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 16, padding: '32px' }}>
               <div style={{ fontSize: 32, marginBottom: 16 }}>🚀</div>
               <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10 }}>Don't have a key yet?</h3>
-              <p style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.7, marginBottom: 20 }}>Purchase a plan to get your license key. After payment, you'll receive your key via email.</p>
-              <a href="/#pricing" style={{ display: 'block', border: '1px solid #2e2e35', color: '#f2f2f2', padding: '12px', borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14, textAlign: 'center', transition: 'all 0.2s' }}
+              <p style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.7, marginBottom: 20 }}>Purchase a plan to get your license key. After payment, you will receive your key via email.</p>
+              <a href="/#pricing" style={{ display: 'block', border: '1px solid #2e2e35', color: '#f2f2f2', padding: '12px', borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14, textAlign: 'center', transition: 'all 0.2s', textDecoration: 'none' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = '#a3e635'; e.currentTarget.style.color = '#a3e635' }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' }}
-              >View pricing →</a>
+              >View pricing</a>
             </div>
           </div>
+
         ) : loading ? (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '80px 0' }}>
             <div style={{ width: 32, height: 32, border: '3px solid #1f1f24', borderTopColor: '#a3e635', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
           </div>
+
         ) : error ? (
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
             <div style={{ color: '#f87171', fontSize: 15, marginBottom: 20 }}>{error}</div>
             <button onClick={() => { setKey(''); localStorage.removeItem('ib_license_key'); setError('') }} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, cursor: 'pointer', fontFamily: 'DM Mono, monospace' }}>Try another key</button>
           </div>
+
         ) : data && (
           <>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
