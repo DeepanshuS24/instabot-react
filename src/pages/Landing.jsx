@@ -37,9 +37,9 @@ function FAQItem({ q, a }) {
 }
 
 var DODO_LINKS = {
-  starter: 'https://checkout.dodopayments.com/buy/pdt_0NfGSMDhAo4sgYSdCoZWN?redirect_url=https://instabot-react.vercel.app/success',
-  growth:  'https://checkout.dodopayments.com/buy/pdt_0NfGWDDQWOBZ9k25c5ak8?redirect_url=https://instabot-react.vercel.app/success',
-  pro:     'https://checkout.dodopayments.com/buy/pdt_0NfGWVtMvoqOkpDaEpJpq?redirect_url=https://instabot-react.vercel.app/success',
+  starter: 'https://test.checkout.dodopayments.com/buy/pdt_0NfGSMDhAo4sgYSdCoZWN?quantity=1&redirect_url=https://instabot-react.vercel.app%2Fsuccess',
+  growth:  'https://test.checkout.dodopayments.com/buy/pdt_0NfGWDDQWOBZ9k25c5ak8?quantity=1&redirect_url=https://instabot-react.vercel.app%2Fsuccess',
+  pro:     'https://test.checkout.dodopayments.com/buy/pdt_0NfGWVtMvoqOkpDaEpJpq?quantity=1&redirect_url=https://instabot-react.vercel.app%2Fsuccess',
 }
 
 function PricingCard({ name, price, comments, features, popular }) {
