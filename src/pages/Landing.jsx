@@ -11,7 +11,7 @@ function FAQItem({ q, a }) {
       borderRadius: 12, overflow: 'hidden', transition: 'border-color 0.2s',
       background: open ? '#0e0e0e' : 'transparent'
     }}>
-      <button onClick={() => setOpen(!open)} style={{
+      <button onClick={function() { setOpen(!open) }} style={{
         width: '100%', padding: '20px 24px',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         background: 'none', color: '#f2f2f2',
@@ -19,23 +19,16 @@ function FAQItem({ q, a }) {
         textAlign: 'left', cursor: 'pointer', gap: 16
       }}>
         <span>{q}</span>
-        <svg
-          width="18" height="18" viewBox="0 0 18 18" fill="none"
-          style={{
-            flexShrink: 0,
-            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.3s ease'
-          }}
-        >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{
+          flexShrink: 0,
+          transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+          transition: 'transform 0.3s ease'
+        }}>
           <path d="M4 6.5L9 11.5L14 6.5" stroke="#a3e635" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
       {open && (
-        <div style={{
-          padding: '0 24px 22px',
-          color: '#8a8a99', lineHeight: 1.8, fontSize: 14,
-          borderTop: '1px solid #1f1f24'
-        }}>
+        <div style={{ padding: '0 24px 22px', color: '#8a8a99', lineHeight: 1.8, fontSize: 14, borderTop: '1px solid #1f1f24' }}>
           <div style={{ paddingTop: 16 }}>{a}</div>
         </div>
       )}
@@ -57,13 +50,12 @@ function PricingCard({ name, price, comments, features, popular }) {
   var btnBg = popular ? '#a3e635' : 'transparent'
   var btnBorder = popular ? '#a3e635' : '#2e2e35'
   var btnColor = popular ? '#080808' : '#f2f2f2'
+  var btnLabel = 'Get ' + name + ' \u2192'
 
   return (
     <div style={{
-      border: '1px solid ' + borderCol,
-      borderRadius: 16, padding: '32px',
-      background: bgCol,
-      position: 'relative', flex: 1, minWidth: 260,
+      border: '1px solid ' + borderCol, borderRadius: 16, padding: '32px',
+      background: bgCol, position: 'relative', flex: 1, minWidth: 260,
       transition: 'transform 0.2s, box-shadow 0.2s',
     }}
       onMouseEnter={function(e) { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 20px 60px rgba(163,230,53,0.08)' }}
@@ -92,17 +84,13 @@ function PricingCard({ name, price, comments, features, popular }) {
           </div>
         )
       })}
-      
-        href={payLink}
-        style={{
-          display: 'block', marginTop: 28, padding: '13px 0',
-          background: btnBg,
-          border: '1px solid ' + btnBorder,
-          color: btnColor,
-          borderRadius: 10, textAlign: 'center',
-          fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14,
-          transition: 'all 0.2s', textDecoration: 'none'
-        }}
+      <a href={payLink} style={{
+        display: 'block', marginTop: 28, padding: '13px 0',
+        background: btnBg, border: '1px solid ' + btnBorder, color: btnColor,
+        borderRadius: 10, textAlign: 'center',
+        fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 14,
+        transition: 'all 0.2s', textDecoration: 'none'
+      }}
         onMouseEnter={function(e) {
           if (!popular) { e.currentTarget.style.borderColor = '#a3e635'; e.currentTarget.style.color = '#a3e635' }
           else { e.currentTarget.style.background = '#84cc16' }
@@ -111,18 +99,16 @@ function PricingCard({ name, price, comments, features, popular }) {
           if (!popular) { e.currentTarget.style.borderColor = '#2e2e35'; e.currentTarget.style.color = '#f2f2f2' }
           else { e.currentTarget.style.background = '#a3e635' }
         }}
-      >
-        Get {name} →
-      </a>
+      >{btnLabel}</a>
     </div>
   )
 }
 
 export default function Landing() {
   var commentList = [
-    'Amazing content! 🔥', 'Love this vibe ✨', 'Absolutely stunning!',
-    'This is so good! 💯', 'Keep it up! 👏', 'Wow, incredible! 😍',
-    'So inspiring ❤️', 'Best post today! 🚀'
+    'Amazing content! \uD83D\uDD25', 'Love this vibe \u2728', 'Absolutely stunning!',
+    'This is so good! \uD83D\uDCAF', 'Keep it up! \uD83D\uDC4F', 'Wow, incredible! \uD83D\uDE0D',
+    'So inspiring \u2764\uFE0F', 'Best post today! \uD83D\uDE80'
   ]
   const [commentIdx, setCommentIdx] = useState(0)
 
@@ -137,7 +123,6 @@ export default function Landing() {
     <div>
       <Navbar />
 
-      {/* HERO */}
       <section style={{
         minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '120px 24px 80px', textAlign: 'center', position: 'relative', overflow: 'hidden'
@@ -158,10 +143,8 @@ export default function Landing() {
           </div>
 
           <h1 style={{
-            fontSize: 'clamp(48px, 8vw, 96px)',
-            fontFamily: 'Plus Jakarta Sans, sans-serif',
-            fontWeight: 900, marginBottom: 24, lineHeight: 1.05,
-            overflow: 'visible', paddingBottom: 8
+            fontSize: 'clamp(48px, 8vw, 96px)', fontFamily: 'Plus Jakarta Sans, sans-serif',
+            fontWeight: 900, marginBottom: 24, lineHeight: 1.05, overflow: 'visible', paddingBottom: 8
           }}>
             Automate your<br />
             <span className="gradient-text">Instagram growth</span>
@@ -179,7 +162,7 @@ export default function Landing() {
             <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#a3e635', animation: 'pulse 1.5s infinite' }} />
             <span style={{ color: '#5a5a66', fontSize: 13 }}>Posting:</span>
             <span style={{ color: '#f2f2f2', fontSize: 13, fontWeight: 500 }} key={commentIdx}>
-              "{commentList[commentIdx]}"
+              {'"' + commentList[commentIdx] + '"'}
             </span>
           </div>
 
@@ -191,7 +174,7 @@ export default function Landing() {
             }}
               onMouseEnter={function(e) { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.transform = 'translateY(-2px)' }}
               onMouseLeave={function(e) { e.currentTarget.style.background = '#a3e635'; e.currentTarget.style.transform = 'none' }}
-            >Start for $9 →</a>
+            >Start for $9</a>
             <Link to="/dashboard" style={{
               color: '#8a8a99', padding: '14px 32px', border: '1px solid #1f1f24',
               borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 15,
@@ -204,25 +187,20 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* STATS MARQUEE */}
       <div style={{ borderTop: '1px solid #1f1f24', borderBottom: '1px solid #1f1f24', padding: '20px 0', overflow: 'hidden', background: '#0a0a0a' }}>
         <div style={{ display: 'flex', gap: 80, animation: 'marquee 20s linear infinite', whiteSpace: 'nowrap' }}>
           {[0, 1].map(function(outer) {
             return (
               <div key={outer} style={{ display: 'flex', gap: 80, flexShrink: 0 }}>
                 {[
-                  ['2.4M+', 'Comments Posted'],
-                  ['98.7%', 'Success Rate'],
-                  ['12K+', 'Active Users'],
-                  ['< 1s', 'Per Comment'],
-                  ['24/7', 'Always Running'],
-                  ['100%', 'Safe & Secure'],
+                  ['2.4M+', 'Comments Posted'], ['98.7%', 'Success Rate'], ['12K+', 'Active Users'],
+                  ['< 1s', 'Per Comment'], ['24/7', 'Always Running'], ['100%', 'Safe & Secure'],
                 ].map(function(item) {
                   return (
                     <div key={item[1]} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                       <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 900, fontSize: 20, color: '#a3e635' }}>{item[0]}</span>
                       <span style={{ color: '#5a5a66', fontSize: 13 }}>{item[1]}</span>
-                      <span style={{ color: '#1f1f24' }}>·</span>
+                      <span style={{ color: '#1f1f24' }}>.</span>
                     </div>
                   )
                 })}
@@ -232,7 +210,6 @@ export default function Landing() {
         </div>
       </div>
 
-      {/* FEATURES */}
       <section id="features" style={{ padding: '100px 48px', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ color: '#a3e635', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 16 }}>Features</div>
@@ -241,12 +218,12 @@ export default function Landing() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
           {[
-            { icon: '⚡', title: 'Lightning Fast', desc: 'Posts comments in under a second per post. Process hundreds of posts in minutes with smart rate limiting.' },
-            { icon: '🔄', title: 'Rotating Comments', desc: 'Add dozens of comment variants. InstaBot rotates them automatically so they never look spammy.' },
-            { icon: '🎯', title: 'Precise Targeting', desc: 'Add any post or reel to your queue via URL, right-click, or from your Instagram feed.' },
-            { icon: '🛡️', title: 'Safe & Undetected', desc: "Human-like delays and jitter between comments. Uses Instagram's official mobile API." },
-            { icon: '📊', title: 'Full Analytics', desc: 'Track every comment — success, failures, timestamps. Export to CSV anytime.' },
-            { icon: '⏰', title: 'Smart Scheduling', desc: 'Schedule runs at specific times every day. Set it once, let it run forever.' },
+            { icon: '\u26A1', title: 'Lightning Fast', desc: 'Posts comments in under a second per post. Process hundreds of posts in minutes with smart rate limiting.' },
+            { icon: '\uD83D\uDD04', title: 'Rotating Comments', desc: 'Add dozens of comment variants. InstaBot rotates them automatically so they never look spammy.' },
+            { icon: '\uD83C\uDFAF', title: 'Precise Targeting', desc: 'Add any post or reel to your queue via URL, right-click, or from your Instagram feed.' },
+            { icon: '\uD83D\uDEE1\uFE0F', title: 'Safe & Undetected', desc: "Human-like delays and jitter between comments. Uses Instagram's official mobile API." },
+            { icon: '\uD83D\uDCCA', title: 'Full Analytics', desc: 'Track every comment - success, failures, timestamps. Export to CSV anytime.' },
+            { icon: '\u23F0', title: 'Smart Scheduling', desc: 'Schedule runs at specific times every day. Set it once, let it run forever.' },
           ].map(function(f, i) {
             return (
               <div key={i} style={{ padding: '28px', borderRadius: 14, border: '1px solid #1f1f24', background: '#0e0e0e', transition: 'all 0.3s ease' }}
@@ -262,7 +239,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
       <section id="how-it-works" style={{ padding: '100px 48px', background: '#0a0a0a', borderTop: '1px solid #1f1f24', borderBottom: '1px solid #1f1f24' }}>
         <div style={{ maxWidth: 900, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 64 }}>
@@ -272,7 +248,7 @@ export default function Landing() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 32 }}>
             {[
               { step: '01', title: 'Install the Extension', desc: 'Download InstaBot from our website and add it to Chrome. Takes under a minute.' },
-              { step: '02', title: 'Add Posts & Comments', desc: "Browse Instagram, add posts to your queue. Write your comment variants — we'll rotate them." },
+              { step: '02', title: 'Add Posts & Comments', desc: "Browse Instagram, add posts to your queue. Write your comment variants, we will rotate them." },
               { step: '03', title: 'Hit Run & Relax', desc: 'Click Run and watch comments get posted automatically. Check your History tab for results.' },
             ].map(function(s, i) {
               return (
@@ -287,7 +263,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* PRICING */}
       <section id="pricing" style={{ padding: '100px 48px', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ color: '#a3e635', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 16 }}>Pricing</div>
@@ -304,7 +279,6 @@ export default function Landing() {
         </p>
       </section>
 
-      {/* FAQ */}
       <section id="faq" style={{ padding: '100px 48px', background: '#0a0a0a', borderTop: '1px solid #1f1f24' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 64 }}>
@@ -318,13 +292,12 @@ export default function Landing() {
               { q: 'What happens when I run out of credits?', a: 'The extension will notify you when your balance is low. You can purchase more credits anytime from this page.' },
               { q: 'Do I need to keep Chrome open while running?', a: 'Yes, the extension runs in your Chrome browser. Keep the Instagram tab open for best results. You can schedule runs for convenient times.' },
               { q: 'Can I use this on multiple Instagram accounts?', a: 'Each license key is tied to one Instagram session. For multiple accounts, purchase separate credit packages.' },
-              { q: 'How do I get my license key after purchase?', a: "After payment, your license key is automatically created and sent to your email within minutes." },
-            ].map(function(item, i) { return <FAQItem key={i} q={item.q} a={item.a} /> })}
+              { q: 'How do I get my license key after purchase?', a: 'After payment, your license key is automatically created and sent to your email within minutes.' },
+            ].map(function(item, i) { return React.createElement(FAQItem, { key: i, q: item.q, a: item.a }) })}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <section style={{ padding: '100px 48px', textAlign: 'center' }}>
         <div style={{ maxWidth: 600, margin: '0 auto' }}>
           <h2 style={{ fontSize: 'clamp(36px, 6vw, 64px)', marginBottom: 20 }}>
@@ -340,11 +313,10 @@ export default function Landing() {
           }}
             onMouseEnter={function(e) { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 20px 60px rgba(163,230,53,0.25)' }}
             onMouseLeave={function(e) { e.currentTarget.style.background = '#a3e635'; e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none' }}
-          >Get started today →</a>
+          >Get started today</a>
         </div>
       </section>
 
-      {/* FOOTER */}
       <footer style={{ borderTop: '1px solid #1f1f24', background: '#080808' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '64px 48px 32px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 48, marginBottom: 56 }}>
@@ -398,7 +370,7 @@ export default function Landing() {
           </div>
           <div style={{ height: 1, background: '#1f1f24', marginBottom: 28 }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
-            <span style={{ color: '#2e2e35', fontSize: 12 }}>© 2026 InstaBot. All rights reserved.</span>
+            <span style={{ color: '#2e2e35', fontSize: 12 }}>2026 InstaBot. All rights reserved.</span>
             <div style={{ display: 'flex', gap: 24 }}>
               <a href="#" style={{ color: '#2e2e35', fontSize: 12, transition: 'color 0.2s', textDecoration: 'none' }}
                 onMouseEnter={function(e) { e.target.style.color = '#5a5a66' }}
@@ -412,7 +384,6 @@ export default function Landing() {
           </div>
         </div>
       </footer>
-
     </div>
   )
 }

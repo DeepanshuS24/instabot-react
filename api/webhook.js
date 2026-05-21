@@ -1,4 +1,4 @@
-import { Webhook } from 'standardwebhooks'
+const { Webhook } = require('standardwebhooks')
 
 const SUPABASE_URL = 'https://ymffvmliacufphfdesby.supabase.co'
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltZmZ2bWxpYWN1ZnBoZmRlc2J5Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3OTA4MzQ5MiwiZXhwIjoyMDk0NjU5NDkyfQ.lVCm3ySiKrhmuXKf54IdLXmvop1lak6XyzhdHGU2tpQ'
@@ -30,7 +30,16 @@ async function sbPost(table, data) {
   return r.json()
 }
 
-export default async function handler(req, res) {
+async function getRawBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = ''
+    req.on('data', chunk => { body += chunk.toString() })
+    req.on('end', () => resolve(body))
+    req.on('error', reject)
+  })
+}
+
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end()
 
   try {
@@ -52,13 +61,12 @@ export default async function handler(req, res) {
 
     const payment   = payload.data
     const email     = payment.customer?.email
-    const name      = payment.customer?.name || ''
     const productId = payment.product_cart?.[0]?.product_id
     const plan      = PRODUCT_PLAN_MAP[productId] || 'starter'
     const credits   = PLAN_CREDITS[plan]
     const key       = generateKey()
 
-    const result = await sbPost('license_keys', {
+    await sbPost('license_keys', {
       license_key:       key,
       email:             email,
       plan:              plan,
@@ -70,10 +78,8 @@ export default async function handler(req, res) {
       created_at:        new Date().toISOString()
     })
 
-    console.log('License key created:', key, 'for', email, 'plan:', plan)
-    console.log('Supabase result:', JSON.stringify(result))
-
-    return res.status(200).json({ ok: true, key })
+    console.log('Key created:', key, 'for', email, 'plan:', plan)
+    return res.status(200).json({ ok: true })
 
   } catch (err) {
     console.error('Webhook error:', err.message)
@@ -81,13 +87,4 @@ export default async function handler(req, res) {
   }
 }
 
-async function getRawBody(req) {
-  return new Promise((resolve, reject) => {
-    let body = ''
-    req.on('data', chunk => { body += chunk.toString() })
-    req.on('end', () => resolve(body))
-    req.on('error', reject)
-  })
-}
-
-export const config = { api: { bodyParser: false } }
+module.exports.config = { api: { bodyParser: false } }
