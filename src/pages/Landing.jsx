@@ -508,14 +508,14 @@ export default function Landing() {
       {/* ════════════════════════════════════════════════════
           HOW IT WORKS
       ════════════════════════════════════════════════════ */}
-      <section id="how-it-works" style={{ padding: '128px 48px', borderTop: '1px solid rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.04)', position: 'relative', overflow: 'hidden' }}>
+      <section id="how-it-works" style={{ padding: '64px 48px', borderTop: '1px solid rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.04)', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 60% at 50% 100%, rgba(163,230,53,0.05) 0%, transparent 60%)', pointerEvents: 'none' }} />
 
         <div style={{ maxWidth: 1060, margin: '0 auto', position: 'relative' }}>
           <div ref={stepsRef}>
             {/* Header */}
             <div style={{
-              textAlign: 'center', marginBottom: 72,
+              textAlign: 'center', marginBottom: 36,
               opacity:   stepsVis ? 1 : 0,
               transform: stepsVis ? 'none' : 'translateY(28px)',
               transition: 'opacity .8s cubic-bezier(0.22,1,.36,1), transform .8s cubic-bezier(0.22,1,.36,1)',
@@ -653,10 +653,10 @@ export default function Landing() {
       {/* ════════════════════════════════════════════════════
           PRICING
       ════════════════════════════════════════════════════ */}
-      <section id="pricing" style={{ padding: '128px 48px', maxWidth: 1100, margin: '0 auto' }}>
+      <section id="pricing" style={{ padding: '64px 48px', maxWidth: 1100, margin: '0 auto' }}>
         <div ref={pricingRef}>
           <div style={{
-            textAlign: 'center', marginBottom: 72,
+            textAlign: 'center', marginBottom: 36,
             opacity:   pricingVis ? 1 : 0,
             transform: pricingVis ? 'none' : 'translateY(28px)',
             transition: 'opacity .8s cubic-bezier(0.22,1,.36,1), transform .8s cubic-bezier(0.22,1,.36,1)',
@@ -685,11 +685,11 @@ export default function Landing() {
       {/* ════════════════════════════════════════════════════
           FAQ
       ════════════════════════════════════════════════════ */}
-      <section id="faq" style={{ padding: '128px 48px', borderTop: '1px solid rgba(255,255,255,0.04)' }}>
+      <section id="faq" style={{ padding: '64px 48px', borderTop: '1px solid rgba(255,255,255,0.04)' }}>
         <div style={{ maxWidth: 680, margin: '0 auto' }}>
           <div ref={faqRef}>
             <div style={{
-              textAlign: 'center', marginBottom: 72,
+              textAlign: 'center', marginBottom: 36,
               opacity:   faqVis ? 1 : 0,
               transform: faqVis ? 'none' : 'translateY(28px)',
               transition: 'opacity .8s cubic-bezier(0.22,1,.36,1), transform .8s cubic-bezier(0.22,1,.36,1)',
@@ -716,7 +716,7 @@ export default function Landing() {
       {/* ════════════════════════════════════════════════════
           CTA
       ════════════════════════════════════════════════════ */}
-      <section style={{ padding: '128px 48px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section style={{ padding: '64px 48px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(163,230,53,0.05) 0%, transparent 65%)', pointerEvents: 'none' }} />
         <div ref={ctaRef} style={{
           maxWidth: 560, margin: '0 auto', position: 'relative',
@@ -753,7 +753,7 @@ export default function Landing() {
         opacity:   footerVis ? 1 : 0,
         transition: 'opacity 1s cubic-bezier(0.22,1,.36,1)',
       }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '72px 48px 36px' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 48px 28px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '48px 64px', marginBottom: 64 }}>
             {/* Brand */}
             <div style={{ maxWidth: 260 }}>
