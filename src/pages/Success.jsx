@@ -4,15 +4,15 @@ import Navbar from '../components/Navbar.jsx'
 import { sbGet } from '../supabase.js'
 
 export default function Success() {
-  const params     = new URLSearchParams(window.location.search)
-  const status     = params.get('status')
-  const email      = params.get('customer_email') || params.get('email')
+  const params  = new URLSearchParams(window.location.search)
+  const status  = params.get('status')
+  const email   = params.get('customer_email') || params.get('email')
   const [key, setKey]         = useState('')
+  const [copied, setCopied]   = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     if (status === 'succeeded' && email) {
-      // Wait 3 seconds for webhook to create the key then fetch it
       setTimeout(async () => {
         try {
           const rows = await sbGet('license_keys', {
@@ -31,59 +31,105 @@ export default function Success() {
   }, [])
 
   function copyKey() {
-    navigator.clipboard.writeText(key)
-    alert('Copied!')
+    navigator.clipboard.writeText(key).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2500)
+    })
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#080808' }}>
+    <div style={{ minHeight: '100vh', background: '#080808', position: 'relative' }}>
       <Navbar />
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '24px' }}>
-        <div style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 20, padding: '48px 40px', maxWidth: 520, width: '100%', textAlign: 'center' }}>
+      {/* Background glow */}
+      <div style={{ position: 'fixed', inset: 0, background: 'radial-gradient(ellipse 60% 40% at 50% 50%, rgba(163,230,53,0.05) 0%, transparent 65%)', pointerEvents: 'none' }} />
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '24px', position: 'relative', zIndex: 1 }}>
+        <div style={{
+          background: '#0d0d0f', border: '1px solid #1a1a1e',
+          borderRadius: 24, padding: '52px 44px', maxWidth: 500, width: '100%', textAlign: 'center',
+          boxShadow: '0 40px 100px rgba(0,0,0,0.6)'
+        }}>
           {status === 'succeeded' ? (
             <>
-              <div style={{ fontSize: 64, marginBottom: 20 }}>🎉</div>
-              <h2 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 28, marginBottom: 12 }}>Payment successful!</h2>
+              {/* Success icon */}
+              <div style={{
+                width: 72, height: 72, borderRadius: '50%', margin: '0 auto 24px',
+                background: 'rgba(163,230,53,0.08)', border: '1px solid rgba(163,230,53,0.2)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32
+              }}>🎉</div>
+
+              <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 28, marginBottom: 10, letterSpacing: '-0.02em' }}>Payment successful!</h2>
+              <p style={{ color: '#5a5a66', fontSize: 14, marginBottom: 32, lineHeight: 1.7 }}>
+                Your license key is ready to use.
+              </p>
 
               {loading ? (
-                <>
-                  <p style={{ color: '#8a8a99', fontSize: 14, marginBottom: 24 }}>Generating your license key...</p>
-                  <div style={{ width: 32, height: 32, border: '3px solid #1f1f24', borderTopColor: '#a3e635', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 24px' }} />
-                </>
+                <div style={{ padding: '20px 0 28px' }}>
+                  <div style={{ color: '#5a5a66', fontSize: 13, marginBottom: 20, fontFamily: 'Inter, sans-serif' }}>Generating your license key...</div>
+                  <div style={{ width: 32, height: 32, border: '3px solid #1a1a1e', borderTopColor: '#a3e635', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto' }} />
+                </div>
+
               ) : key ? (
-                <>
-                  <p style={{ color: '#8a8a99', fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>Your license key:</p>
-                  <div style={{ background: '#161618', border: '1px solid #2e2e35', borderRadius: 10, padding: '20px 16px', marginBottom: 12, cursor: 'pointer' }} onClick={copyKey}>
-                    <div style={{ fontFamily: 'DM Mono, monospace', fontSize: 20, letterSpacing: '0.12em', color: '#a3e635', fontWeight: 700 }}>{key}</div>
-                    <div style={{ color: '#5a5a66', fontSize: 11, marginTop: 8 }}>Click to copy</div>
+                <div style={{ marginBottom: 28 }}>
+                  <div style={{ color: '#5a5a66', fontSize: 12, marginBottom: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Your License Key</div>
+                  <div
+                    onClick={copyKey}
+                    style={{
+                      background: copied ? 'rgba(163,230,53,0.06)' : '#111116',
+                      border: '1px solid ' + (copied ? 'rgba(163,230,53,0.3)' : '#2a2a2e'),
+                      borderRadius: 12, padding: '20px 20px 14px', cursor: 'pointer',
+                      transition: 'all 0.2s'
+                    }}
+                  >
+                    <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 18, letterSpacing: '0.12em', color: '#a3e635', fontWeight: 400, marginBottom: 10 }}>{key}</div>
+                    <div style={{ color: copied ? '#a3e635' : '#3a3a44', fontSize: 11, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600 }}>
+                      {copied ? '✓ Copied to clipboard' : 'Click to copy'}
+                    </div>
                   </div>
-                  <p style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.7, marginBottom: 28 }}>
-                    Go to your Dashboard, paste this key and click Activate. Your credits will be ready instantly.
+                  <p style={{ color: '#5a5a66', fontSize: 13, lineHeight: 1.75, marginTop: 18 }}>
+                    Paste this in the extension Settings tab to activate your credits.
                   </p>
-                </>
+                </div>
+
               ) : (
-                <>
-                  <p style={{ color: '#8a8a99', fontSize: 14, lineHeight: 1.7, marginBottom: 8 }}>Your license key has been sent to</p>
-                  <div style={{ background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, padding: '10px 16px', marginBottom: 24, fontFamily: 'DM Mono, monospace', color: '#a3e635', fontSize: 14 }}>
+                <div style={{ marginBottom: 28 }}>
+                  <p style={{ color: '#8a8a99', fontSize: 14, lineHeight: 1.75, marginBottom: 14 }}>Your license key has been sent to</p>
+                  <div style={{ background: '#111116', border: '1px solid #2a2a2e', borderRadius: 10, padding: '12px 18px', fontFamily: 'JetBrains Mono, monospace', color: '#a3e635', fontSize: 13, marginBottom: 16 }}>
                     {email || 'your email'}
                   </div>
-                  <p style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.7, marginBottom: 28 }}>
+                  <p style={{ color: '#5a5a66', fontSize: 13, lineHeight: 1.75 }}>
                     Check your inbox. You can also find your key in the Dashboard.
                   </p>
-                </>
+                </div>
               )}
 
-              <Link to="/dashboard" style={{ display: 'block', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 15, textAlign: 'center', textDecoration: 'none' }}>
-                Go to Dashboard
+              <Link to="/dashboard" style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                background: '#a3e635', color: '#080808', padding: '14px',
+                borderRadius: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700,
+                fontSize: 15, textAlign: 'center', textDecoration: 'none', transition: 'all 0.2s'
+              }}
+                onMouseEnter={e => { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.boxShadow = '0 8px 32px rgba(163,230,53,0.25)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = '#a3e635'; e.currentTarget.style.boxShadow = 'none' }}
+              >
+                Go to Dashboard →
               </Link>
             </>
           ) : (
             <>
-              <div style={{ fontSize: 64, marginBottom: 20 }}>❌</div>
-              <h2 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 28, marginBottom: 12 }}>Payment failed</h2>
-              <p style={{ color: '#8a8a99', fontSize: 14, marginBottom: 28 }}>Something went wrong. Please try again.</p>
-              <a href="/#pricing" style={{ display: 'block', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 10, fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 15, textAlign: 'center', textDecoration: 'none' }}>
-                Try again
+              <div style={{ width: 72, height: 72, borderRadius: '50%', margin: '0 auto 24px', background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32 }}>❌</div>
+              <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 28, marginBottom: 12, letterSpacing: '-0.02em' }}>Payment failed</h2>
+              <p style={{ color: '#8a8a99', fontSize: 14, marginBottom: 32, lineHeight: 1.7 }}>Something went wrong. Please try again or contact support.</p>
+              <a href="/#pricing" style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                background: '#a3e635', color: '#080808', padding: '14px',
+                borderRadius: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700,
+                fontSize: 15, textAlign: 'center', textDecoration: 'none', transition: 'all 0.2s'
+              }}
+                onMouseEnter={e => { e.currentTarget.style.background = '#84cc16' }}
+                onMouseLeave={e => { e.currentTarget.style.background = '#a3e635' }}
+              >
+                Try again →
               </a>
             </>
           )}
