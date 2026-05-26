@@ -64,13 +64,6 @@ export default function Navbar() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         {user ? (
           <>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginRight: 4 }}>
-              {user.avatar
-                ? <img src={user.avatar} alt="" style={{ width: 28, height: 28, borderRadius: '50%', border: '2px solid #2e2e35' }} />
-                : <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#a3e635', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: '#080808', fontFamily: 'Space Grotesk, sans-serif' }}>{(user.name || user.email || '?')[0].toUpperCase()}</div>
-              }
-              <span style={{ color: '#5a5a66', fontSize: 13, fontFamily: 'Inter, sans-serif' }}>{user.name || user.email}</span>
-            </div>
             <Link to="/dashboard" style={{
               color: '#8a8a99', fontSize: 13, padding: '7px 16px',
               border: '1px solid #1f1f24', borderRadius: 8, transition: 'all 0.2s',
