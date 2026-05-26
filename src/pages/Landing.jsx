@@ -182,7 +182,7 @@ function PricingCard({ name, price, comments, features, popular, visible, delay 
 
       <div style={{ marginBottom: 8, fontSize: 11, color: '#5a5a66', letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif' }}>{name}</div>
       <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 56, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.04em', marginBottom: 8 }}>
-        ${price}<span style={{ fontSize: 15, color: '#2e2e35', fontWeight: 400, fontFamily: 'Inter, sans-serif' }}> one-time</span>
+        ${price}<span style={{ fontSize: 15, color: '#6a6a77', fontWeight: 400, fontFamily: 'Inter, sans-serif' }}> one-time</span>
       </div>
       <div style={{ marginBottom: 28 }}>
         <span style={{ background: 'rgba(163,230,53,0.1)', border: '1px solid rgba(163,230,53,0.2)', borderRadius: 100, padding: '4px 12px', color: '#a3e635', fontSize: 12, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif' }}>
@@ -443,7 +443,7 @@ export default function Landing() {
               ].map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 44px' }}>
                   <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 17, color: '#a3e635' }}>{item[0]}</span>
-                  <span style={{ color: '#252528', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>{item[1]}</span>
+                  <span style={{ color: '#6a6a77', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>{item[1]}</span>
                   <span style={{ color: '#1a1a1e', marginLeft: 8 }}>·</span>
                 </div>
               ))}
@@ -673,7 +673,7 @@ export default function Landing() {
           </div>
 
           <p style={{
-            textAlign: 'center', color: '#252528', fontSize: 12, marginTop: 36, lineHeight: 1.8,
+            textAlign: 'center', color: '#6a6a77', fontSize: 12, marginTop: 36, lineHeight: 1.8,
             opacity:   pricingVis ? 1 : 0,
             transition: 'opacity .8s cubic-bezier(0.22,1,.36,1) .5s',
           }}>
@@ -759,9 +759,9 @@ export default function Landing() {
             <div style={{ maxWidth: 260 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
                 <div style={{ width: 30, height: 30, borderRadius: 8, background: 'linear-gradient(135deg, #a3e635, #4ade80)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 900, color: '#080808', fontFamily: 'Space Grotesk, sans-serif' }}>I</div>
-                <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>insta<span style={{ color: '#2e2e35' }}>bot</span></span>
+                <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>insta<span style={{ color: '#6a6a77' }}>bot</span></span>
               </div>
-              <p style={{ color: '#2e2e35', fontSize: 13, lineHeight: 1.9, marginBottom: 22 }}>
+              <p style={{ color: '#6a6a77', fontSize: 13, lineHeight: 1.9, marginBottom: 22 }}>
                 Automate your Instagram growth with rotating comments. Built for creators, agencies, and brands.
               </p>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(163,230,53,0.05)', border: '1px solid rgba(163,230,53,0.1)', borderRadius: 100, padding: '6px 14px' }}>
@@ -780,9 +780,9 @@ export default function Landing() {
                 <div key={col.title}>
                   <div style={{ color: '#5a5a66', fontSize: 11, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 22 }}>{col.title}</div>
                   {col.links.map(([href, label]) => (
-                    <a key={label} href={href} style={{ display: 'block', color: '#2e2e35', fontSize: 13, marginBottom: 14, transition: 'color .2s ease', textDecoration: 'none' }}
+                    <a key={label} href={href} style={{ display: 'block', color: '#6a6a77', fontSize: 13, marginBottom: 14, transition: 'color .2s ease', textDecoration: 'none' }}
                       onMouseEnter={e => { e.target.style.color = '#f2f2f2' }}
-                      onMouseLeave={e => { e.target.style.color = '#2e2e35' }}
+                      onMouseLeave={e => { e.target.style.color = '#6a6a77' }}
                     >{label}</a>
                   ))}
                 </div>
@@ -792,10 +792,10 @@ export default function Landing() {
 
           <div style={{ height: 1, background: 'rgba(255,255,255,0.05)', marginBottom: 28 }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
-            <span style={{ color: '#252528', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>© 2026 InstaBot. All rights reserved.</span>
+            <span style={{ color: '#6a6a77', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>© 2026 InstaBot. All rights reserved.</span>
             <div style={{ display: 'flex', gap: 28 }}>
               {['Privacy Policy','Terms of Service'].map(label => (
-                <a key={label} href="#" style={{ color: '#252528', fontSize: 12, transition: 'color .2s ease', textDecoration: 'none' }}
+                <a key={label} href="#" style={{ color: '#6a6a77', fontSize: 12, transition: 'color .2s ease', textDecoration: 'none' }}
                   onMouseEnter={e => { e.target.style.color = '#5a5a66' }}
                   onMouseLeave={e => { e.target.style.color = '#252528' }}
                 >{label}</a>
