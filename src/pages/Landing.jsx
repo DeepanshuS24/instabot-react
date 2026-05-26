@@ -455,7 +455,7 @@ export default function Landing() {
       {/* ════════════════════════════════════════════════════
           FEATURES
       ════════════════════════════════════════════════════ */}
-      <section id="features" style={{ padding: '128px 48px', maxWidth: 1100, margin: '0 auto' }}>
+      <section id="features" style={{ padding: '128px 48px 64px', maxWidth: 1100, margin: '0 auto' }}>
         <div ref={featuresRef}>
           {/* Section header */}
           <div style={{
