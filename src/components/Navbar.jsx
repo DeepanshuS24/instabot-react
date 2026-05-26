@@ -40,9 +40,10 @@ export default function Navbar() {
         </span>
       </Link>
 
-      {/* Center nav links */}
+      {/* Center nav links — absolutely centered so logo/button widths don't affect it */}
       {isLanding && (
         <div style={{
+          position: 'absolute', left: '50%', transform: 'translateX(-50%)',
           display: 'flex', alignItems: 'center', gap: 4,
           background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)',
           borderRadius: 100, padding: '4px 6px'
