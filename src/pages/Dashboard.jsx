@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import { useAuth } from '../useAuth.js'
 import { sbGet } from '../supabase.js'
@@ -168,6 +168,22 @@ export default function Dashboard() {
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, height: '55vh', background: 'radial-gradient(ellipse 55% 45% at 50% -5%, rgba(163,230,53,0.05) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
 
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '100px 24px 80px', position: 'relative', zIndex: 1 }}>
+
+        {/* ── Back to home ── */}
+        <Link to="/" style={{
+          display: 'inline-flex', alignItems: 'center', gap: 7,
+          color: '#3a3a44', fontSize: 13, textDecoration: 'none',
+          fontFamily: 'Space Grotesk, sans-serif', fontWeight: 500,
+          marginBottom: 24, transition: 'color 0.2s',
+        }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#f2f2f2' }}
+          onMouseLeave={e => { e.currentTarget.style.color = '#3a3a44' }}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M10 12L6 8l4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Back to Home
+        </Link>
 
         {/* ── Welcome banner ── */}
         <div style={{
