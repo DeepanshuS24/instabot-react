@@ -15,9 +15,9 @@ function StatCard({ label, value, color = '#f2f2f2', sub }) {
         position: 'absolute', top: 0, left: 0, right: 0, height: 1,
         background: `linear-gradient(90deg, transparent, ${color}${isAccent ? '66' : '18'}, transparent)`,
       }} />
-      <div style={{ color: '#2e2e35', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>{label}</div>
+      <div style={{ color: '#6a6a77', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>{label}</div>
       <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 28, color, letterSpacing: '-0.03em', lineHeight: 1 }}>{value}</div>
-      {sub && <div style={{ color: '#2e2e35', fontSize: 11, marginTop: 8, fontFamily: 'Inter, sans-serif' }}>{sub}</div>}
+      {sub && <div style={{ color: '#6a6a77', fontSize: 11, marginTop: 8, fontFamily: 'Inter, sans-serif' }}>{sub}</div>}
     </div>
   )
 }
@@ -34,13 +34,13 @@ function CreditsDisplay({ used, total }) {
 
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20, marginBottom: 28 }}>
         <div>
-          <div style={{ color: '#2e2e35', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>Credits Remaining</div>
+          <div style={{ color: '#6a6a77', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>Credits Remaining</div>
           <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 56, color, letterSpacing: '-0.04em', lineHeight: 1, marginBottom: 8 }}>{remaining.toLocaleString()}</div>
-          <div style={{ color: '#3a3a44', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>{used.toLocaleString()} used · {total.toLocaleString()} total</div>
+          <div style={{ color: '#6a6a77', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>{used.toLocaleString()} used · {total.toLocaleString()} total</div>
         </div>
         <div style={{ background: `rgba(${cRgb},0.07)`, border: `1px solid rgba(${cRgb},0.16)`, borderRadius: 14, padding: '16px 22px', textAlign: 'center', minWidth: 110 }}>
           <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 28, color, letterSpacing: '-0.03em', lineHeight: 1, marginBottom: 5 }}>{Math.round(pct * 100)}%</div>
-          <div style={{ color: '#3a3a44', fontSize: 10, fontFamily: 'Inter, sans-serif', letterSpacing: '0.06em', textTransform: 'uppercase' }}>remaining</div>
+          <div style={{ color: '#6a6a77', fontSize: 10, fontFamily: 'Inter, sans-serif', letterSpacing: '0.06em', textTransform: 'uppercase' }}>remaining</div>
         </div>
       </div>
 
@@ -48,8 +48,8 @@ function CreditsDisplay({ used, total }) {
         <div style={{ height: '100%', width: `${pct * 100}%`, background: `linear-gradient(90deg, ${color}55, ${color})`, borderRadius: 100, transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <span style={{ color: '#1f1f24', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>0</span>
-        <span style={{ color: '#1f1f24', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>{total.toLocaleString()} total</span>
+        <span style={{ color: '#5a5a66', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>0</span>
+        <span style={{ color: '#5a5a66', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>{total.toLocaleString()} total</span>
       </div>
 
       {remaining < 100 && (
@@ -76,7 +76,7 @@ function CopyKey({ licenseKey }) {
     <div style={{ background: '#0d0d0f', border: '1px solid #1a1a1e', borderRadius: 16, padding: '26px 28px', marginBottom: 20, position: 'relative', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.3), transparent)' }} />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-        <div style={{ color: '#2e2e35', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>License Key</div>
+        <div style={{ color: '#6a6a77', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>License Key</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#a3e635', boxShadow: '0 0 7px rgba(163,230,53,0.8)', animation: 'pulse 2s infinite' }} />
           <span style={{ color: '#a3e635', fontSize: 10, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, letterSpacing: '0.08em' }}>ACTIVE</span>
@@ -100,7 +100,7 @@ function CopyKey({ licenseKey }) {
           {copied ? '✓ Copied' : 'Copy Key'}
         </button>
       </div>
-      <div style={{ color: '#252528', fontSize: 11, marginTop: 11, fontFamily: 'Inter, sans-serif' }}>
+      <div style={{ color: '#6a6a77', fontSize: 11, marginTop: 11, fontFamily: 'Inter, sans-serif' }}>
         Paste this in the extension Settings tab to activate your credits
       </div>
     </div>
@@ -172,7 +172,7 @@ export default function Dashboard() {
         {/* ── Back to home ── */}
         <Link to="/" style={{
           display: 'inline-flex', alignItems: 'center', gap: 7,
-          color: '#3a3a44', fontSize: 13, textDecoration: 'none',
+          color: '#6a6a77', fontSize: 13, textDecoration: 'none',
           fontFamily: 'Space Grotesk, sans-serif', fontWeight: 500,
           marginBottom: 24, transition: 'color 0.2s',
         }}
@@ -286,13 +286,13 @@ export default function Dashboard() {
             <div style={{ background: '#0d0d0f', border: '1px solid #1a1a1e', borderRadius: 16, overflow: 'hidden' }}>
               <div style={{ padding: '18px 24px', borderBottom: '1px solid #111116', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 15 }}>Recent Activity</div>
-                <span style={{ background: '#111116', border: '1px solid #1f1f24', borderRadius: 100, padding: '3px 12px', color: '#2e2e35', fontSize: 11, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600 }}>{usage.length} records</span>
+                <span style={{ background: '#111116', border: '1px solid #1f1f24', borderRadius: 100, padding: '3px 12px', color: '#6a6a77', fontSize: 11, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600 }}>{usage.length} records</span>
               </div>
 
               {usage.length === 0 ? (
                 <div style={{ padding: '52px 24px', textAlign: 'center' }}>
                   <div style={{ width: 48, height: 48, borderRadius: '50%', background: '#111116', border: '1px solid #1f1f24', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, margin: '0 auto 16px' }}>📭</div>
-                  <div style={{ color: '#2e2e35', fontSize: 13, fontFamily: 'Inter, sans-serif', lineHeight: 1.75 }}>No activity yet.<br />Install the extension and start commenting!</div>
+                  <div style={{ color: '#6a6a77', fontSize: 13, fontFamily: 'Inter, sans-serif', lineHeight: 1.75 }}>No activity yet.<br />Install the extension and start commenting!</div>
                 </div>
               ) : (
                 <div style={{ overflowX: 'auto' }}>
@@ -300,7 +300,7 @@ export default function Dashboard() {
                     <thead>
                       <tr>
                         {['Time', 'Post', 'Comment', 'Status'].map(h => (
-                          <th key={h} style={{ padding: '11px 20px', textAlign: 'left', color: '#252528', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', borderBottom: '1px solid #111116', background: '#090909' }}>{h}</th>
+                          <th key={h} style={{ padding: '11px 20px', textAlign: 'left', color: '#6a6a77', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', borderBottom: '1px solid #111116', background: '#090909' }}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -310,7 +310,7 @@ export default function Dashboard() {
                           onMouseEnter={e => { e.currentTarget.style.background = '#0f0f12' }}
                           onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
                         >
-                          <td style={{ padding: '12px 20px', color: '#2e2e35', fontSize: 12, whiteSpace: 'nowrap', fontFamily: 'Inter, sans-serif', borderBottom: '1px solid #0d0d0f' }}>{fmt(row.created_at)}</td>
+                          <td style={{ padding: '12px 20px', color: '#6a6a77', fontSize: 12, whiteSpace: 'nowrap', fontFamily: 'Inter, sans-serif', borderBottom: '1px solid #0d0d0f' }}>{fmt(row.created_at)}</td>
                           <td style={{ padding: '12px 20px', fontSize: 12, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', borderBottom: '1px solid #0d0d0f' }}>
                             <a href={row.post_url} target="_blank" rel="noreferrer" style={{ color: '#60a5fa', textDecoration: 'none', fontFamily: 'Inter, sans-serif' }}>
                               {(row.post_url || '').replace('https://www.instagram.com/', '').replace(/\/$/, '')}
