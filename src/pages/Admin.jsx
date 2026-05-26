@@ -98,7 +98,7 @@ export default function Admin() {
     <div style={{ minHeight: '100vh', background: '#080808', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 20, padding: '48px 40px', maxWidth: 400, width: '100%', textAlign: 'center' }}>
         <div style={{ fontSize: 40, marginBottom: 20 }}>🔐</div>
-        <h2 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 26, marginBottom: 24 }}>Admin Access</h2>
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 26, marginBottom: 24 }}>Admin Access</h2>
         <input type="password" placeholder="Admin password" value={password}
           onChange={e => setPassword(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && login()}
@@ -107,7 +107,7 @@ export default function Admin() {
         {msg && <div style={{ color: '#f87171', fontSize: 12, marginBottom: 12 }}>{msg}</div>}
         <button onClick={login} style={{
           width: '100%', background: '#a3e635', color: '#080808', padding: '13px',
-          borderRadius: 10, fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 15, cursor: 'pointer'
+          borderRadius: 10, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 15, cursor: 'pointer'
         }}>Login →</button>
       </div>
     </div>
@@ -120,11 +120,11 @@ export default function Admin() {
 
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32, flexWrap: 'wrap', gap: 16 }}>
-          <h1 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 32 }}>Admin Panel</h1>
+          <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 32 }}>Admin Panel</h1>
           <div style={{ display: 'flex', gap: 10 }}>
-            <button onClick={() => setModal('create')} style={{ background: '#a3e635', color: '#080808', padding: '10px 20px', borderRadius: 8, fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>+ Create Key</button>
-            <button onClick={() => setModal('credits')} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, fontFamily: 'DM Mono, monospace', fontSize: 13, cursor: 'pointer' }}>+ Add Credits</button>
-            <button onClick={exportCSV} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, fontFamily: 'DM Mono, monospace', fontSize: 13, cursor: 'pointer' }}>⬇ Export</button>
+            <button onClick={() => setModal('create')} style={{ background: '#a3e635', color: '#080808', padding: '10px 20px', borderRadius: 8, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>+ Create Key</button>
+            <button onClick={() => setModal('credits')} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontSize: 13, cursor: 'pointer' }}>+ Add Credits</button>
+            <button onClick={exportCSV} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontSize: 13, cursor: 'pointer' }}>⬇ Export</button>
           </div>
         </div>
 
@@ -138,7 +138,7 @@ export default function Admin() {
           ].map((s, i) => (
             <div key={i} style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 14, padding: '24px' }}>
               <div style={{ color: '#5a5a66', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>{s.label}</div>
-              <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 32, color: s.color }}>{s.value}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 32, color: s.color }}>{s.value}</div>
             </div>
           ))}
         </div>
@@ -150,7 +150,7 @@ export default function Admin() {
               padding: '8px 20px', borderRadius: 7, border: 'none', cursor: 'pointer',
               background: tab === t ? '#1f1f24' : 'transparent',
               color: tab === t ? '#f2f2f2' : '#5a5a66',
-              fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 13,
+              fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13,
               transition: 'all 0.2s'
             }}>{label}</button>
           ))}
@@ -181,7 +181,7 @@ export default function Admin() {
                       onMouseEnter={e => e.currentTarget.style.background = '#121214'}
                       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                     >
-                      <td style={{ padding: '12px 16px', color: '#a3e635', fontSize: 12, whiteSpace: 'nowrap', fontFamily: 'DM Mono, monospace' }}>{k.license_key}</td>
+                      <td style={{ padding: '12px 16px', color: '#a3e635', fontSize: 12, whiteSpace: 'nowrap', fontFamily: 'JetBrains Mono, monospace' }}>{k.license_key}</td>
                       <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.email}</td>
                       <td style={{ padding: '12px 16px' }}>
                         <span style={{ background: '#1f1f24', color: '#8a8a99', padding: '3px 10px', borderRadius: 6, fontSize: 11, textTransform: 'uppercase' }}>{k.plan}</span>
@@ -197,7 +197,7 @@ export default function Admin() {
                       </td>
                       <td style={{ padding: '12px 16px' }}>
                         {!k.revoked && (
-                          <button onClick={() => revokeKey(k.license_key)} style={{ background: 'transparent', border: '1px solid #3f1010', color: '#f87171', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'DM Mono, monospace' }}>Revoke</button>
+                          <button onClick={() => revokeKey(k.license_key)} style={{ background: 'transparent', border: '1px solid #3f1010', color: '#f87171', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Revoke</button>
                         )}
                       </td>
                     </tr>
@@ -225,7 +225,7 @@ export default function Admin() {
                   {usage.map((row, i) => (
                     <tr key={i} style={{ borderBottom: '1px solid #161618' }}>
                       <td style={{ padding: '10px 16px', color: '#5a5a66', fontSize: 12, whiteSpace: 'nowrap' }}>{fmt(row.created_at)}</td>
-                      <td style={{ padding: '10px 16px', color: '#a3e635', fontSize: 11, fontFamily: 'DM Mono, monospace' }}>{row.license_key}</td>
+                      <td style={{ padding: '10px 16px', color: '#a3e635', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}>{row.license_key}</td>
                       <td style={{ padding: '10px 16px', fontSize: 12, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         <a href={row.post_url} target="_blank" rel="noreferrer" style={{ color: '#60a5fa' }}>
                           {(row.post_url||'').replace('https://www.instagram.com/','').replace(/\/$/,'')}
@@ -253,7 +253,7 @@ export default function Admin() {
           onClick={e => { if (e.target === e.currentTarget) setModal(null) }}
         >
           <div style={{ background: '#0e0e0e', border: '1px solid #2e2e35', borderRadius: 16, padding: '36px', width: '100%', maxWidth: 440 }}>
-            <h3 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 900, fontSize: 22, marginBottom: 24 }}>
+            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 22, marginBottom: 24 }}>
               {modal === 'create' ? 'Create License Key' : 'Add Credits'}
             </h3>
 
@@ -269,13 +269,13 @@ export default function Admin() {
               <input placeholder={`Custom credits (default: ${PLAN_CREDITS[form.plan]})`} value={form.credits} onChange={e => setForm({...form, credits: e.target.value})}
                 style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 10 }} />
               <input placeholder="Custom key (optional — auto-generated if empty)" value={form.key} onChange={e => setForm({...form, key: e.target.value.toUpperCase()})}
-                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 20, fontFamily: 'DM Mono, monospace' }} />
-              <button onClick={createKey} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 8, fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>Create Key</button>
+                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 20, fontFamily: 'JetBrains Mono, monospace' }} />
+              <button onClick={createKey} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 8, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>Create Key</button>
             </>}
 
             {modal === 'credits' && <>
               <select value={form.key} onChange={e => setForm({...form, key: e.target.value})}
-                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 12, marginBottom: 10, fontFamily: 'DM Mono, monospace' }}>
+                style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 12, marginBottom: 10, fontFamily: 'JetBrains Mono, monospace' }}>
                 <option value="">Select a key...</option>
                 {keys.filter(k => !k.revoked).map(k => (
                   <option key={k.license_key} value={k.license_key}>{k.license_key} — {k.email} ({k.credits_remaining} left)</option>
@@ -283,7 +283,7 @@ export default function Admin() {
               </select>
               <input type="number" placeholder="Credits to add" value={form.credits} onChange={e => setForm({...form, credits: e.target.value})}
                 style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 20 }} />
-              <button onClick={addCredits} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 8, fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>Add Credits</button>
+              <button onClick={addCredits} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 8, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>Add Credits</button>
             </>}
           </div>
         </div>
