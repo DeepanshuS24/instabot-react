@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
+import { useAuth } from '../useAuth.js'
 
 // ─── Scroll-reveal hook ───────────────────────────────────────────────────────
 function useReveal(threshold = 0.08) {
@@ -141,6 +142,16 @@ function Arrow({ size = 14, color = 'currentColor' }) {
 // ─── Pricing card ─────────────────────────────────────────────────────────────
 function PricingCard({ name, price, comments, features, popular, visible, delay }) {
   const payLink = DODO_LINKS[name.toLowerCase()] || '#'
+  const { user } = useAuth()
+  const navigate = useNavigate()
+
+  function handleBuy(e) {
+    if (!user) {
+      e.preventDefault()
+      navigate('/signup')
+    }
+    // if logged in, the href does its job naturally
+  }
 
   return (
     <div style={{
@@ -198,7 +209,7 @@ function PricingCard({ name, price, comments, features, popular, visible, delay 
         </div>
       ))}
 
-      <a href={payLink} style={{
+      <a href={payLink} onClick={handleBuy} style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         marginTop: 30, padding: '15px 0',
         background: popular ? '#a3e635' : 'transparent',
@@ -365,7 +376,7 @@ export default function Landing() {
             animation: 'fadeUp .9s cubic-bezier(0.22,1,.36,1) .05s both',
           }}>
             <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#a3e635', boxShadow: '0 0 10px rgba(163,230,53,0.9)', animation: 'pulse 2s infinite' }} />
-            <span style={{ color: '#a3e635', fontSize: 12, fontWeight: 600, fontFamily: 'Space Grotesk, sans-serif' }}>Now with Apify-powered commenting</span>
+            <span style={{ color: '#a3e635', fontSize: 12, fontWeight: 600, fontFamily: 'Space Grotesk, sans-serif' }}>Instant, human-like comment automation</span>
           </div>
 
           {/* Headline */}
@@ -564,14 +575,8 @@ export default function Landing() {
                 transition: 'opacity .7s cubic-bezier(0.22,1,.36,1) 100ms, transform .7s cubic-bezier(0.22,1,.36,1) 100ms',
               }}>
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.55), transparent)' }} />
-                <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(255,255,255,0.018)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>01</div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
-                  <div style={{ background: 'rgba(163,230,53,0.08)', border: '1px solid rgba(163,230,53,0.18)', borderRadius: 100, padding: '5px 14px' }}>
-                    <span style={{ color: '#a3e635', fontSize: 11, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', letterSpacing: '0.08em' }}>Step 01</span>
-                  </div>
-                  <div style={{ width: 42, height: 42, borderRadius: 13, background: 'rgba(163,230,53,0.06)', border: '1px solid rgba(163,230,53,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19 }}>⬇️</div>
-                </div>
-                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Install the Extension</div>
+                <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(163,230,53,0.07)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>01</div>
+                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, marginTop: 4, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Install the Extension</div>
                 <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Add InstaBot to Chrome in under a minute. One click from our website — no coding required.</div>
                 {/* Chrome store mockup */}
                 <div style={{ background: '#080808', border: '1px solid #1f1f24', borderRadius: 14, padding: 16, marginTop: 24 }}>
@@ -598,14 +603,8 @@ export default function Landing() {
                 transition: 'opacity .7s cubic-bezier(0.22,1,.36,1) 240ms, transform .7s cubic-bezier(0.22,1,.36,1) 240ms',
               }}>
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.55), transparent)' }} />
-                <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(255,255,255,0.018)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>02</div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
-                  <div style={{ background: 'rgba(163,230,53,0.08)', border: '1px solid rgba(163,230,53,0.18)', borderRadius: 100, padding: '5px 14px' }}>
-                    <span style={{ color: '#a3e635', fontSize: 11, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', letterSpacing: '0.08em' }}>Step 02</span>
-                  </div>
-                  <div style={{ width: 42, height: 42, borderRadius: 13, background: 'rgba(163,230,53,0.06)', border: '1px solid rgba(163,230,53,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19 }}>📋</div>
-                </div>
-                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Add Posts & Comments</div>
+                <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(163,230,53,0.07)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>02</div>
+                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, marginTop: 4, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Add Posts & Comments</div>
                 <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Paste post URLs or add directly from your feed. Write comment variants and we rotate them automatically.</div>
                 {/* Queue mockup */}
                 <div style={{ background: '#080808', border: '1px solid #1f1f24', borderRadius: 14, padding: '14px 16px', marginTop: 24 }}>
@@ -637,14 +636,8 @@ export default function Landing() {
                 transition: 'opacity .7s cubic-bezier(0.22,1,.36,1) 380ms, transform .7s cubic-bezier(0.22,1,.36,1) 380ms',
               }}>
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.55), transparent)' }} />
-                <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(255,255,255,0.018)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>03</div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
-                  <div style={{ background: 'rgba(163,230,53,0.08)', border: '1px solid rgba(163,230,53,0.18)', borderRadius: 100, padding: '5px 14px' }}>
-                    <span style={{ color: '#a3e635', fontSize: 11, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', letterSpacing: '0.08em' }}>Step 03</span>
-                  </div>
-                  <div style={{ width: 42, height: 42, borderRadius: 13, background: 'rgba(163,230,53,0.06)', border: '1px solid rgba(163,230,53,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19 }}>▶️</div>
-                </div>
-                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Hit Run & Relax</div>
+                <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(163,230,53,0.07)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>03</div>
+                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, marginTop: 4, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Hit Run & Relax</div>
                 <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Click Run and watch comments get posted automatically. Track everything live in the History tab.</div>
                 {/* Progress mockup */}
                 <div style={{ background: '#080808', border: '1px solid #1f1f24', borderRadius: 14, padding: 16, marginTop: 24 }}>
