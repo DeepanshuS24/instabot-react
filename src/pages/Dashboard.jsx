@@ -53,7 +53,7 @@ function CreditsDisplay({ used, total }) {
       </div>
 
       {remaining < 100 && (
-        <a href="/#pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 22, padding: '10px 22px', background: '#a3e635', color: '#080808', borderRadius: 9, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, textDecoration: 'none', transition: 'background 0.2s' }}
+        <a href="/#pricing" onClick={e => { e.preventDefault(); window.location.href = '/#pricing' }} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 22, padding: '10px 22px', background: '#a3e635', color: '#080808', borderRadius: 9, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, textDecoration: 'none', transition: 'background 0.2s' }}
           onMouseEnter={e => { e.currentTarget.style.background = '#84cc16' }}
           onMouseLeave={e => { e.currentTarget.style.background = '#a3e635' }}
         >Buy more credits →</a>
@@ -240,7 +240,7 @@ export default function Dashboard() {
             <p style={{ color: '#5a5a66', fontSize: 14, lineHeight: 1.85, marginBottom: 32 }}>
               Purchase a plan to get your license key and start automating your Instagram growth.
             </p>
-            <a href="/#pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#a3e635', color: '#080808', padding: '13px 32px', borderRadius: 10, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 15, textDecoration: 'none', transition: 'background 0.2s' }}
+            <a href="/#pricing" onClick={e => { e.preventDefault(); window.location.href = '/#pricing' }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#a3e635', color: '#080808', padding: '13px 32px', borderRadius: 10, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 15, textDecoration: 'none', transition: 'background 0.2s' }}
               onMouseEnter={e => { e.currentTarget.style.background = '#84cc16' }}
               onMouseLeave={e => { e.currentTarget.style.background = '#a3e635' }}
             >View Plans →</a>
@@ -275,7 +275,7 @@ export default function Dashboard() {
             {data.credits_remaining < 100 && (
               <div style={{ background: 'rgba(251,191,36,0.04)', border: '1px solid rgba(251,191,36,0.13)', borderRadius: 12, padding: '14px 22px', marginBottom: 22, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
                 <span style={{ color: '#fbbf24', fontSize: 13, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600 }}>⚠️ {data.credits_remaining} credits remaining</span>
-                <a href="/#pricing" style={{ background: '#fbbf24', color: '#080808', padding: '8px 20px', borderRadius: 8, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, textDecoration: 'none', transition: 'background 0.2s' }}
+                <a href="/#pricing" onClick={e => { e.preventDefault(); window.location.href = '/#pricing' }} style={{ background: '#fbbf24', color: '#080808', padding: '8px 20px', borderRadius: 8, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, textDecoration: 'none', transition: 'background 0.2s' }}
                   onMouseEnter={e => { e.currentTarget.style.background = '#f59e0b' }}
                   onMouseLeave={e => { e.currentTarget.style.background = '#fbbf24' }}
                 >Top up</a>
