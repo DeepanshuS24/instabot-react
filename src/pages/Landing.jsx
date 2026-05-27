@@ -240,6 +240,32 @@ export default function Landing() {
     return () => clearInterval(t)
   }, [])
 
+  // Contact modal
+  const [contactOpen, setContactOpen] = useState(false)
+  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' })
+  const [contactStatus, setContactStatus] = useState(null) // null | 'sending' | 'ok' | 'error'
+
+  async function submitContact(e) {
+    e.preventDefault()
+    setContactStatus('sending')
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(contactForm)
+      })
+      const data = await r.json()
+      if (data.ok) {
+        setContactStatus('ok')
+        setContactForm({ name: '', email: '', message: '' })
+      } else {
+        setContactStatus('error')
+      }
+    } catch {
+      setContactStatus('error')
+    }
+  }
+
   // Section reveal refs
   const [featuresRef,  featuresVis]  = useReveal()
   const [stepsRef,     stepsVis]     = useReveal()
@@ -775,15 +801,20 @@ export default function Landing() {
               {[
                 { title: 'Product', links: [['#features','Features'],['#pricing','Pricing'],['#how-it-works','How it works'],['#faq','FAQ']] },
                 { title: 'Account', links: [['/dashboard','My Dashboard'],['#pricing','Buy Credits']] },
-                { title: 'Support', links: [['mailto:contact@instabot.com','Contact us'],['mailto:contact@instabot.com','Report issue'],['#faq','Help & FAQ']] },
+                { title: 'Support', links: [['__contact__','Contact us'],['__contact__','Report issue'],['#faq','Help & FAQ']] },
               ].map(col => (
                 <div key={col.title}>
                   <div style={{ color: '#5a5a66', fontSize: 11, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 22 }}>{col.title}</div>
                   {col.links.map(([href, label]) => (
-                    <a key={label} href={href} style={{ display: 'block', color: '#6a6a77', fontSize: 13, marginBottom: 14, transition: 'color .2s ease', textDecoration: 'none' }}
-                      onMouseEnter={e => { e.target.style.color = '#f2f2f2' }}
-                      onMouseLeave={e => { e.target.style.color = '#6a6a77' }}
-                    >{label}</a>
+                    href === '__contact__'
+                      ? <button key={label} onClick={() => { setContactOpen(true); setContactStatus(null) }} style={{ display: 'block', background: 'none', border: 'none', padding: 0, color: '#6a6a77', fontSize: 13, marginBottom: 14, transition: 'color .2s ease', cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}
+                          onMouseEnter={e => { e.target.style.color = '#f2f2f2' }}
+                          onMouseLeave={e => { e.target.style.color = '#6a6a77' }}
+                        >{label}</button>
+                      : <a key={label} href={href} style={{ display: 'block', color: '#6a6a77', fontSize: 13, marginBottom: 14, transition: 'color .2s ease', textDecoration: 'none' }}
+                          onMouseEnter={e => { e.target.style.color = '#f2f2f2' }}
+                          onMouseLeave={e => { e.target.style.color = '#6a6a77' }}
+                        >{label}</a>
                   ))}
                 </div>
               ))}
@@ -804,6 +835,106 @@ export default function Landing() {
           </div>
         </div>
       </footer>
+
+      {/* ── Contact Modal ── */}
+      {contactOpen && (
+        <div onClick={e => { if (e.target === e.currentTarget) setContactOpen(false) }} style={{
+          position: 'fixed', inset: 0, zIndex: 999,
+          background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(8px)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24
+        }}>
+          <div style={{
+            background: '#0d0d0f', border: '1px solid #1f1f24', borderRadius: 20,
+            padding: '40px', width: '100%', maxWidth: 480,
+            boxShadow: '0 32px 80px rgba(0,0,0,0.6)',
+            position: 'relative'
+          }}>
+            {/* Close button */}
+            <button onClick={() => setContactOpen(false)} style={{
+              position: 'absolute', top: 20, right: 20, background: 'rgba(255,255,255,0.05)',
+              border: '1px solid #1f1f24', borderRadius: 8, color: '#8a8a99',
+              width: 32, height: 32, cursor: 'pointer', fontSize: 16, display: 'flex',
+              alignItems: 'center', justifyContent: 'center'
+            }}>×</button>
+
+            <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 6 }}>Contact support</div>
+            <div style={{ color: '#6a6a77', fontSize: 13, fontFamily: 'Inter, sans-serif', marginBottom: 28 }}>We'll get back to you within 24 hours.</div>
+
+            {contactStatus === 'ok' ? (
+              <div style={{ textAlign: 'center', padding: '32px 0' }}>
+                <div style={{ fontSize: 40, marginBottom: 16 }}>✅</div>
+                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 18, marginBottom: 8 }}>Message sent!</div>
+                <div style={{ color: '#6a6a77', fontSize: 14, fontFamily: 'Inter, sans-serif', marginBottom: 24 }}>We'll reply to your email soon.</div>
+                <button onClick={() => setContactOpen(false)} style={{
+                  background: '#a3e635', color: '#080808', border: 'none', borderRadius: 10,
+                  padding: '12px 28px', fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700,
+                  fontSize: 14, cursor: 'pointer'
+                }}>Done</button>
+              </div>
+            ) : (
+              <form onSubmit={submitContact}>
+                {[
+                  { label: 'Your name', key: 'name', type: 'text', placeholder: 'Jane Smith' },
+                  { label: 'Email address', key: 'email', type: 'email', placeholder: 'jane@example.com' },
+                ].map(({ label, key, type, placeholder }) => (
+                  <div key={key} style={{ marginBottom: 16 }}>
+                    <label style={{ display: 'block', color: '#8a8a99', fontSize: 12, fontFamily: 'Inter, sans-serif', fontWeight: 500, marginBottom: 6 }}>{label}</label>
+                    <input
+                      type={type}
+                      required
+                      placeholder={placeholder}
+                      value={contactForm[key]}
+                      onChange={e => setContactForm(f => ({ ...f, [key]: e.target.value }))}
+                      style={{
+                        width: '100%', background: '#080808', border: '1px solid #1f1f24',
+                        borderRadius: 10, padding: '11px 14px', color: '#f2f2f2',
+                        fontFamily: 'Inter, sans-serif', fontSize: 14, outline: 'none',
+                        boxSizing: 'border-box', transition: 'border-color .2s'
+                      }}
+                      onFocus={e => { e.target.style.borderColor = '#a3e635' }}
+                      onBlur={e => { e.target.style.borderColor = '#1f1f24' }}
+                    />
+                  </div>
+                ))}
+
+                <div style={{ marginBottom: 24 }}>
+                  <label style={{ display: 'block', color: '#8a8a99', fontSize: 12, fontFamily: 'Inter, sans-serif', fontWeight: 500, marginBottom: 6 }}>Message</label>
+                  <textarea
+                    required
+                    rows={4}
+                    placeholder="Describe your issue or question..."
+                    value={contactForm.message}
+                    onChange={e => setContactForm(f => ({ ...f, message: e.target.value }))}
+                    style={{
+                      width: '100%', background: '#080808', border: '1px solid #1f1f24',
+                      borderRadius: 10, padding: '11px 14px', color: '#f2f2f2',
+                      fontFamily: 'Inter, sans-serif', fontSize: 14, outline: 'none',
+                      boxSizing: 'border-box', resize: 'vertical', transition: 'border-color .2s'
+                    }}
+                    onFocus={e => { e.target.style.borderColor = '#a3e635' }}
+                    onBlur={e => { e.target.style.borderColor = '#1f1f24' }}
+                  />
+                </div>
+
+                {contactStatus === 'error' && (
+                  <div style={{ color: '#f87171', fontSize: 13, fontFamily: 'Inter, sans-serif', marginBottom: 16 }}>
+                    Something went wrong. Please try again.
+                  </div>
+                )}
+
+                <button type="submit" disabled={contactStatus === 'sending'} style={{
+                  width: '100%', background: '#a3e635', color: '#080808', border: 'none',
+                  borderRadius: 10, padding: '13px', fontFamily: 'Space Grotesk, sans-serif',
+                  fontWeight: 700, fontSize: 15, cursor: contactStatus === 'sending' ? 'not-allowed' : 'pointer',
+                  opacity: contactStatus === 'sending' ? 0.7 : 1, transition: 'opacity .2s'
+                }}>
+                  {contactStatus === 'sending' ? 'Sending…' : 'Send message'}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
