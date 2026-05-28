@@ -18,7 +18,7 @@ export function useAuth() {
           const userData = {
             id: u.id,
             email: u.email,
-            name: u.user_metadata?.full_name || u.email,
+            name: u.user_metadata?.full_name || u.user_metadata?.name || u.email?.split('@')[0] || 'User',
             avatar: u.user_metadata?.avatar_url,
             token,
             refresh
