@@ -330,7 +330,7 @@ export default function Landing() {
     { q: 'How do credits work?',                        a: '1 credit = 1 successfully posted comment. Credits never expire. You only pay once and use them whenever you want.' },
     { q: 'What happens when I run out of credits?',     a: 'The extension will notify you when your balance is low. You can purchase more credits anytime from this page.' },
     { q: 'Do I need to keep Chrome open while running?',a: 'Yes, the extension runs in your Chrome browser. Keep the Instagram tab open for best results. You can schedule runs for convenient times.' },
-    { q: 'Can I use this on multiple Instagram accounts?', a: 'Each license key is tied to one Instagram session. For multiple accounts, purchase separate credit packages.' },
+    { q: 'Can I use this on multiple Instagram accounts?', a: 'Yes! One license key works across multiple Instagram accounts and browsers. Credits are shared from the same pool — if one account uses 10 credits, those 10 are deducted from your total. No double-spending, no waste.' },
     { q: 'How do I get my license key after purchase?', a: 'After payment, your license key is shown instantly on the confirmation page. You can also find it anytime in your Dashboard under your account.' },
   ]
 
