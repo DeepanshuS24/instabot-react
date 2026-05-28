@@ -263,6 +263,15 @@ export default function Dashboard() {
               <StatCard label="Last Active"     value={data.last_used ? fmt(data.last_used).split(',')[0] : 'Never'} />
             </div>
 
+            {/* ── Buy more credits ── */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 16 }}>
+              <a href="/#pricing" onClick={e => { e.preventDefault(); window.location.href = '/#pricing' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 22px', background: 'transparent', border: '1px solid rgba(163,230,53,0.3)', color: '#a3e635', borderRadius: 10, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, textDecoration: 'none', transition: 'all 0.2s' }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(163,230,53,0.08)'; e.currentTarget.style.borderColor = 'rgba(163,230,53,0.6)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'rgba(163,230,53,0.3)' }}
+              >+ Buy more credits</a>
+            </div>
+
             {/* ── Low credits warning ── */}
             {data.credits_remaining < 100 && (
               <div style={{ background: 'rgba(251,191,36,0.04)', border: '1px solid rgba(251,191,36,0.13)', borderRadius: 12, padding: '14px 22px', marginBottom: 22, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
