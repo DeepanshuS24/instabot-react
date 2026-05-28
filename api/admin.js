@@ -2,7 +2,7 @@ const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ymffvmliacufphfdesby.s
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY
 const ADMIN_SECRET = process.env.ADMIN_SECRET
 
-const PLAN_CREDITS = { starter: 650, growth: 3000, pro: 10000 }
+const PLAN_CREDITS = { starter: 1000, growth: 5000, pro: 10000 }
 
 function sbHeaders() {
   return {
@@ -73,7 +73,7 @@ module.exports = async function handler(req, res) {
       case 'create': {
         const { email, plan = 'starter', credits: rawCredits, key: customKey } = params
         if (!email) return res.status(400).json({ error: 'email required' })
-        const credits = parseInt(rawCredits) || PLAN_CREDITS[plan] || 650
+        const credits = parseInt(rawCredits) || PLAN_CREDITS[plan] || 1000
         const key = customKey || generateKey()
         const result = await sbPost('license_keys', {
           license_key: key, email, plan,
