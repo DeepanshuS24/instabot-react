@@ -197,7 +197,7 @@ function PricingCard({ name, price, comments, features, popular, visible, delay 
 
       <div style={{ marginBottom: 8, fontSize: 11, color: '#5a5a66', letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif' }}>{name}</div>
       <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 56, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.04em', marginBottom: 8 }}>
-        ${price}<span style={{ fontSize: 15, color: '#6a6a77', fontWeight: 400, fontFamily: 'Inter, sans-serif' }}> one-time</span>
+        ${price}
       </div>
       <div style={{ marginBottom: 28 }}>
         <span style={{ background: 'rgba(163,230,53,0.1)', border: '1px solid rgba(163,230,53,0.2)', borderRadius: 100, padding: '4px 12px', color: '#a3e635', fontSize: 12, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif' }}>
