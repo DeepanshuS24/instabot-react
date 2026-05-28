@@ -434,7 +434,7 @@ export default function Landing() {
               onMouseEnter={e => { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.transform = 'translateY(-3px) scale(1.02)'; e.currentTarget.style.boxShadow = '0 16px 50px rgba(163,230,53,0.32)' }}
               onMouseLeave={e => { e.currentTarget.style.background = '#a3e635'; e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none' }}
             >
-              Start for $9 <Arrow color="#080808" />
+              Start for $12 <Arrow color="#080808" />
             </a>
             <Link to="/dashboard" style={{
               color: '#8a8a99', padding: '15px 36px',
@@ -495,8 +495,8 @@ export default function Landing() {
           {[0, 1].map(outer => (
             <div key={outer} style={{ display: 'flex', flexShrink: 0 }}>
               {[
-                ['< 1s',  'Per Comment'], ['$9',   'Starts At'], ['0',    'Monthly Fees'],
-                ['1:1',   'Credit per Comment'], ['650',  'Starter Credits'], ['10,000', 'Pro Credits'],
+                ['< 1s',  'Per Comment'], ['$12',  'Starts At'], ['0',    'Monthly Fees'],
+                ['1:1',   'Credit per Comment'], ['1,000', 'Starter Credits'], ['10,000', 'Pro Credits'],
               ].map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 44px' }}>
                   <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 17, color: '#a3e635' }}>{item[0]}</span>
@@ -706,8 +706,8 @@ export default function Landing() {
           </div>
 
           <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'stretch' }}>
-            <PricingCard name="Starter" price={9}  comments={650}   visible={pricingVis} delay={100} features={['650 comments included','All features unlocked','History & analytics','Email support','≈ $0.014 per comment']} />
-            <PricingCard name="Growth"  price={39} comments={3000}  visible={pricingVis} delay={220} popular features={['3,000 comments included','All features unlocked','History & analytics','Priority support','≈ $0.013 per comment']} />
+            <PricingCard name="Starter" price={12} comments={1000}  visible={pricingVis} delay={100} features={['1,000 comments included','All features unlocked','History & analytics','Email support','≈ $0.012 per comment']} />
+            <PricingCard name="Growth"  price={49} comments={5000}  visible={pricingVis} delay={220} popular features={['5,000 comments included','All features unlocked','History & analytics','Priority support','≈ $0.010 per comment']} />
             <PricingCard name="Pro"     price={99} comments={10000} visible={pricingVis} delay={340} features={['10,000 comments included','All features unlocked','History & analytics','Dedicated support','≈ $0.010 per comment']} />
           </div>
 

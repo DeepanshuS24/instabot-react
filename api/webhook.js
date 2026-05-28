@@ -8,7 +8,7 @@ const PRODUCT_PLAN_MAP = {
   'pdt_0Nfpuqo4G1HgmvYmGgT2D': 'growth',
   'pdt_0Nfpv31HTYXtpJrMpJJ52': 'pro',
 }
-const PLAN_CREDITS = { starter: 650, growth: 3000, pro: 10000 }
+const PLAN_CREDITS = { starter: 1000, growth: 5000, pro: 10000 }
 
 function generateKey() {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
