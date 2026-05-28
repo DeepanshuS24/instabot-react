@@ -253,6 +253,16 @@ export default function Dashboard() {
 
             {/* ── Key + Credits ── */}
             <CopyKey licenseKey={data.license_key} />
+
+            {/* ── Buy more credits ── */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 10 }}>
+              <a href="/#pricing" onClick={e => { e.preventDefault(); window.location.href = '/#pricing' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 22px', background: 'transparent', border: '1px solid rgba(163,230,53,0.3)', color: '#a3e635', borderRadius: 10, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, textDecoration: 'none', transition: 'all 0.2s' }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(163,230,53,0.08)'; e.currentTarget.style.borderColor = 'rgba(163,230,53,0.6)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'rgba(163,230,53,0.3)' }}
+              >+ Buy more credits</a>
+            </div>
+
             <CreditsDisplay used={data.credits_used} total={data.credits_total} />
 
             {/* ── Stat cards ── */}
@@ -261,15 +271,6 @@ export default function Dashboard() {
               <StatCard label="Credits Used"    value={(data.credits_used    || 0).toLocaleString()} />
               <StatCard label="Credits Left"    value={(data.credits_remaining || 0).toLocaleString()} color={data.credits_remaining < 50 ? '#f87171' : '#f2f2f2'} />
               <StatCard label="Last Active"     value={data.last_used ? fmt(data.last_used).split(',')[0] : 'Never'} />
-            </div>
-
-            {/* ── Buy more credits ── */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 16 }}>
-              <a href="/#pricing" onClick={e => { e.preventDefault(); window.location.href = '/#pricing' }}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 22px', background: 'transparent', border: '1px solid rgba(163,230,53,0.3)', color: '#a3e635', borderRadius: 10, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, textDecoration: 'none', transition: 'all 0.2s' }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(163,230,53,0.08)'; e.currentTarget.style.borderColor = 'rgba(163,230,53,0.6)' }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'rgba(163,230,53,0.3)' }}
-              >+ Buy more credits</a>
             </div>
 
             {/* ── Low credits warning ── */}
