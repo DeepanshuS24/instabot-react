@@ -329,7 +329,7 @@ export default function Landing() {
     { q: 'Is InstaBot safe to use?',                    a: "InstaBot uses Instagram's official mobile API with human-like delays between actions. We recommend keeping delay at 15+ seconds between comments to stay safe. Use responsibly." },
     { q: 'How do credits work?',                        a: '1 credit = 1 successfully posted comment. Credits never expire. You only pay once and use them whenever you want.' },
     { q: 'What happens when I run out of credits?',     a: 'The extension will notify you when your balance is low. You can purchase more credits anytime from this page.' },
-    { q: 'Do I need to keep Chrome open while running?',a: 'Yes, the extension runs in your Chrome browser. Keep the Instagram tab open for best results. You can schedule runs for convenient times.' },
+    { q: 'Do I need to keep Chrome open while running?', a: 'Yes, Chrome needs to stay open while the extension runs, but you do not need to keep the Instagram tab open. The extension works in the background on any tab, so you can browse normally while it runs.' },
     { q: 'Can I use this on multiple Instagram accounts?', a: 'Yes! One license key works across multiple Instagram accounts and browsers. Credits are shared from the same pool, so whether you are running 1 account or multiple, it all comes out of the same balance.' },
     { q: 'How do I get my license key after purchase?', a: 'After payment, your license key is shown instantly on the confirmation page. You can also find it anytime in your Dashboard under your account.' },
   ]
