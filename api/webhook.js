@@ -4,9 +4,9 @@ const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ymffvmliacufphfdesby.s
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY
 
 const PRODUCT_PLAN_MAP = {
-  'pdt_0NfGSMDhAo4sgYSdCoZWN': 'starter',
-  'pdt_0NfGWDDQWOBZ9k25c5ak8': 'growth',
-  'pdt_0NfGWVtMvoqOkpDaEpJpq': 'pro',
+  'pdt_0Nfprw3UCpLjRLEXKt6R8': 'starter',
+  'pdt_0Nfpuqo4G1HgmvYmGgT2D': 'growth',
+  'pdt_0Nfpv31HTYXtpJrMpJJ52': 'pro',
 }
 const PLAN_CREDITS = { starter: 650, growth: 3000, pro: 10000 }
 
