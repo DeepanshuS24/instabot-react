@@ -310,7 +310,7 @@ export default function Landing() {
     { title: 'Rotating Comments',  desc: 'Add dozens of comment variants. InstaBot rotates them automatically so they never look spammy.' },
     { title: 'Precise Targeting',  desc: 'Add any post or reel to your queue via URL, right-click, or straight from your Instagram feed.' },
     { title: 'Safe & Undetected',  desc: "Human-like delays and jitter between comments. Uses Instagram's official mobile API." },
-    { title: 'Full Analytics',     desc: 'Track every comment — success, failures, timestamps. Export to CSV at any time.' },
+    { title: 'Full Analytics',     desc: 'Track every comment: success, failures, timestamps. Export to CSV at any time.' },
     { title: 'Smart Scheduling',   desc: 'Schedule runs at specific times every day. Set it once, let it run on autopilot forever.' },
   ]
   const fColors = ['#a3e635','#60a5fa','#c084fc','#34d399','#fb923c','#fbbf24']
@@ -330,7 +330,7 @@ export default function Landing() {
     { q: 'How do credits work?',                        a: '1 credit = 1 successfully posted comment. Credits never expire. You only pay once and use them whenever you want.' },
     { q: 'What happens when I run out of credits?',     a: 'The extension will notify you when your balance is low. You can purchase more credits anytime from this page.' },
     { q: 'Do I need to keep Chrome open while running?',a: 'Yes, the extension runs in your Chrome browser. Keep the Instagram tab open for best results. You can schedule runs for convenient times.' },
-    { q: 'Can I use this on multiple Instagram accounts?', a: 'Yes! One license key works across multiple Instagram accounts and browsers. Credits are shared from the same pool — if one account uses 10 credits, those 10 are deducted from your total. No double-spending, no waste.' },
+    { q: 'Can I use this on multiple Instagram accounts?', a: 'Yes! One license key works across multiple Instagram accounts and browsers. Credits are shared from the same pool, so whether you are running 1 account or multiple, it all comes out of the same balance.' },
     { q: 'How do I get my license key after purchase?', a: 'After payment, your license key is shown instantly on the confirmation page. You can also find it anytime in your Dashboard under your account.' },
   ]
 
@@ -466,7 +466,7 @@ export default function Landing() {
               </div>
               <div style={{ flex: 1, background: 'rgba(255,255,255,0.05)', borderRadius: 5, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 6, margin: '0 8px' }}>
                 <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#a3e635', boxShadow: '0 0 6px rgba(163,230,53,0.9)', animation: 'pulse 1.6s infinite' }} />
-                <span style={{ color: '#3a3a44', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>instabot — running</span>
+                <span style={{ color: '#3a3a44', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>instabot · running</span>
               </div>
             </div>
             {/* Content row */}
@@ -597,7 +597,7 @@ export default function Landing() {
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.55), transparent)' }} />
                 <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(163,230,53,0.07)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>01</div>
                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, marginTop: 4, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Install the Extension</div>
-                <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Add InstaBot to Chrome in under a minute. One click from our website — no coding required.</div>
+                <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Add InstaBot to Chrome in under a minute. One click from our website, no coding required.</div>
                 {/* Chrome store mockup */}
                 <div style={{ background: '#080808', border: '1px solid #1f1f24', borderRadius: 14, padding: 16, marginTop: 24 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
@@ -716,7 +716,7 @@ export default function Landing() {
             opacity:   pricingVis ? 1 : 0,
             transition: 'opacity .8s cubic-bezier(0.22,1,.36,1) .5s',
           }}>
-            After purchase you will receive a license key via email — paste it in the extension Settings tab to activate.
+            After purchase, your license key is shown on the confirmation page. Paste it in the extension Settings tab to activate.
           </p>
         </div>
       </section>
