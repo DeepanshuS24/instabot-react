@@ -148,7 +148,7 @@ function PricingCard({ name, price, comments, features, popular, visible, delay 
   function handleBuy(e) {
     if (!user) {
       e.preventDefault()
-      navigate('/signup')
+      navigate(`/signup?plan=${name.toLowerCase()}`)
     }
     // if logged in, the href does its job naturally
   }

@@ -1,18 +1,28 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from '../components/Navbar.jsx'
-import { sbGet, sbPost, sbPatch, generateKey, ADMIN_SECRET } from '../supabase.js'
 
 const PLAN_CREDITS = { starter: 650, growth: 3000, pro: 10000 }
 
+// All admin operations go through /api/admin (password verified server-side)
+async function adminCall(password, action, params = {}) {
+  const res = await fetch('/api/admin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password, action, ...params })
+  })
+  return res.json()
+}
+
 export default function Admin() {
-  const [authed, setAuthed]     = useState(() => sessionStorage.getItem('ib_admin') === '1')
+  const [authed, setAuthed]     = useState(false)
+  const [adminPwd, setAdminPwd] = useState('')   // never stored — used only for API calls
   const [password, setPassword] = useState('')
   const [keys, setKeys]         = useState([])
   const [usage, setUsage]       = useState([])
   const [loading, setLoading]   = useState(false)
   const [search, setSearch]     = useState('')
   const [tab, setTab]           = useState('keys')
-  const [modal, setModal]       = useState(null)  // 'create' | 'credits' | null
+  const [modal, setModal]       = useState(null)
   const [form, setForm]         = useState({ email: '', plan: 'starter', credits: '', key: '' })
   const [msg, setMsg]           = useState('')
 
@@ -21,29 +31,29 @@ export default function Admin() {
   async function loadAll() {
     setLoading(true)
     try {
-      const k = await sbGet('license_keys', { 'order': 'created_at.desc', 'select': 'license_key,email,plan,credits_remaining,credits_total,credits_used,success_count,last_used,revoked,created_at' })
-      setKeys(k || [])
-      const u = await sbGet('usage_log', { 'order': 'created_at.desc', 'limit': '200', 'select': 'created_at,license_key,post_url,comment,status' })
-      setUsage(u || [])
+      const data = await adminCall(adminPwd, 'list')
+      if (data.error) { setMsg('Session expired — please log in again'); setAuthed(false); return }
+      setKeys(data.keys || [])
+      setUsage(data.usage || [])
     } finally { setLoading(false) }
   }
 
-  function login() {
-    if (password === ADMIN_SECRET) { sessionStorage.setItem('ib_admin', '1'); setAuthed(true) }
-    else setMsg('Wrong password')
+  async function login() {
+    const data = await adminCall(password, 'list')
+    if (data.error) { setMsg('Wrong password'); return }
+    setAdminPwd(password)  // keep in memory only — never in localStorage
+    setPassword('')
+    setKeys(data.keys || [])
+    setUsage(data.usage || [])
+    setAuthed(true)
   }
 
   async function createKey() {
-    const credits = parseInt(form.credits) || PLAN_CREDITS[form.plan] || 650
-    const key = form.key || generateKey()
-    const result = await sbPost('license_keys', {
-      license_key: key, email: form.email, plan: form.plan,
-      credits_total: credits, credits_remaining: credits,
-      credits_used: 0, success_count: 0, revoked: false,
-      created_at: new Date().toISOString()
+    const data = await adminCall(adminPwd, 'create', {
+      email: form.email, plan: form.plan, credits: form.credits, key: form.key
     })
-    if (result?.code) { setMsg('Error: ' + (result.message || 'Failed')); return }
-    setMsg(`✓ Created: ${key}`)
+    if (data.error) { setMsg('Error: ' + data.error); return }
+    setMsg('✓ Created: ' + data.key)
     setModal(null)
     setForm({ email: '', plan: 'starter', credits: '', key: '' })
     loadAll()
@@ -54,10 +64,11 @@ export default function Admin() {
     if (!cur) { setMsg('Key not found'); return }
     const add = parseInt(form.credits)
     if (!add) { setMsg('Enter amount'); return }
-    await sbPatch('license_keys', { 'license_key': `eq.${form.key}` }, {
-      credits_remaining: cur.credits_remaining + add,
-      credits_total: cur.credits_total + add
+    const data = await adminCall(adminPwd, 'add-credits', {
+      key: form.key, credits: form.credits,
+      currentRemaining: cur.credits_remaining, currentTotal: cur.credits_total
     })
+    if (data.error) { setMsg('Error: ' + data.error); return }
     setMsg(`✓ Added ${add} credits to ${form.key}`)
     setModal(null)
     loadAll()
@@ -65,7 +76,7 @@ export default function Admin() {
 
   async function revokeKey(key) {
     if (!confirm(`Revoke ${key}?`)) return
-    await sbPatch('license_keys', { 'license_key': `eq.${key}` }, { revoked: true })
+    await adminCall(adminPwd, 'revoke', { key })
     loadAll()
   }
 

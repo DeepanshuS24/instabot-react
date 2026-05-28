@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { SUPABASE_URL, SUPABASE_KEY } from '../supabase.js'
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../supabase.js'
 
 async function signUp(email, password) {
   const r = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
     method: 'POST',
-    headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password })
   })
   return r.json()
@@ -14,7 +14,7 @@ async function signUp(email, password) {
 async function signIn(email, password) {
   const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
     method: 'POST',
-    headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password })
   })
   return r.json()
@@ -23,6 +23,15 @@ async function signIn(email, password) {
 async function signInWithGoogle() {
   const redirectTo = encodeURIComponent(`${window.location.origin}/dashboard`)
   window.location.href = `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${redirectTo}`
+}
+
+async function sendPasswordReset(email) {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/recover`, {
+    method: 'POST',
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, redirectTo: `${window.location.origin}/login` })
+  })
+  return r.ok ? {} : r.json()
 }
 
 function AuthLayout({ children, title, sub, plan }) {
@@ -141,9 +150,23 @@ export function Login() {
   const [password, setPassword] = useState('')
   const [loading, setLoading]   = useState(false)
   const [error, setError]       = useState('')
+  const [resetMode, setResetMode]   = useState(false)
+  const [resetSent, setResetSent]   = useState(false)
+  const [resetLoading, setResetLoading] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
   const plan     = new URLSearchParams(location.search).get('plan')
+
+  async function handleReset(e) {
+    e.preventDefault()
+    if (!email) { setError('Enter your email address above first'); return }
+    setResetLoading(true); setError('')
+    try {
+      await sendPasswordReset(email)
+      setResetSent(true)
+    } catch { setError('Could not send reset email. Try again.') }
+    finally { setResetLoading(false) }
+  }
 
   async function handleLogin(e) {
     e.preventDefault()
@@ -153,8 +176,15 @@ export function Login() {
       const data = await signIn(email, password)
       if (data.error || data.error_description) { setError(data.error_description || data.error || 'Login failed'); return }
       if (data.access_token) {
-        localStorage.setItem('ib_token', data.access_token)
-        localStorage.setItem('ib_user', JSON.stringify({ email, id: data.user?.id }))
+        const userData = {
+          id:     data.user?.id,
+          email:  data.user?.email || email,
+          name:   data.user?.user_metadata?.full_name || email,
+          avatar: data.user?.user_metadata?.avatar_url || null,
+          token:  data.access_token,
+          refresh: data.refresh_token || null,
+        }
+        localStorage.setItem('ib_session', JSON.stringify(userData))
         navigate('/dashboard')
       }
     } catch { setError('Connection failed. Try again.') }
@@ -170,9 +200,39 @@ export function Login() {
         <InputField type="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} />
         <label style={labelStyle}>Password</label>
         <InputField type="password" placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} style={{ marginBottom: 8 }} />
-        <div style={{ textAlign: 'right', marginBottom: 24 }}>
-          <span style={{ color: '#3a3a44', fontSize: 12, cursor: 'pointer' }}>Forgot password?</span>
+        <div style={{ textAlign: 'right', marginBottom: resetSent ? 12 : 24 }}>
+          <span
+            onClick={() => { setResetMode(m => !m); setResetSent(false); setError('') }}
+            style={{ color: '#6a6a77', fontSize: 12, cursor: 'pointer', transition: 'color .2s' }}
+            onMouseEnter={e => { e.target.style.color = '#a3e635' }}
+            onMouseLeave={e => { e.target.style.color = '#6a6a77' }}
+          >Forgot password?</span>
         </div>
+
+        {resetMode && !resetSent && (
+          <div style={{ background: 'rgba(163,230,53,0.04)', border: '1px solid rgba(163,230,53,0.15)', borderRadius: 10, padding: '14px 16px', marginBottom: 20 }}>
+            <p style={{ color: '#8a8a99', fontSize: 12, lineHeight: 1.7, margin: '0 0 12px', fontFamily: 'Inter, sans-serif' }}>
+              Enter your email above, then click the button below to receive a reset link.
+            </p>
+            <button type="button" onClick={handleReset} disabled={resetLoading} style={{
+              width: '100%', background: 'transparent', border: '1px solid rgba(163,230,53,0.3)',
+              color: '#a3e635', borderRadius: 8, padding: '9px', fontSize: 13,
+              fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, cursor: resetLoading ? 'not-allowed' : 'pointer',
+              opacity: resetLoading ? 0.6 : 1, transition: 'all .2s'
+            }}
+              onMouseEnter={e => { if (!resetLoading) e.currentTarget.style.background = 'rgba(163,230,53,0.08)' }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
+            >{resetLoading ? 'Sending…' : 'Send reset link'}</button>
+          </div>
+        )}
+
+        {resetSent && (
+          <div style={{ background: 'rgba(163,230,53,0.06)', border: '1px solid rgba(163,230,53,0.2)', borderRadius: 10, padding: '12px 16px', marginBottom: 20, textAlign: 'center' }}>
+            <div style={{ color: '#a3e635', fontSize: 13, fontWeight: 600, fontFamily: 'Space Grotesk, sans-serif', marginBottom: 4 }}>✓ Reset link sent</div>
+            <div style={{ color: '#6a6a77', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>Check your inbox at <strong style={{ color: '#8a8a99' }}>{email}</strong></div>
+          </div>
+        )}
+
         {error && <ErrorBox msg={error} />}
         <button type="submit" disabled={loading} style={btnStyle}
           onMouseEnter={e => { if (!loading) { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(163,230,53,0.25)' } }}

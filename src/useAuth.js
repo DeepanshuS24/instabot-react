@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { SUPABASE_URL, SUPABASE_KEY } from './supabase.js'
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase.js'
 
 export function useAuth() {
   const [user, setUser] = useState(null)
@@ -13,7 +13,7 @@ export function useAuth() {
       const refresh = params.get('refresh_token')
       if (token) {
         fetch(`${SUPABASE_URL}/auth/v1/user`, {
-          headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${token}` }
+          headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${token}` }
         }).then(r => r.json()).then(u => {
           const userData = {
             id: u.id,
@@ -40,6 +40,8 @@ export function useAuth() {
 
   function signOut() {
     localStorage.removeItem('ib_session')
+    localStorage.removeItem('ib_token')   // clean up old keys
+    localStorage.removeItem('ib_user')
     setUser(null)
     window.location.href = '/'
   }

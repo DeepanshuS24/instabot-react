@@ -1,7 +1,7 @@
 const { Webhook } = require('standardwebhooks')
 
-const SUPABASE_URL = 'https://ymffvmliacufphfdesby.supabase.co'
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltZmZ2bWxpYWN1ZnBoZmRlc2J5Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3OTA4MzQ5MiwiZXhwIjoyMDk0NjU5NDkyfQ.lVCm3ySiKrhmuXKf54IdLXmvop1lak6XyzhdHGU2tpQ'
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ymffvmliacufphfdesby.supabase.co'
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY
 
 const PRODUCT_PLAN_MAP = {
   'pdt_0NfGSMDhAo4sgYSdCoZWN': 'starter',

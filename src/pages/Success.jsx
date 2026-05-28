@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
-import { sbGet } from '../supabase.js'
 
 export default function Success() {
   const params  = new URLSearchParams(window.location.search)
@@ -15,13 +14,13 @@ export default function Success() {
     if (status === 'succeeded' && email) {
       setTimeout(async () => {
         try {
-          const rows = await sbGet('license_keys', {
-            'email': `eq.${email}`,
-            'order': 'created_at.desc',
-            'limit': '1',
-            'select': 'license_key,plan,credits_total'
+          const res  = await fetch('/api/license', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, keyOnly: true })
           })
-          if (rows && rows.length > 0) setKey(rows[0].license_key)
+          const data = await res.json()
+          if (data.found) setKey(data.license.license_key)
         } catch (e) { console.error(e) }
         setLoading(false)
       }, 3000)
@@ -93,12 +92,12 @@ export default function Success() {
 
               ) : (
                 <div style={{ marginBottom: 28 }}>
-                  <p style={{ color: '#8a8a99', fontSize: 14, lineHeight: 1.75, marginBottom: 14 }}>Your license key has been sent to</p>
-                  <div style={{ background: '#111116', border: '1px solid #2a2a2e', borderRadius: 10, padding: '12px 18px', fontFamily: 'JetBrains Mono, monospace', color: '#a3e635', fontSize: 13, marginBottom: 16 }}>
-                    {email || 'your email'}
-                  </div>
+                  <div style={{ fontSize: 36, marginBottom: 14 }}>🔑</div>
+                  <p style={{ color: '#8a8a99', fontSize: 14, lineHeight: 1.75, marginBottom: 8 }}>
+                    Your license key is ready — head to your Dashboard to find it.
+                  </p>
                   <p style={{ color: '#5a5a66', fontSize: 13, lineHeight: 1.75 }}>
-                    Check your inbox. You can also find your key in the Dashboard.
+                    It's linked to <strong style={{ color: '#f2f2f2' }}>{email || 'your account'}</strong> and available anytime under your account.
                   </p>
                 </div>
               )}
@@ -120,7 +119,7 @@ export default function Success() {
               <div style={{ width: 72, height: 72, borderRadius: '50%', margin: '0 auto 24px', background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32 }}>❌</div>
               <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 28, marginBottom: 12, letterSpacing: '-0.02em' }}>Payment failed</h2>
               <p style={{ color: '#8a8a99', fontSize: 14, marginBottom: 32, lineHeight: 1.7 }}>Something went wrong. Please try again or contact support.</p>
-              <a href="/#pricing" style={{
+              <a href="/#pricing" onClick={e => { e.preventDefault(); window.location.href = '/#pricing' }} style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                 background: '#a3e635', color: '#080808', padding: '14px',
                 borderRadius: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700,

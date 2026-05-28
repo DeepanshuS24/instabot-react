@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import { useAuth } from '../useAuth.js'
-import { sbGet } from '../supabase.js'
 
 function StatCard({ label, value, color = '#f2f2f2', sub }) {
   const isAccent = color !== '#f2f2f2'
@@ -127,22 +126,15 @@ export default function Dashboard() {
   async function loadData(email) {
     setLoading(true); setError(''); setNoPlan(false)
     try {
-      const rows = await sbGet('license_keys', {
-        'email':   'eq.' + email,
-        'revoked': 'eq.false',
-        'order':   'created_at.desc',
-        'limit':   '1',
-        'select':  'license_key,email,plan,credits_remaining,credits_total,credits_used,success_count,last_used,revoked'
+      const res  = await fetch('/api/license', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
       })
-      if (!rows || rows.length === 0) { setNoPlan(true); setData(null); setLoading(false); return }
-      setData(rows[0])
-      const u = await sbGet('usage_log', {
-        'license_key': 'eq.' + rows[0].license_key,
-        'order':       'created_at.desc',
-        'limit':       '50',
-        'select':      'created_at,post_url,comment,status'
-      })
-      setUsage(u || [])
+      const data = await res.json()
+      if (!data.found) { setNoPlan(true); setData(null); setLoading(false); return }
+      setData(data.license)
+      setUsage(data.usage || [])
     } catch { setError('Connection failed. Try again.') }
     finally   { setLoading(false) }
   }
