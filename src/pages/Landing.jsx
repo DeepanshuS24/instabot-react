@@ -141,16 +141,20 @@ function Arrow({ size = 14, color = 'currentColor' }) {
 
 // ─── Pricing card ─────────────────────────────────────────────────────────────
 function PricingCard({ name, price, comments, features, popular, visible, delay }) {
-  const payLink = DODO_LINKS[name.toLowerCase()] || '#'
   const { user } = useAuth()
   const navigate = useNavigate()
+
+  const baseLink = DODO_LINKS[name.toLowerCase()] || '#'
+  const payLink  = baseLink !== '#' && user?.email
+    ? `${baseLink}&email=${encodeURIComponent(user.email)}`
+    : baseLink
 
   function handleBuy(e) {
     if (!user) {
       e.preventDefault()
       navigate(`/signup?plan=${name.toLowerCase()}`)
     }
-    // if logged in, the href does its job naturally
+    // if logged in, href opens checkout with email pre-filled
   }
 
   return (
