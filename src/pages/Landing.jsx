@@ -111,9 +111,9 @@ function FAQItem({ q, a }) {
 
 // ─── Dodo payment links ───────────────────────────────────────────────────────
 const DODO_LINKS = {
-  starter: 'https://checkout.dodopayments.com/buy/pdt_0Nfprw3UCpLjRLEXKt6R8?quantity=1&redirect_url=https://instabot-react.vercel.app%2Fsuccess',
-  growth:  'https://checkout.dodopayments.com/buy/pdt_0Nfpuqo4G1HgmvYmGgT2D?quantity=1&redirect_url=https://instabot-react.vercel.app%2Fsuccess',
-  pro:     'https://checkout.dodopayments.com/buy/pdt_0Nfpv31HTYXtpJrMpJJ52?quantity=1&redirect_url=https://instabot-react.vercel.app%2Fsuccess',
+  starter: 'https://checkout.dodopayments.com/buy/pdt_0Nfprw3UCpLjRLEXKt6R8?quantity=1&redirect_url=https://komently.in%2Fsuccess',
+  growth:  'https://checkout.dodopayments.com/buy/pdt_0Nfpuqo4G1HgmvYmGgT2D?quantity=1&redirect_url=https://komently.in%2Fsuccess',
+  pro:     'https://checkout.dodopayments.com/buy/pdt_0Nfpv31HTYXtpJrMpJJ52?quantity=1&redirect_url=https://komently.in%2Fsuccess',
 }
 
 // ─── Shared micro-components ──────────────────────────────────────────────────
