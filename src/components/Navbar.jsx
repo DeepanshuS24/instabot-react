@@ -36,7 +36,7 @@ export default function Navbar() {
           flexShrink: 0
         }}>I</div>
         <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 18, letterSpacing: '-0.01em' }}>
-          insta<span style={{ color: '#3a3a44' }}>bot</span>
+          Kom<span style={{ color: '#3a3a44' }}>ently</span>
         </span>
       </Link>
 

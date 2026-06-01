@@ -35,10 +35,10 @@ module.exports = async function handler(req, res) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      from: 'InstaBot Contact <onboarding@resend.dev>',
+      from: 'Komently Contact <onboarding@resend.dev>',
       to: process.env.OWNER_EMAIL,
       reply_to: email,
-      subject: 'InstaBot contact form: ' + name,
+      subject: 'Komently contact form: ' + name,
       html
     })
   })

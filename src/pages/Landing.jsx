@@ -307,7 +307,7 @@ export default function Landing() {
 
   const features = [
     { title: 'Lightning Fast',     desc: 'Posts comments in under a second per post. Process hundreds of posts in minutes with smart rate limiting.' },
-    { title: 'Rotating Comments',  desc: 'Add dozens of comment variants. InstaBot rotates them automatically so they never look spammy.' },
+    { title: 'Rotating Comments',  desc: 'Add dozens of comment variants. Komently rotates them automatically so they never look spammy.' },
     { title: 'Precise Targeting',  desc: 'Add any post or reel to your queue via URL, right-click, or straight from your Instagram feed.' },
     { title: 'Safe & Undetected',  desc: "Human-like delays and jitter between comments. Uses Instagram's official mobile API." },
     { title: 'Full Analytics',     desc: 'Track every comment: success, failures, timestamps. Export to CSV at any time.' },
@@ -326,7 +326,7 @@ export default function Landing() {
   ]
 
   const faqs = [
-    { q: 'Is InstaBot safe to use?',                    a: "InstaBot uses Instagram's official mobile API with human-like delays between actions. We recommend keeping delay at 15+ seconds between comments to stay safe. Use responsibly." },
+    { q: 'Is Komently safe to use?',                    a: "Komently uses Instagram's official mobile API with human-like delays between actions. We recommend keeping delay at 15+ seconds between comments to stay safe. Use responsibly." },
     { q: 'How do credits work?',                        a: '1 credit = 1 successfully posted comment. Credits never expire. You only pay once and use them whenever you want.' },
     { q: 'What happens when I run out of credits?',     a: 'The extension will notify you when your balance is low. You can purchase more credits anytime from this page.' },
     { q: 'Do I need to keep Chrome open while running?', a: 'Yes, Chrome needs to stay open while the extension runs, but you do not need to keep the Instagram tab open. The extension works in the background on any tab, so you can browse normally while it runs.' },
@@ -466,7 +466,7 @@ export default function Landing() {
               </div>
               <div style={{ flex: 1, background: 'rgba(255,255,255,0.05)', borderRadius: 5, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 6, margin: '0 8px' }}>
                 <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#a3e635', boxShadow: '0 0 6px rgba(163,230,53,0.9)', animation: 'pulse 1.6s infinite' }} />
-                <span style={{ color: '#3a3a44', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>instabot · running</span>
+                <span style={{ color: '#3a3a44', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>komently · running</span>
               </div>
             </div>
             {/* Content row */}
@@ -597,13 +597,13 @@ export default function Landing() {
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.55), transparent)' }} />
                 <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(163,230,53,0.07)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>01</div>
                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, marginTop: 4, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Install the Extension</div>
-                <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Add InstaBot to Chrome in under a minute. One click from our website, no coding required.</div>
+                <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Add Komently to Chrome in under a minute. One click from our website, no coding required.</div>
                 {/* Chrome store mockup */}
                 <div style={{ background: '#080808', border: '1px solid #1f1f24', borderRadius: 14, padding: 16, marginTop: 24 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
                     <div style={{ width: 40, height: 40, borderRadius: 11, background: 'linear-gradient(135deg, #a3e635, #4ade80)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 900, color: '#080808', fontFamily: 'Space Grotesk, sans-serif', flexShrink: 0 }}>I</div>
                     <div>
-                      <div style={{ color: '#f2f2f2', fontSize: 13, fontWeight: 600, fontFamily: 'Space Grotesk, sans-serif', marginBottom: 3 }}>InstaBot</div>
+                      <div style={{ color: '#f2f2f2', fontSize: 13, fontWeight: 600, fontFamily: 'Space Grotesk, sans-serif', marginBottom: 3 }}>Komently</div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <span style={{ color: '#a3e635', fontSize: 11 }}>★★★★★</span>
                         <span style={{ color: '#3a3a44', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>4.9 · 2.4k users</span>
@@ -768,7 +768,7 @@ export default function Landing() {
             Ready to grow<br /><span className="gradient-text">on autopilot?</span>
           </h2>
           <p style={{ color: '#8a8a99', fontSize: 15, marginBottom: 48, lineHeight: 1.8 }}>
-            Join thousands of creators using InstaBot to grow their Instagram presence automatically.
+            Join thousands of creators using Komently to grow their Instagram presence automatically.
           </p>
           <a href="#pricing" style={{
             background: '#a3e635', color: '#080808', padding: '17px 44px',
@@ -798,7 +798,7 @@ export default function Landing() {
             <div style={{ maxWidth: 260 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
                 <div style={{ width: 30, height: 30, borderRadius: 8, background: 'linear-gradient(135deg, #a3e635, #4ade80)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 900, color: '#080808', fontFamily: 'Space Grotesk, sans-serif' }}>I</div>
-                <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>insta<span style={{ color: '#6a6a77' }}>bot</span></span>
+                <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>Kom<span style={{ color: '#6a6a77' }}>ently</span></span>
               </div>
               <p style={{ color: '#6a6a77', fontSize: 13, lineHeight: 1.9, marginBottom: 22 }}>
                 Automate your Instagram growth with rotating comments. Built for creators, agencies, and brands.
@@ -836,7 +836,7 @@ export default function Landing() {
 
           <div style={{ height: 1, background: 'rgba(255,255,255,0.05)', marginBottom: 28 }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
-            <span style={{ color: '#6a6a77', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>© 2026 InstaBot. All rights reserved.</span>
+            <span style={{ color: '#6a6a77', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>© 2026 Komently. All rights reserved.</span>
             <div style={{ display: 'flex', gap: 28 }}>
               {['Privacy Policy','Terms of Service'].map(label => (
                 <a key={label} href="#" style={{ color: '#6a6a77', fontSize: 12, transition: 'color .2s ease', textDecoration: 'none' }}

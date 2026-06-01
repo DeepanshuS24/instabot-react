@@ -86,7 +86,7 @@ export default function Admin() {
     const csv = rows.map(r => r.join(',')).join('\n')
     const a = document.createElement('a')
     a.href = 'data:text/csv,' + encodeURIComponent(csv)
-    a.download = 'instabot-keys.csv'
+    a.download = 'komently-keys.csv'
     a.click()
   }
 

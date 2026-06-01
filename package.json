@@ -1,5 +1,5 @@
 {
-  "name": "instabot-site",
+  "name": "komently-site",
   "version": "1.0.0",
   "scripts": {
     "postinstall": "chmod +x node_modules/.bin/vite",
