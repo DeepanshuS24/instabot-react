@@ -174,7 +174,10 @@ export function Login() {
     setLoading(true); setError('')
     try {
       const data = await signIn(email, password)
-      if (data.error || data.error_description) { setError(data.error_description || data.error || 'Login failed'); return }
+      if (data.error || data.error_description || data.msg || data.message) {
+        setError(data.error_description || data.msg || data.message || data.error || 'Login failed')
+        return
+      }
       if (data.access_token) {
         const userData = {
           id:     data.user?.id,
