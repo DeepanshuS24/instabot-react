@@ -44,7 +44,7 @@ function AuthLayout({ children, title, sub, plan }) {
         {/* Logo */}
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', marginBottom: 40, textDecoration: 'none' }}>
           <div style={{ width: 32, height: 32, borderRadius: 9, background: 'linear-gradient(135deg, #a3e635, #4ade80)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 900, color: '#080808', fontFamily: 'Space Grotesk, sans-serif' }}>I</div>
-          <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>Kom<span style={{ color: '#3a3a44' }}>ently</span></span>
+          <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>Komently</span>
         </Link>
 
         {plan && (
