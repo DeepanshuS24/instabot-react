@@ -797,7 +797,7 @@ export default function Landing() {
             {/* Brand */}
             <div style={{ maxWidth: 260 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-                <div style={{ width: 30, height: 30, borderRadius: 8, background: 'linear-gradient(135deg, #a3e635, #4ade80)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 900, color: '#080808', fontFamily: 'Space Grotesk, sans-serif' }}>I</div>
+                <img src="/logo.png" alt="Komently" style={{ width: 30, height: 30, borderRadius: 8, objectFit: 'cover' }} />
                 <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>Komently</span>
               </div>
               <p style={{ color: '#6a6a77', fontSize: 13, lineHeight: 1.9, marginBottom: 22 }}>
