@@ -838,8 +838,8 @@ export default function Landing() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
             <span style={{ color: '#6a6a77', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>© 2026 Komently. All rights reserved.</span>
             <div style={{ display: 'flex', gap: 28 }}>
-              {['Privacy Policy','Terms of Service'].map(label => (
-                <a key={label} href="#" style={{ color: '#6a6a77', fontSize: 12, transition: 'color .2s ease', textDecoration: 'none' }}
+              {[['Privacy Policy', '/privacy'], ['Terms of Service', '#']].map(([label, href]) => (
+                <a key={label} href={href} style={{ color: '#6a6a77', fontSize: 12, transition: 'color .2s ease', textDecoration: 'none' }}
                   onMouseEnter={e => { e.target.style.color = '#f2f2f2' }}
                   onMouseLeave={e => { e.target.style.color = '#6a6a77' }}
                 >{label}</a>
