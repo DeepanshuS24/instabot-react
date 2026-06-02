@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from '../components/Navbar.jsx'
 
-const PLAN_CREDITS = { starter: 650, growth: 3000, pro: 10000 }
+const PLAN_CREDITS = { starter: 1000, growth: 5000, pro: 10000 }
 
 // All admin operations go through /api/admin (password verified server-side)
 async function adminCall(password, action, params = {}) {
@@ -101,7 +101,7 @@ export default function Admin() {
   )
 
   const totalRevenue = keys.filter(k => !k.revoked).reduce((sum, k) => {
-    const prices = { starter: 9, growth: 39, pro: 99 }
+    const prices = { starter: 12, growth: 49, pro: 99 }
     return sum + (prices[k.plan] || 0)
   }, 0)
 
@@ -273,8 +273,8 @@ export default function Admin() {
                 style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 10 }} />
               <select value={form.plan} onChange={e => setForm({...form, plan: e.target.value, credits: ''})}
                 style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 10 }}>
-                <option value="starter">Starter (650 credits)</option>
-                <option value="growth">Growth (3,000 credits)</option>
+                <option value="starter">Starter (1,000 credits)</option>
+                <option value="growth">Growth (5,000 credits)</option>
                 <option value="pro">Pro (10,000 credits)</option>
               </select>
               <input placeholder={`Custom credits (default: ${PLAN_CREDITS[form.plan]})`} value={form.credits} onChange={e => setForm({...form, credits: e.target.value})}
