@@ -182,7 +182,7 @@ export function Login() {
         const userData = {
           id:     data.user?.id,
           email:  data.user?.email || email,
-          name:   data.user?.user_metadata?.full_name || email,
+          name:   data.user?.user_metadata?.full_name || data.user?.user_metadata?.name || email?.split('@')[0] || 'User',
           avatar: data.user?.user_metadata?.avatar_url || null,
           token:  data.access_token,
           refresh: data.refresh_token || null,
