@@ -610,7 +610,7 @@ export default function Landing() {
                       </div>
                     </div>
                   </div>
-                  <div style={{ background: '#a3e635', color: '#080808', borderRadius: 9, padding: '10px 0', textAlign: 'center', fontSize: 13, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif' }}>+ Add to Chrome</div>
+                  <a href="https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo" target="_blank" rel="noreferrer" style={{ display: 'block', background: '#a3e635', color: '#080808', borderRadius: 9, padding: '10px 0', textAlign: 'center', fontSize: 13, fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', textDecoration: 'none' }}>+ Add to Chrome</a>
                 </div>
               </div>
 
