@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /success
+
+Sitemap: https://www.komently.in/sitemap.xml
