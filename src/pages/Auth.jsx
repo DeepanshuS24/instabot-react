@@ -42,7 +42,8 @@ function AuthLayout({ children, title, sub, plan }) {
 
       <div style={{ width: '100%', maxWidth: 420, position: 'relative', zIndex: 1 }}>
         {/* Logo */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', marginBottom: 40, textDecoration: 'none' }}>
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', marginBottom: 40, textDecoration: 'none' }}
+          onClick={e => { e.preventDefault(); window.location.href = '/' }}>
           <img src="/logo.png" alt="Komently" style={{ width: 32, height: 32, borderRadius: 9, objectFit: 'cover' }} />
           <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>Komently</span>
         </Link>

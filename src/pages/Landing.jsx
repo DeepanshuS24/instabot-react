@@ -839,10 +839,11 @@ export default function Landing() {
           <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '48px 64px', marginBottom: 64 }}>
             {/* Brand */}
             <div style={{ maxWidth: 260 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
+              <a href="/" onClick={e => { e.preventDefault(); window.location.href = '/' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18, textDecoration: 'none', cursor: 'pointer' }}>
                 <img src="/logo.png" alt="Komently" style={{ width: 30, height: 30, borderRadius: 8, objectFit: 'cover' }} />
-                <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em' }}>Komently</span>
-              </div>
+                <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em', color: '#f2f2f2' }}>Komently</span>
+              </a>
               <p style={{ color: '#6a6a77', fontSize: 13, lineHeight: 1.9, marginBottom: 22 }}>
                 Automate your Instagram growth with rotating comments. Built for creators, agencies, and brands.
               </p>

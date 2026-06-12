@@ -40,8 +40,9 @@ export default function Navbar() {
       transition: 'all 0.3s ease',
     }}>
 
-      {/* Logo */}
-      <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }} onClick={() => setMenuOpen(false)}>
+      {/* Logo — full reload back to the top of the landing page */}
+      <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}
+        onClick={e => { e.preventDefault(); setMenuOpen(false); window.location.href = '/' }}>
         <img src="/logo.png" alt="Komently" style={{ width: 30, height: 30, borderRadius: 8, objectFit: 'cover', flexShrink: 0 }} />
         <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 18, letterSpacing: '-0.01em' }}>
           Komently
