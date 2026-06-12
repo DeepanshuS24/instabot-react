@@ -153,8 +153,8 @@ input, textarea { font-family: 'Inter', sans-serif; outline: none; }
 
 /* Hanging free-trial tag swing (pivots from the thread's attachment point) */
 @keyframes swingTag {
-  0%, 100% { transform: rotate(5deg); }
-  50%      { transform: rotate(-5deg); }
+  0%, 100% { transform: rotate(3.5deg); }
+  50%      { transform: rotate(-3.5deg); }
 }
 
 /* ─── Utility classes ────────────────────────────────────── */

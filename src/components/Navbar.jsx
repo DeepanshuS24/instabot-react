@@ -54,10 +54,11 @@ export default function Navbar() {
             href="https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo"
             target="_blank" rel="noreferrer" title="Get 300 free credits"
             style={{
-              // hangs from the bottom-center of the 30px logo icon (knot at x=15)
+              // hangs from the bottom-center of the 30px logo icon (knot at x=15);
+              // card attaches near its top-left corner so it extends rightward, not off-screen
               position: 'absolute', top: 'calc(100% - 1px)', left: 5,
-              display: 'flex', flexDirection: 'column', alignItems: 'center',
-              textDecoration: 'none', transformOrigin: 'top center',
+              display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
+              textDecoration: 'none', transformOrigin: '10px 0',
               animation: 'swingTag 3.4s ease-in-out infinite', zIndex: 99,
             }}
             onMouseEnter={e => { e.currentTarget.style.animationPlayState = 'paused' }}
@@ -78,17 +79,21 @@ export default function Navbar() {
             </svg>
             {/* banner */}
             <span style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
+              display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2,
               background: '#a3e635', color: '#080808',
-              fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 11,
-              letterSpacing: '0.02em', padding: '5px 12px', borderRadius: 7, whiteSpace: 'nowrap',
-              boxShadow: '0 6px 20px rgba(163,230,53,0.35)',
+              fontFamily: 'Space Grotesk, sans-serif',
+              padding: '10px 16px 11px', borderRadius: 11, whiteSpace: 'nowrap',
+              boxShadow: '0 10px 32px rgba(163,230,53,0.38)',
             }}>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#080808" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20 12v9H4v-9" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" />
-                <path d="M12 7s-2-5-5-5-2.5 5 0 5h5z" /><path d="M12 7s2-5 5-5 2.5 5 0 5h-5z" />
-              </svg>
-              Free Trial
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 9, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.7 }}>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#080808" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 12v9H4v-9" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" />
+                  <path d="M12 7s-2-5-5-5-2.5 5 0 5h5z" /><path d="M12 7s2-5 5-5 2.5 5 0 5h-5z" />
+                </svg>
+                Free Trial
+              </span>
+              <span style={{ fontSize: 14, fontWeight: 800, letterSpacing: '-0.01em', lineHeight: 1.2 }}>Get 300 free credits</span>
+              <span style={{ fontSize: 11, fontWeight: 600, opacity: 0.78, lineHeight: 1.2 }}>Install the extension →</span>
             </span>
           </a>
         )}
