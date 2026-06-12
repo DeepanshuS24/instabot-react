@@ -23,6 +23,7 @@ export default function Admin() {
   const [search, setSearch]     = useState('')
   const [tab, setTab]           = useState('keys')
   const [modal, setModal]       = useState(null)
+  const [revokeTarget, setRevokeTarget] = useState(null)  // key pending revoke confirmation
   const [form, setForm]         = useState({ email: '', plan: 'starter', credits: '', key: '' })
   const [msg, setMsg]           = useState('')
 
@@ -75,8 +76,8 @@ export default function Admin() {
   }
 
   async function revokeKey(key) {
-    if (!confirm(`Revoke ${key}?`)) return
     await adminCall(adminPwd, 'revoke', { key })
+    setRevokeTarget(null)
     loadAll()
   }
 
@@ -208,7 +209,7 @@ export default function Admin() {
                       </td>
                       <td style={{ padding: '12px 16px' }}>
                         {!k.revoked && (
-                          <button onClick={() => revokeKey(k.license_key)} style={{ background: 'transparent', border: '1px solid #3f1010', color: '#f87171', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Revoke</button>
+                          <button onClick={() => setRevokeTarget(k)} style={{ background: 'transparent', border: '1px solid #3f1010', color: '#f87171', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Revoke</button>
                         )}
                       </td>
                     </tr>
@@ -296,6 +297,33 @@ export default function Admin() {
                 style={{ width: '100%', background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, color: '#f2f2f2', padding: '11px 14px', fontSize: 13, marginBottom: 20 }} />
               <button onClick={addCredits} style={{ width: '100%', background: '#a3e635', color: '#080808', padding: '13px', borderRadius: 8, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>Add Credits</button>
             </>}
+          </div>
+        </div>
+      )}
+
+      {/* Revoke confirmation modal */}
+      {revokeTarget && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200, backdropFilter: 'blur(4px)' }}
+          onClick={e => { if (e.target === e.currentTarget) setRevokeTarget(null) }}
+        >
+          <div style={{ background: '#0e0e0e', border: '1px solid #3f1010', borderRadius: 16, padding: '36px', width: '100%', maxWidth: 420 }}>
+            <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(248,113,113,0.1)', border: '1px solid #3f1010', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 22, marginBottom: 10 }}>Revoke license key?</h3>
+            <p style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.7, marginBottom: 6 }}>
+              This will immediately deactivate the key. The user will no longer be able to use their remaining credits.
+            </p>
+            <div style={{ background: '#161618', border: '1px solid #2e2e35', borderRadius: 8, padding: '12px 14px', marginBottom: 24 }}>
+              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 13, color: '#f2f2f2', marginBottom: 3 }}>{revokeTarget.license_key}</div>
+              <div style={{ fontSize: 12, color: '#6a6a77' }}>{revokeTarget.email} · {revokeTarget.credits_remaining} credits left</div>
+            </div>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <button onClick={() => setRevokeTarget(null)} style={{ flex: 1, background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '12px', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: 14, cursor: 'pointer' }}>Cancel</button>
+              <button onClick={() => revokeKey(revokeTarget.license_key)} style={{ flex: 1, background: '#f87171', color: '#080808', padding: '12px', borderRadius: 8, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>Revoke Key</button>
+            </div>
           </div>
         </div>
       )}
