@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import Navbar from '../components/Navbar.jsx'
+import { Link } from 'react-router-dom'
 
 const PLAN_CREDITS = { starter: 1000, growth: 5000, pro: 10000 }
 const PRICES = { starter: 12, growth: 49, pro: 99 }
@@ -25,15 +25,26 @@ function flagEmoji(cc) {
   return cc.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0)))
 }
 
+/* ── Icons ─────────────────────────────────────────────── */
+
+const Icon = {
+  overview: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>,
+  keys: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>,
+  usage: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>,
+  site: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>,
+  logout: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>,
+  refresh: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>,
+}
+
 /* ── Small building blocks ─────────────────────────────── */
 
-const card = { background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 16, padding: 24 }
-const chipBase = { padding: '6px 14px', borderRadius: 100, fontSize: 12, cursor: 'pointer', fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, border: '1px solid', transition: 'all 0.15s' }
+const card = { background: '#0e0e0e', border: '1px solid #1a1a1e', borderRadius: 16, padding: 24 }
 
 function Chip({ active, label, onClick }) {
   return (
     <button onClick={onClick} style={{
-      ...chipBase,
+      padding: '6px 14px', borderRadius: 100, fontSize: 12, cursor: 'pointer',
+      fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, border: '1px solid', transition: 'all 0.15s',
       background: active ? 'rgba(163,230,53,0.1)' : 'transparent',
       borderColor: active ? '#2d6e11' : '#1f1f24',
       color: active ? '#a3e635' : '#5a5a66',
@@ -48,7 +59,7 @@ function Pager({ page, pages, onPage }) {
     padding: '6px 14px', borderRadius: 8, fontSize: 12, cursor: disabled ? 'default' : 'pointer', fontFamily: 'Inter, sans-serif',
   })
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '14px 0 4px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '16px 0 4px' }}>
       <button disabled={page <= 1} onClick={() => onPage(page - 1)} style={btn(page <= 1)}>← Prev</button>
       <span style={{ color: '#8a8a99', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>Page {page} of {pages}</span>
       <button disabled={page >= pages} onClick={() => onPage(page + 1)} style={btn(page >= pages)}>Next →</button>
@@ -83,7 +94,21 @@ function BarChart({ data, color = '#a3e635', prefix = '', height = 150 }) {
   )
 }
 
-/* ── Admin page ────────────────────────────────────────── */
+function HBar({ rows, color }) {
+  const max = Math.max(...rows.map(r => r.value), 1)
+  return rows.map(r => (
+    <div key={r.label} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 11 }}>
+      {r.icon !== undefined && <span style={{ fontSize: 15, width: 22 }}>{r.icon}</span>}
+      <span style={{ color: '#8a8a99', fontSize: 12, width: 58, fontFamily: 'Inter, sans-serif', textTransform: r.cap ? 'capitalize' : 'none' }}>{r.label}</span>
+      <div style={{ flex: 1, height: 6, background: '#161618', borderRadius: 100, overflow: 'hidden' }}>
+        <div style={{ width: `${(r.value / max) * 100}%`, height: '100%', background: r.color || color, borderRadius: 100 }} />
+      </div>
+      <span style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 600, width: 30, textAlign: 'right' }}>{r.value}</span>
+    </div>
+  ))
+}
+
+/* ── Admin app ─────────────────────────────────────────── */
 
 export default function Admin() {
   const [authed, setAuthed]     = useState(false)
@@ -92,27 +117,33 @@ export default function Admin() {
   const [keys, setKeys]         = useState([])
   const [usage, setUsage]       = useState([])
   const [loading, setLoading]   = useState(false)
-  const [tab, setTab]           = useState('overview')
+  const [page, setPage]         = useState('overview')
   const [modal, setModal]       = useState(null)
   const [revokeTarget, setRevokeTarget] = useState(null)
   const [form, setForm]         = useState({ email: '', plan: 'starter', credits: '', key: '' })
   const [loginMsg, setLoginMsg] = useState('')
   const [toasts, setToasts]     = useState([])
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 900 : false)
 
-  // keys tab
-  const [search, setSearch]         = useState('')
-  const [keyFilter, setKeyFilter]   = useState('all')   // all | active | revoked | trial | paid
-  const [keysPage, setKeysPage]     = useState(1)
-  // usage tab
-  const [usageRange, setUsageRange]   = useState('all')  // all | today | week | month
+  // keys page
+  const [search, setSearch]       = useState('')
+  const [keyFilter, setKeyFilter] = useState('all')
+  const [keysPage, setKeysPage]   = useState(1)
+  // usage page
+  const [usageRange, setUsageRange]   = useState('all')
   const [usageSearch, setUsageSearch] = useState('')
   const [usagePage, setUsagePage]     = useState(1)
   // revenue chart
-  const [revMode, setRevMode] = useState('daily')        // daily | monthly
+  const [revMode, setRevMode] = useState('daily')
 
   useEffect(() => { if (authed) loadAll() }, [authed])
   useEffect(() => { setKeysPage(1) }, [search, keyFilter])
   useEffect(() => { setUsagePage(1) }, [usageRange, usageSearch])
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 900)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   function toast(text, type = 'success', ttl = 4000, copy = null) {
     const id = Date.now() + Math.random()
@@ -148,6 +179,13 @@ export default function Admin() {
     setKeys(data.keys || [])
     setUsage(data.usage || [])
     setAuthed(true)
+  }
+
+  function signOut() {
+    setAuthed(false)
+    setAdminPwd('')
+    setKeys([])
+    setUsage([])
   }
 
   async function createKey() {
@@ -259,16 +297,18 @@ export default function Admin() {
   const countryStats = useMemo(() => {
     const counts = {}
     keys.forEach(k => {
-      const c = (k.country || 'Unknown').toUpperCase() === 'UNKNOWN' ? 'Unknown' : k.country.toUpperCase()
+      const c = k.country ? k.country.toUpperCase() : 'Unknown'
       counts[c] = (counts[c] || 0) + 1
     })
     return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8)
+      .map(([cc, count]) => ({ label: cc, value: count, icon: cc === 'Unknown' ? '🌐' : flagEmoji(cc) }))
   }, [keys])
 
   const planDist = useMemo(() => {
     const counts = { trial: 0, starter: 0, growth: 0, pro: 0 }
     keys.forEach(k => { counts[PRICES[k.plan] ? k.plan : 'trial'] += 1 })
-    return counts
+    const colors = { trial: '#5a5a66', starter: '#a3e635', growth: '#60a5fa', pro: '#a78bfa' }
+    return Object.entries(counts).map(([plan, count]) => ({ label: plan, value: count, color: colors[plan], cap: true }))
   }, [keys])
 
   /* ── Filtered tables ────────────────────────────────── */
@@ -290,7 +330,7 @@ export default function Admin() {
   const pagedKeys = filteredKeys.slice((keysPage - 1) * PER_KEYS, keysPage * PER_KEYS)
 
   const PER_USAGE = 50
-  const rangeMs = { today: 1 * DAY, week: 7 * DAY, month: 30 * DAY }
+  const rangeMs = { week: 7 * DAY, month: 30 * DAY }
   const filteredUsage = usage.filter(u => {
     const q = usageSearch.toLowerCase()
     const matchQ = !q || u.license_key?.toLowerCase().includes(q) || u.comment?.toLowerCase().includes(q)
@@ -311,8 +351,9 @@ export default function Admin() {
   if (!authed) return (
     <div style={{ minHeight: '100vh', background: '#080808', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
       <div style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 20, padding: '48px 40px', maxWidth: 400, width: '100%', textAlign: 'center' }}>
-        <div style={{ fontSize: 40, marginBottom: 20 }}>🔐</div>
-        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 26, marginBottom: 24 }}>Admin Access</h2>
+        <img src="/logo.png" alt="" style={{ width: 44, height: 44, borderRadius: 12, marginBottom: 18 }} />
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 24, marginBottom: 6 }}>Komently Admin</h2>
+        <p style={{ color: '#5a5a66', fontSize: 13, marginBottom: 24 }}>Enter your admin password to continue</p>
         <input type="password" placeholder="Admin password" value={password}
           onChange={e => setPassword(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && login()}
@@ -327,25 +368,40 @@ export default function Admin() {
     </div>
   )
 
-  /* ── Dashboard ──────────────────────────────────────── */
+  /* ── Shared bits ────────────────────────────────────── */
 
-  const statCards = [
-    { label: 'Total Users',    value: keys.length,                          sub: 'all keys ever issued',      color: '#f2f2f2' },
-    { label: 'Active Users',   value: stats.activeUsers,                    sub: 'used in the last 7 days',   color: '#a3e635' },
-    { label: 'Paid Users',     value: stats.paidUsers,                      sub: `${stats.trialUsers} on trial`, color: '#60a5fa' },
-    { label: 'Revenue',        value: '$' + stats.revenueAll.toLocaleString(),   sub: 'all time (est.)',      color: '#fbbf24' },
-    { label: 'This Month',     value: '$' + stats.revenueMonth.toLocaleString(), sub: 'revenue (est.)',       color: '#fbbf24' },
-    { label: 'Comments',       value: stats.commentsTotal.toLocaleString(), sub: `${stats.commentsWeek.toLocaleString()} this week`, color: '#a78bfa' },
+  const NAV = [
+    ['overview', 'Overview', Icon.overview],
+    ['keys', 'License Keys', Icon.keys],
+    ['usage', 'Usage Log', Icon.usage],
   ]
 
-  const th = { padding: '14px 16px', textAlign: 'left', color: '#5a5a66', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500, whiteSpace: 'nowrap' }
+  const titles = {
+    overview: ['Overview', 'Your business at a glance'],
+    keys: ['License Keys', `${keys.length} keys · ${stats.paidUsers} paid · ${stats.trialUsers} trial`],
+    usage: ['Usage Log', `${usage.length} recent runs recorded`],
+  }
+
+  const actionBtn = (primary = false) => ({
+    background: primary ? '#a3e635' : 'transparent',
+    border: primary ? 'none' : '1px solid #2e2e35',
+    color: primary ? '#080808' : '#8a8a99',
+    padding: '9px 18px', borderRadius: 8, fontSize: 13, cursor: 'pointer',
+    fontFamily: primary ? 'Space Grotesk, sans-serif' : 'Inter, sans-serif',
+    fontWeight: primary ? 700 : 400,
+    display: 'inline-flex', alignItems: 'center', gap: 7,
+  })
+
+  const th = { padding: '13px 16px', textAlign: 'left', color: '#5a5a66', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500, whiteSpace: 'nowrap' }
+  const tableWrap = { background: '#0e0e0e', border: '1px solid #1a1a1e', borderRadius: 16, overflow: 'hidden' }
+
+  /* ── Layout ─────────────────────────────────────────── */
 
   return (
-    <div style={{ minHeight: '100vh', background: '#080808' }}>
-      <Navbar />
+    <div style={{ minHeight: '100vh', background: '#080808', display: 'flex', flexDirection: isMobile ? 'column' : 'row' }}>
 
-      {/* Toasts — fixed front and center, auto-dismiss */}
-      <div style={{ position: 'fixed', top: 76, left: '50%', transform: 'translateX(-50%)', zIndex: 300, display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center', width: 'min(92vw, 560px)', pointerEvents: 'none' }}>
+      {/* Toasts */}
+      <div style={{ position: 'fixed', top: 20, left: '50%', transform: 'translateX(-50%)', zIndex: 300, display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center', width: 'min(92vw, 560px)', pointerEvents: 'none' }}>
         {toasts.map(t => (
           <div key={t.id} onClick={() => dismissToast(t)} style={{
             pointerEvents: 'auto', cursor: 'pointer',
@@ -359,57 +415,120 @@ export default function Admin() {
         ))}
       </div>
 
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '100px 24px 80px' }}>
-
-        {/* Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 16 }}>
-          <div>
-            <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 32 }}>Admin Panel</h1>
-            {loading && <div style={{ color: '#5a5a66', fontSize: 12, marginTop: 4 }}>Refreshing…</div>}
-          </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button onClick={() => setModal('create')} style={{ background: '#a3e635', color: '#080808', padding: '10px 20px', borderRadius: 8, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>+ Create Key</button>
-            <button onClick={() => setModal('credits')} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontSize: 13, cursor: 'pointer' }}>+ Add Credits</button>
-            <button onClick={exportCSV} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 20px', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontSize: 13, cursor: 'pointer' }}>⬇ Export</button>
-            <button onClick={loadAll} style={{ background: 'transparent', border: '1px solid #2e2e35', color: '#8a8a99', padding: '10px 16px', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontSize: 13, cursor: 'pointer' }}>↻</button>
-          </div>
-        </div>
-
-        {/* Tabs */}
-        <div style={{ display: 'flex', gap: 4, marginBottom: 24, background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 10, padding: 4, width: 'fit-content', maxWidth: '100%', overflowX: 'auto' }}>
-          {[['overview', 'Overview'], ['keys', 'License Keys'], ['usage', 'Usage Log']].map(([t, label]) => (
-            <button key={t} onClick={() => setTab(t)} style={{
-              padding: '8px 20px', borderRadius: 7, border: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
-              background: tab === t ? '#1f1f24' : 'transparent',
-              color: tab === t ? '#f2f2f2' : '#5a5a66',
-              fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 13,
-              transition: 'all 0.2s'
-            }}>{label}</button>
-          ))}
-        </div>
-
-        {/* ════ OVERVIEW ════ */}
-        {tab === 'overview' && (
-          <>
-            {/* Stat cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14, marginBottom: 24 }}>
-              {statCards.map((s, i) => (
-                <div key={i} style={{ ...card, padding: '20px 22px' }}>
-                  <div style={{ color: '#5a5a66', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 8 }}>{s.label}</div>
-                  <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 28, color: s.color, lineHeight: 1.1 }}>{s.value}</div>
-                  <div style={{ color: '#3a3a44', fontSize: 11, marginTop: 6 }}>{s.sub}</div>
-                </div>
-              ))}
+      {/* ── Sidebar (desktop) / Top bar (mobile) ── */}
+      <aside style={isMobile ? {
+        borderBottom: '1px solid #161618', padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, position: 'sticky', top: 0, background: 'rgba(8,8,8,0.95)', backdropFilter: 'blur(16px)', zIndex: 100, overflowX: 'auto',
+      } : {
+        width: 232, flexShrink: 0, borderRight: '1px solid #161618', padding: '24px 14px',
+        position: 'sticky', top: 0, height: '100vh', display: 'flex', flexDirection: 'column',
+      }}>
+        {/* Brand */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: isMobile ? 0 : '0 10px', marginBottom: isMobile ? 0 : 28, flexShrink: 0 }}>
+          <img src="/logo.png" alt="" style={{ width: 28, height: 28, borderRadius: 7 }} />
+          {!isMobile && (
+            <div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 15, lineHeight: 1.1 }}>Komently</div>
+              <div style={{ color: '#5a5a66', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Admin</div>
             </div>
+          )}
+        </div>
 
-            {/* Charts row */}
-            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 24 }}>
+        {/* Nav */}
+        <nav style={{ display: 'flex', flexDirection: isMobile ? 'row' : 'column', gap: 4, flex: isMobile ? 1 : 'none' }}>
+          {NAV.map(([id, label, icon]) => (
+            <button key={id} onClick={() => setPage(id)} style={{
+              display: 'flex', alignItems: 'center', gap: 10, width: isMobile ? 'auto' : '100%',
+              padding: isMobile ? '8px 14px' : '10px 12px', borderRadius: 9, border: 'none', cursor: 'pointer',
+              background: page === id ? 'rgba(163,230,53,0.08)' : 'transparent',
+              color: page === id ? '#a3e635' : '#6a6a77',
+              fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13,
+              transition: 'all 0.15s', whiteSpace: 'nowrap', textAlign: 'left',
+            }}
+              onMouseEnter={e => { if (page !== id) e.currentTarget.style.color = '#d4d4e0' }}
+              onMouseLeave={e => { if (page !== id) e.currentTarget.style.color = '#6a6a77' }}
+            >{icon}{label}</button>
+          ))}
+        </nav>
+
+        {/* Footer links */}
+        {!isMobile ? (
+          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 9, color: '#5a5a66', fontSize: 12.5, fontFamily: 'Inter, sans-serif', textDecoration: 'none' }}
+              onMouseEnter={e => e.currentTarget.style.color = '#d4d4e0'}
+              onMouseLeave={e => e.currentTarget.style.color = '#5a5a66'}
+            >{Icon.site} View site</Link>
+            <button onClick={signOut} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 9, color: '#5a5a66', fontSize: 12.5, fontFamily: 'Inter, sans-serif', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+              onMouseEnter={e => e.currentTarget.style.color = '#f87171'}
+              onMouseLeave={e => e.currentTarget.style.color = '#5a5a66'}
+            >{Icon.logout} Sign out</button>
+          </div>
+        ) : (
+          <button onClick={signOut} style={{ background: 'transparent', border: 'none', color: '#5a5a66', cursor: 'pointer', flexShrink: 0, padding: 6 }}>{Icon.logout}</button>
+        )}
+      </aside>
+
+      {/* ── Main ── */}
+      <main style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ maxWidth: 1180, margin: '0 auto', padding: isMobile ? '24px 16px 60px' : '36px 36px 80px' }}>
+
+          {/* Page header */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 28, flexWrap: 'wrap', gap: 14 }}>
+            <div>
+              <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 26, letterSpacing: '-0.02em' }}>{titles[page][0]}</h1>
+              <div style={{ color: '#5a5a66', fontSize: 13, marginTop: 4 }}>{loading ? 'Refreshing…' : titles[page][1]}</div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {page === 'keys' && <>
+                <button onClick={() => setModal('create')} style={actionBtn(true)}>+ Create Key</button>
+                <button onClick={() => setModal('credits')} style={actionBtn()}>+ Add Credits</button>
+                <button onClick={exportCSV} style={actionBtn()}>⬇ Export CSV</button>
+              </>}
+              <button onClick={loadAll} style={actionBtn()}>{Icon.refresh} Refresh</button>
+            </div>
+          </div>
+
+          {/* ════ OVERVIEW ════ */}
+          {page === 'overview' && (
+            <>
+              {/* Users row */}
+              <div style={{ color: '#5a5a66', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>Users</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12, marginBottom: 28 }}>
+                {[
+                  { label: 'Total', value: keys.length, sub: 'all keys ever issued', color: '#f2f2f2' },
+                  { label: 'Active', value: stats.activeUsers, sub: 'used in last 7 days', color: '#a3e635' },
+                  { label: 'Paid', value: stats.paidUsers, sub: 'non-revoked paid plans', color: '#60a5fa' },
+                  { label: 'Trial', value: stats.trialUsers, sub: 'free trial users', color: '#8a8a99' },
+                ].map((s, i) => (
+                  <div key={i} style={{ ...card, padding: '18px 20px' }}>
+                    <div style={{ color: '#5a5a66', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>{s.label}</div>
+                    <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 26, color: s.color, lineHeight: 1.1 }}>{s.value}</div>
+                    <div style={{ color: '#3a3a44', fontSize: 11, marginTop: 5 }}>{s.sub}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Revenue + activity row */}
+              <div style={{ color: '#5a5a66', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>Revenue & Activity</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12, marginBottom: 16 }}>
+                {[
+                  { label: 'Revenue · All Time', value: '$' + stats.revenueAll.toLocaleString(), sub: 'estimated', color: '#fbbf24' },
+                  { label: 'Revenue · This Month', value: '$' + stats.revenueMonth.toLocaleString(), sub: 'estimated', color: '#fbbf24' },
+                  { label: 'Comments · Total', value: stats.commentsTotal.toLocaleString(), sub: 'successfully posted', color: '#a78bfa' },
+                  { label: 'Comments · This Week', value: stats.commentsWeek.toLocaleString(), sub: 'last 7 days', color: '#a78bfa' },
+                ].map((s, i) => (
+                  <div key={i} style={{ ...card, padding: '18px 20px' }}>
+                    <div style={{ color: '#5a5a66', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>{s.label}</div>
+                    <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 26, color: s.color, lineHeight: 1.1 }}>{s.value}</div>
+                    <div style={{ color: '#3a3a44', fontSize: 11, marginTop: 5 }}>{s.sub}</div>
+                  </div>
+                ))}
+              </div>
 
               {/* Revenue chart */}
-              <div style={{ ...card, flex: 2, minWidth: 320 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ ...card, marginBottom: 16 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22, flexWrap: 'wrap', gap: 10 }}>
                   <div>
-                    <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 16 }}>Revenue</div>
+                    <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 16 }}>Revenue Trend</div>
                     <div style={{ color: '#5a5a66', fontSize: 11, marginTop: 2 }}>estimated from key purchases · top-ups not included</div>
                   </div>
                   <div style={{ display: 'flex', gap: 6 }}>
@@ -417,172 +536,148 @@ export default function Admin() {
                     <Chip active={revMode === 'monthly'} label="Monthly · 6mo" onClick={() => setRevMode('monthly')} />
                   </div>
                 </div>
-                <BarChart data={revMode === 'daily' ? dailyRevenue : monthlyRevenue} color="#fbbf24" prefix="$" />
+                <BarChart data={revMode === 'daily' ? dailyRevenue : monthlyRevenue} color="#fbbf24" prefix="$" height={170} />
               </div>
 
-              {/* Right column: countries + plans */}
-              <div style={{ flex: 1, minWidth: 260, display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <div style={{ ...card }}>
+              {/* Countries + plans */}
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 16 }}>
+                <div style={card}>
                   <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 16, marginBottom: 4 }}>Users by Country</div>
-                  <div style={{ color: '#5a5a66', fontSize: 11, marginBottom: 16 }}>from payment billing data</div>
-                  {countryStats.map(([cc, count]) => {
-                    const max = countryStats[0][1]
-                    return (
-                      <div key={cc} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                        <span style={{ fontSize: 15, width: 22 }}>{cc === 'Unknown' ? '🌐' : flagEmoji(cc)}</span>
-                        <span style={{ color: '#8a8a99', fontSize: 12, width: 56, fontFamily: 'Inter, sans-serif' }}>{cc}</span>
-                        <div style={{ flex: 1, height: 6, background: '#161618', borderRadius: 100, overflow: 'hidden' }}>
-                          <div style={{ width: `${(count / max) * 100}%`, height: '100%', background: '#60a5fa', borderRadius: 100 }} />
-                        </div>
-                        <span style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 600, width: 28, textAlign: 'right' }}>{count}</span>
-                      </div>
-                    )
-                  })}
-                  {countryStats.length === 1 && countryStats[0][0] === 'Unknown' && (
+                  <div style={{ color: '#5a5a66', fontSize: 11, marginBottom: 18 }}>from payment billing data</div>
+                  <HBar rows={countryStats} color="#60a5fa" />
+                  {countryStats.length === 1 && countryStats[0].label === 'Unknown' && (
                     <div style={{ color: '#3a3a44', fontSize: 11, lineHeight: 1.6, marginTop: 8 }}>
                       Country tracking starts with new purchases — existing keys were created before billing country was recorded.
                     </div>
                   )}
                 </div>
-
-                <div style={{ ...card }}>
-                  <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 16, marginBottom: 16 }}>Plans</div>
-                  {Object.entries(planDist).map(([plan, count]) => {
-                    const total = Math.max(keys.length, 1)
-                    const colors = { trial: '#5a5a66', starter: '#a3e635', growth: '#60a5fa', pro: '#a78bfa' }
-                    return (
-                      <div key={plan} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                        <span style={{ color: '#8a8a99', fontSize: 12, width: 56, textTransform: 'capitalize', fontFamily: 'Inter, sans-serif' }}>{plan}</span>
-                        <div style={{ flex: 1, height: 6, background: '#161618', borderRadius: 100, overflow: 'hidden' }}>
-                          <div style={{ width: `${(count / total) * 100}%`, height: '100%', background: colors[plan], borderRadius: 100 }} />
-                        </div>
-                        <span style={{ color: '#f2f2f2', fontSize: 12, fontWeight: 600, width: 28, textAlign: 'right' }}>{count}</span>
-                      </div>
-                    )
-                  })}
+                <div style={card}>
+                  <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 16, marginBottom: 4 }}>Plan Distribution</div>
+                  <div style={{ color: '#5a5a66', fontSize: 11, marginBottom: 18 }}>all keys including revoked</div>
+                  <HBar rows={planDist} />
                 </div>
               </div>
-            </div>
-          </>
-        )}
+            </>
+          )}
 
-        {/* ════ LICENSE KEYS ════ */}
-        {tab === 'keys' && (
-          <>
-            <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-              <input placeholder="Search by key or email..." value={search} onChange={e => setSearch(e.target.value)}
-                style={{ width: '100%', maxWidth: 320, background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 8, color: '#f2f2f2', padding: '10px 14px', fontSize: 13 }}
-              />
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {[['all', 'All'], ['active', 'Active'], ['revoked', 'Revoked'], ['paid', 'Paid'], ['trial', 'Trial']].map(([f, label]) => (
-                  <Chip key={f} active={keyFilter === f} label={label} onClick={() => setKeyFilter(f)} />
-                ))}
+          {/* ════ LICENSE KEYS ════ */}
+          {page === 'keys' && (
+            <>
+              <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+                <input placeholder="Search by key or email..." value={search} onChange={e => setSearch(e.target.value)}
+                  style={{ flex: '1 1 220px', maxWidth: 320, background: '#0e0e0e', border: '1px solid #1a1a1e', borderRadius: 8, color: '#f2f2f2', padding: '10px 14px', fontSize: 13 }}
+                />
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {[['all', 'All'], ['active', 'Active'], ['revoked', 'Revoked'], ['paid', 'Paid'], ['trial', 'Trial']].map(([f, label]) => (
+                    <Chip key={f} active={keyFilter === f} label={label} onClick={() => setKeyFilter(f)} />
+                  ))}
+                </div>
+                <span style={{ color: '#5a5a66', fontSize: 12, marginLeft: 'auto' }}>{filteredKeys.length} keys</span>
               </div>
-              <span style={{ color: '#5a5a66', fontSize: 12, marginLeft: 'auto' }}>{filteredKeys.length} keys</span>
-            </div>
 
-            <div style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 16, overflow: 'hidden' }}>
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                  <thead>
-                    <tr style={{ borderBottom: '1px solid #1f1f24' }}>
-                      {['Key', 'Email', 'Plan', 'Country', 'Credits Left', 'Used', 'Comments', 'Last Used', 'Status', 'Actions'].map(h => (
-                        <th key={h} style={th}>{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {pagedKeys.map((k, i) => (
-                      <tr key={i} style={{ borderBottom: '1px solid #161618', transition: 'background 0.15s' }}
-                        onMouseEnter={e => e.currentTarget.style.background = '#121214'}
-                        onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-                      >
-                        <td style={{ padding: '12px 16px', color: '#a3e635', fontSize: 12, whiteSpace: 'nowrap', fontFamily: 'JetBrains Mono, monospace', cursor: 'pointer' }}
-                          title="Click to copy" onClick={() => copyKey(k.license_key)}>{k.license_key}</td>
-                        <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.email}</td>
-                        <td style={{ padding: '12px 16px' }}>
-                          <span style={{ background: '#1f1f24', color: '#8a8a99', padding: '3px 10px', borderRadius: 6, fontSize: 11, textTransform: 'uppercase' }}>{k.plan}</span>
-                        </td>
-                        <td style={{ padding: '12px 16px', fontSize: 13 }}>{k.country ? `${flagEmoji(k.country)} ${k.country.toUpperCase()}` : <span style={{ color: '#3a3a44' }}>—</span>}</td>
-                        <td style={{ padding: '12px 16px', color: k.credits_remaining < 50 ? '#f87171' : '#f2f2f2', fontSize: 13, fontWeight: 600 }}>{k.credits_remaining?.toLocaleString()}</td>
-                        <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.credits_used?.toLocaleString()}</td>
-                        <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.success_count?.toLocaleString() || 0}</td>
-                        <td style={{ padding: '12px 16px', color: '#5a5a66', fontSize: 12, whiteSpace: 'nowrap' }}>{fmt(k.last_used)}</td>
-                        <td style={{ padding: '12px 16px' }}>
-                          <span style={{ background: k.revoked ? 'rgba(248,113,113,0.1)' : 'rgba(163,230,53,0.1)', color: k.revoked ? '#f87171' : '#a3e635', border: `1px solid ${k.revoked ? '#7f1d1d' : '#2d6e11'}`, padding: '3px 10px', borderRadius: 6, fontSize: 11 }}>
-                            {k.revoked ? 'revoked' : 'active'}
-                          </span>
-                        </td>
-                        <td style={{ padding: '12px 16px', whiteSpace: 'nowrap' }}>
-                          {k.revoked ? (
-                            <button onClick={() => restoreKey(k.license_key)} style={{ background: 'transparent', border: '1px solid #2d6e11', color: '#a3e635', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Restore</button>
-                          ) : (
-                            <button onClick={() => setRevokeTarget(k)} style={{ background: 'transparent', border: '1px solid #3f1010', color: '#f87171', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Revoke</button>
-                          )}
-                        </td>
+              <div style={tableWrap}>
+                <div style={{ overflowX: 'auto' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid #1a1a1e' }}>
+                        {['Key', 'Email', 'Plan', 'Country', 'Credits Left', 'Used', 'Comments', 'Last Used', 'Status', 'Actions'].map(h => (
+                          <th key={h} style={th}>{h}</th>
+                        ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {filteredKeys.length === 0 && <div style={{ padding: '48px', textAlign: 'center', color: '#5a5a66' }}>No keys found</div>}
-              </div>
-            </div>
-            <Pager page={keysPage} pages={keysPages} onPage={setKeysPage} />
-          </>
-        )}
-
-        {/* ════ USAGE LOG ════ */}
-        {tab === 'usage' && (
-          <>
-            <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-              <input placeholder="Search by key or comment..." value={usageSearch} onChange={e => setUsageSearch(e.target.value)}
-                style={{ width: '100%', maxWidth: 320, background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 8, color: '#f2f2f2', padding: '10px 14px', fontSize: 13 }}
-              />
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {[['all', 'All'], ['today', 'Today'], ['week', 'This Week'], ['month', 'This Month']].map(([r, label]) => (
-                  <Chip key={r} active={usageRange === r} label={label} onClick={() => setUsageRange(r)} />
-                ))}
-              </div>
-              <span style={{ color: '#5a5a66', fontSize: 12, marginLeft: 'auto' }}>
-                {filteredUsage.length} runs · <span style={{ color: '#a3e635' }}>{usageSuccess} success</span> · <span style={{ color: '#f87171' }}>{filteredUsage.length - usageSuccess} failed</span>
-              </span>
-            </div>
-
-            <div style={{ background: '#0e0e0e', border: '1px solid #1f1f24', borderRadius: 16, overflow: 'hidden' }}>
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                  <thead>
-                    <tr style={{ borderBottom: '1px solid #1f1f24' }}>
-                      {['Time', 'Key', 'Post', 'Comment', 'Status'].map(h => (
-                        <th key={h} style={th}>{h}</th>
+                    </thead>
+                    <tbody>
+                      {pagedKeys.map((k, i) => (
+                        <tr key={i} style={{ borderBottom: '1px solid #141416', transition: 'background 0.15s' }}
+                          onMouseEnter={e => e.currentTarget.style.background = '#111113'}
+                          onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                        >
+                          <td style={{ padding: '12px 16px', color: '#a3e635', fontSize: 12, whiteSpace: 'nowrap', fontFamily: 'JetBrains Mono, monospace', cursor: 'pointer' }}
+                            title="Click to copy" onClick={() => copyKey(k.license_key)}>{k.license_key}</td>
+                          <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.email}</td>
+                          <td style={{ padding: '12px 16px' }}>
+                            <span style={{ background: '#1a1a1e', color: '#8a8a99', padding: '3px 10px', borderRadius: 6, fontSize: 11, textTransform: 'uppercase' }}>{k.plan}</span>
+                          </td>
+                          <td style={{ padding: '12px 16px', fontSize: 13 }}>{k.country ? `${flagEmoji(k.country)} ${k.country.toUpperCase()}` : <span style={{ color: '#3a3a44' }}>—</span>}</td>
+                          <td style={{ padding: '12px 16px', color: k.credits_remaining < 50 ? '#f87171' : '#f2f2f2', fontSize: 13, fontWeight: 600 }}>{k.credits_remaining?.toLocaleString()}</td>
+                          <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.credits_used?.toLocaleString()}</td>
+                          <td style={{ padding: '12px 16px', color: '#8a8a99', fontSize: 12 }}>{k.success_count?.toLocaleString() || 0}</td>
+                          <td style={{ padding: '12px 16px', color: '#5a5a66', fontSize: 12, whiteSpace: 'nowrap' }}>{fmt(k.last_used)}</td>
+                          <td style={{ padding: '12px 16px' }}>
+                            <span style={{ background: k.revoked ? 'rgba(248,113,113,0.1)' : 'rgba(163,230,53,0.1)', color: k.revoked ? '#f87171' : '#a3e635', border: `1px solid ${k.revoked ? '#7f1d1d' : '#2d6e11'}`, padding: '3px 10px', borderRadius: 6, fontSize: 11 }}>
+                              {k.revoked ? 'revoked' : 'active'}
+                            </span>
+                          </td>
+                          <td style={{ padding: '12px 16px', whiteSpace: 'nowrap' }}>
+                            {k.revoked ? (
+                              <button onClick={() => restoreKey(k.license_key)} style={{ background: 'transparent', border: '1px solid #2d6e11', color: '#a3e635', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Restore</button>
+                            ) : (
+                              <button onClick={() => setRevokeTarget(k)} style={{ background: 'transparent', border: '1px solid #3f1010', color: '#f87171', padding: '4px 10px', borderRadius: 6, fontSize: 11, cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Revoke</button>
+                            )}
+                          </td>
+                        </tr>
                       ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {pagedUsage.map((row, i) => (
-                      <tr key={i} style={{ borderBottom: '1px solid #161618' }}>
-                        <td style={{ padding: '10px 16px', color: '#5a5a66', fontSize: 12, whiteSpace: 'nowrap' }}>{fmt(row.created_at)}</td>
-                        <td style={{ padding: '10px 16px', color: '#a3e635', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}>{row.license_key}</td>
-                        <td style={{ padding: '10px 16px', fontSize: 12, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          <a href={row.post_url} target="_blank" rel="noreferrer" style={{ color: '#60a5fa' }}>
-                            {(row.post_url || '').replace('https://www.instagram.com/', '').replace(/\/$/, '')}
-                          </a>
-                        </td>
-                        <td style={{ padding: '10px 16px', color: '#f2f2f2', fontSize: 12, maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>"{row.comment}"</td>
-                        <td style={{ padding: '10px 16px' }}>
-                          <span style={{ background: row.status === 'success' ? 'rgba(163,230,53,0.1)' : 'rgba(248,113,113,0.1)', color: row.status === 'success' ? '#a3e635' : '#f87171', border: `1px solid ${row.status === 'success' ? '#2d6e11' : '#7f1d1d'}`, padding: '3px 10px', borderRadius: 6, fontSize: 11 }}>{row.status}</span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {filteredUsage.length === 0 && <div style={{ padding: '48px', textAlign: 'center', color: '#5a5a66' }}>No activity in this range</div>}
+                    </tbody>
+                  </table>
+                  {filteredKeys.length === 0 && <div style={{ padding: '48px', textAlign: 'center', color: '#5a5a66' }}>No keys found</div>}
+                </div>
               </div>
-            </div>
-            <Pager page={usagePage} pages={usagePages} onPage={setUsagePage} />
-          </>
-        )}
-      </div>
+              <Pager page={keysPage} pages={keysPages} onPage={setKeysPage} />
+            </>
+          )}
+
+          {/* ════ USAGE LOG ════ */}
+          {page === 'usage' && (
+            <>
+              <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+                <input placeholder="Search by key or comment..." value={usageSearch} onChange={e => setUsageSearch(e.target.value)}
+                  style={{ flex: '1 1 220px', maxWidth: 320, background: '#0e0e0e', border: '1px solid #1a1a1e', borderRadius: 8, color: '#f2f2f2', padding: '10px 14px', fontSize: 13 }}
+                />
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {[['all', 'All'], ['today', 'Today'], ['week', 'This Week'], ['month', 'This Month']].map(([r, label]) => (
+                    <Chip key={r} active={usageRange === r} label={label} onClick={() => setUsageRange(r)} />
+                  ))}
+                </div>
+                <span style={{ color: '#5a5a66', fontSize: 12, marginLeft: 'auto' }}>
+                  {filteredUsage.length} runs · <span style={{ color: '#a3e635' }}>{usageSuccess} ok</span> · <span style={{ color: '#f87171' }}>{filteredUsage.length - usageSuccess} failed</span>
+                </span>
+              </div>
+
+              <div style={tableWrap}>
+                <div style={{ overflowX: 'auto' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid #1a1a1e' }}>
+                        {['Time', 'Key', 'Post', 'Comment', 'Status'].map(h => (
+                          <th key={h} style={th}>{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pagedUsage.map((row, i) => (
+                        <tr key={i} style={{ borderBottom: '1px solid #141416' }}>
+                          <td style={{ padding: '10px 16px', color: '#5a5a66', fontSize: 12, whiteSpace: 'nowrap' }}>{fmt(row.created_at)}</td>
+                          <td style={{ padding: '10px 16px', color: '#a3e635', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}>{row.license_key}</td>
+                          <td style={{ padding: '10px 16px', fontSize: 12, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <a href={row.post_url} target="_blank" rel="noreferrer" style={{ color: '#60a5fa' }}>
+                              {(row.post_url || '').replace('https://www.instagram.com/', '').replace(/\/$/, '')}
+                            </a>
+                          </td>
+                          <td style={{ padding: '10px 16px', color: '#f2f2f2', fontSize: 12, maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>"{row.comment}"</td>
+                          <td style={{ padding: '10px 16px' }}>
+                            <span style={{ background: row.status === 'success' ? 'rgba(163,230,53,0.1)' : 'rgba(248,113,113,0.1)', color: row.status === 'success' ? '#a3e635' : '#f87171', border: `1px solid ${row.status === 'success' ? '#2d6e11' : '#7f1d1d'}`, padding: '3px 10px', borderRadius: 6, fontSize: 11 }}>{row.status}</span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {filteredUsage.length === 0 && <div style={{ padding: '48px', textAlign: 'center', color: '#5a5a66' }}>No activity in this range</div>}
+                </div>
+              </div>
+              <Pager page={usagePage} pages={usagePages} onPage={setUsagePage} />
+            </>
+          )}
+        </div>
+      </main>
 
       {/* Create / Add Credits modals */}
       {modal && (
