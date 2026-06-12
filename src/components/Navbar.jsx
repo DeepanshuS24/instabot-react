@@ -54,9 +54,9 @@ export default function Navbar() {
             href="https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo"
             target="_blank" rel="noreferrer" title="Get 300 free credits"
             style={{
-              // hangs from the bottom-center of the 30px logo icon (knot at x=15);
+              // knot lands under the "o" of Komently (text starts at 40px; K ≈ 13px, o-center ≈ 58px)
               // card attaches near its top-left corner so it extends rightward, not off-screen
-              position: 'absolute', top: 'calc(100% - 1px)', left: 5,
+              position: 'absolute', top: 21, left: 48,
               display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
               textDecoration: 'none', transformOrigin: '10px 0',
               animation: 'swingTag 3.4s ease-in-out infinite', zIndex: 99,
@@ -64,30 +64,30 @@ export default function Navbar() {
             onMouseEnter={e => { e.currentTarget.style.animationPlayState = 'paused' }}
             onMouseLeave={e => { e.currentTarget.style.animationPlayState = 'running' }}
           >
-            {/* thread — long zigzag string that flexes as the tag swings */}
+            {/* thread — loose slack string that sways freely */}
             {isMobile ? (
-              <svg width="70" height="64" viewBox="0 0 70 64" fill="none" style={{ display: 'block', marginBottom: -2 }}>
-                <path stroke="#a3e635" strokeWidth="1.4" strokeLinecap="round" opacity="0.85" fill="none" d="M10 2 C48 14, 50 28, 24 38 C4 47, 12 56, 30 63">
+              <svg width="40" height="60" viewBox="0 0 40 60" fill="none" style={{ display: 'block', marginBottom: -2 }}>
+                <path stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" d="M10 2 C22 16, 2 36, 14 58">
                   <animate
                     attributeName="d"
-                    values="M10 2 C48 14, 50 28, 24 38 C4 47, 12 56, 30 63; M10 2 C42 17, 44 31, 20 41 C2 50, 16 58, 30 63; M10 2 C48 14, 50 28, 24 38 C4 47, 12 56, 30 63"
+                    values="M10 2 C22 16, 2 36, 14 58; M10 2 C2 18, 22 38, 12 58; M10 2 C22 16, 2 36, 14 58"
                     keyTimes="0; 0.5; 1"
                     calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
                     dur="4s" repeatCount="indefinite" />
                 </path>
-                <circle cx="10" cy="2.5" r="2" fill="#a3e635" />
+                <circle cx="10" cy="2.5" r="1.8" fill="#a3e635" />
               </svg>
             ) : (
-              <svg width="70" height="128" viewBox="0 0 70 128" fill="none" style={{ display: 'block', marginBottom: -2 }}>
-                <path stroke="#a3e635" strokeWidth="1.4" strokeLinecap="round" opacity="0.85" fill="none" d="M10 2 C60 22, 62 48, 28 68 C2 84, 8 106, 38 126">
+              <svg width="40" height="120" viewBox="0 0 40 120" fill="none" style={{ display: 'block', marginBottom: -2 }}>
+                <path stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" d="M10 2 C26 30, 0 72, 16 118">
                   <animate
                     attributeName="d"
-                    values="M10 2 C60 22, 62 48, 28 68 C2 84, 8 106, 38 126; M10 2 C52 26, 54 52, 24 71 C0 87, 14 108, 34 126; M10 2 C60 22, 62 48, 28 68 C2 84, 8 106, 38 126"
+                    values="M10 2 C26 30, 0 72, 16 118; M10 2 C2 32, 26 74, 13 118; M10 2 C26 30, 0 72, 16 118"
                     keyTimes="0; 0.5; 1"
                     calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
                     dur="4s" repeatCount="indefinite" />
                 </path>
-                <circle cx="10" cy="2.5" r="2" fill="#a3e635" />
+                <circle cx="10" cy="2.5" r="1.8" fill="#a3e635" />
               </svg>
             )}
             {/* banner */}
