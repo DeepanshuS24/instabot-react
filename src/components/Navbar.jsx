@@ -64,19 +64,32 @@ export default function Navbar() {
             onMouseEnter={e => { e.currentTarget.style.animationPlayState = 'paused' }}
             onMouseLeave={e => { e.currentTarget.style.animationPlayState = 'running' }}
           >
-            {/* thread — curved string that flexes as the tag swings */}
-            <svg width="20" height="26" viewBox="0 0 20 26" fill="none" style={{ display: 'block', marginBottom: -1 }}>
-              <path stroke="#a3e635" strokeWidth="1.4" strokeLinecap="round" opacity="0.85" fill="none" d="M10 1 C6 8, 14 15, 10 25">
-                <animate
-                  attributeName="d"
-                  values="M10 1 C6 8, 14 15, 10 25; M10 1 C14 8, 6 15, 10 25; M10 1 C6 8, 14 15, 10 25"
-                  keyTimes="0; 0.5; 1"
-                  calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
-                  dur="3.4s" repeatCount="indefinite" />
-              </path>
-              {/* knot at the attachment point */}
-              <circle cx="10" cy="1.5" r="2" fill="#a3e635" />
-            </svg>
+            {/* thread — long zigzag string that flexes as the tag swings */}
+            {isMobile ? (
+              <svg width="70" height="64" viewBox="0 0 70 64" fill="none" style={{ display: 'block', marginBottom: -2 }}>
+                <path stroke="#a3e635" strokeWidth="1.4" strokeLinecap="round" opacity="0.85" fill="none" d="M10 2 C48 14, 50 28, 24 38 C4 47, 12 56, 30 63">
+                  <animate
+                    attributeName="d"
+                    values="M10 2 C48 14, 50 28, 24 38 C4 47, 12 56, 30 63; M10 2 C42 17, 44 31, 20 41 C2 50, 16 58, 30 63; M10 2 C48 14, 50 28, 24 38 C4 47, 12 56, 30 63"
+                    keyTimes="0; 0.5; 1"
+                    calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+                    dur="4s" repeatCount="indefinite" />
+                </path>
+                <circle cx="10" cy="2.5" r="2" fill="#a3e635" />
+              </svg>
+            ) : (
+              <svg width="70" height="128" viewBox="0 0 70 128" fill="none" style={{ display: 'block', marginBottom: -2 }}>
+                <path stroke="#a3e635" strokeWidth="1.4" strokeLinecap="round" opacity="0.85" fill="none" d="M10 2 C60 22, 62 48, 28 68 C2 84, 8 106, 38 126">
+                  <animate
+                    attributeName="d"
+                    values="M10 2 C60 22, 62 48, 28 68 C2 84, 8 106, 38 126; M10 2 C52 26, 54 52, 24 71 C0 87, 14 108, 34 126; M10 2 C60 22, 62 48, 28 68 C2 84, 8 106, 38 126"
+                    keyTimes="0; 0.5; 1"
+                    calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+                    dur="4s" repeatCount="indefinite" />
+                </path>
+                <circle cx="10" cy="2.5" r="2" fill="#a3e635" />
+              </svg>
+            )}
             {/* banner */}
             <span style={{
               display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2,
