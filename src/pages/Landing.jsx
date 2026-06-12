@@ -727,6 +727,40 @@ export default function Landing() {
           }}>
             After purchase, your license key is shown on the confirmation page. Paste it in the extension Settings tab to activate.
           </p>
+
+          {/* ── Free trial banner ── */}
+          <div style={{
+            marginTop: 28,
+            background: 'linear-gradient(135deg, rgba(163,230,53,0.08), rgba(163,230,53,0.03))',
+            border: '1px solid rgba(163,230,53,0.18)',
+            borderRadius: 20, padding: '30px 36px',
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+            flexWrap: 'wrap', gap: 20,
+            opacity:   pricingVis ? 1 : 0,
+            transform: pricingVis ? 'none' : 'translateY(28px)',
+            transition: 'opacity .8s cubic-bezier(0.22,1,.36,1) .6s, transform .8s cubic-bezier(0.22,1,.36,1) .6s',
+          }}>
+            <div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(20px, 3vw, 26px)', letterSpacing: '-0.02em', marginBottom: 6 }}>
+                Start with <span style={{ color: '#a3e635' }}>300 free credits</span>
+              </div>
+              <div style={{ color: '#8a8a99', fontSize: 14, lineHeight: 1.7 }}>
+                Try first and decide later. Install the extension, connect your Instagram, and your free trial starts. No card required.
+              </div>
+            </div>
+            <a
+              href="https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo"
+              target="_blank" rel="noreferrer"
+              style={{
+                background: '#a3e635', color: '#080808', padding: '14px 32px',
+                borderRadius: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 14,
+                display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', whiteSpace: 'nowrap',
+                transition: 'background .2s, transform .3s cubic-bezier(0.22,1,.36,1), box-shadow .3s', flexShrink: 0,
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#84cc16'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(163,230,53,0.3)' }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#a3e635'; e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none' }}
+            >Start Free Trial <Arrow color="#080808" /></a>
+          </div>
         </div>
       </section>
 
