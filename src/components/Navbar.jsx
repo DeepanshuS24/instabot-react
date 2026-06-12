@@ -40,13 +40,42 @@ export default function Navbar() {
       transition: 'all 0.3s ease',
     }}>
 
-      {/* Logo */}
-      <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }} onClick={() => setMenuOpen(false)}>
-        <img src="/logo.png" alt="Komently" style={{ width: 30, height: 30, borderRadius: 8, objectFit: 'cover', flexShrink: 0 }} />
-        <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 18, letterSpacing: '-0.01em' }}>
-          Komently
-        </span>
-      </Link>
+      {/* Logo + hanging free-trial tag */}
+      <div style={{ position: 'relative' }}>
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }} onClick={() => setMenuOpen(false)}>
+          <img src="/logo.png" alt="Komently" style={{ width: 30, height: 30, borderRadius: 8, objectFit: 'cover', flexShrink: 0 }} />
+          <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 18, letterSpacing: '-0.01em' }}>
+            Komently
+          </span>
+        </Link>
+
+        {isLanding && (
+          <a
+            href="https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo"
+            target="_blank" rel="noreferrer" title="Get 300 free credits"
+            style={{
+              position: 'absolute', top: 'calc(100% + 2px)', left: 38,
+              display: 'flex', flexDirection: 'column', alignItems: 'center',
+              textDecoration: 'none', transformOrigin: 'top center',
+              animation: 'swingTag 3.4s ease-in-out infinite', zIndex: 99,
+            }}
+            onMouseEnter={e => { e.currentTarget.style.animationPlayState = 'paused' }}
+            onMouseLeave={e => { e.currentTarget.style.animationPlayState = 'running' }}
+          >
+            {/* attachment knot */}
+            <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#a3e635', boxShadow: '0 0 6px rgba(163,230,53,0.8)', flexShrink: 0 }} />
+            {/* thread */}
+            <span style={{ width: 1.5, height: 16, background: 'linear-gradient(180deg, rgba(163,230,53,0.9), rgba(163,230,53,0.35))', flexShrink: 0 }} />
+            {/* banner */}
+            <span style={{
+              background: '#a3e635', color: '#080808',
+              fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 11,
+              letterSpacing: '0.02em', padding: '5px 12px', borderRadius: 7, whiteSpace: 'nowrap',
+              boxShadow: '0 6px 20px rgba(163,230,53,0.35)',
+            }}>🎁 Free Trial</span>
+          </a>
+        )}
+      </div>
 
       {/* Center nav links — desktop only, absolutely centered */}
       {isLanding && !isMobile && (
