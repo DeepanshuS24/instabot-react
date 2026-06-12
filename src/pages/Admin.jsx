@@ -68,24 +68,45 @@ function Pager({ page, pages, onPage }) {
 }
 
 function BarChart({ data, color = '#a3e635', prefix = '', height = 150 }) {
+  const [hover, setHover] = useState(null)
   const max = Math.max(...data.map(d => d.value), 1)
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height }}>
         {data.map((d, i) => (
-          <div key={i} title={`${d.label}: ${prefix}${d.value.toLocaleString()}`}
-            style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' }}>
+          <div key={i}
+            onMouseEnter={() => setHover(i)}
+            onMouseLeave={() => setHover(null)}
+            style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%', cursor: 'default' }}>
             <div style={{
+              position: 'relative',
               height: `${(d.value / max) * 100}%`, minHeight: d.value > 0 ? 3 : 1,
               background: d.value > 0 ? color : '#1a1a1e', borderRadius: '3px 3px 0 0',
-              transition: 'height .4s', opacity: d.value > 0 ? 1 : 0.5,
-            }} />
+              transition: 'height .4s, filter .15s', opacity: d.value > 0 ? 1 : 0.5,
+              filter: hover === i && d.value > 0 ? 'brightness(1.25)' : 'none',
+            }}>
+              {hover === i && (
+                <div style={{
+                  position: 'absolute', bottom: '100%', left: '50%',
+                  transform: 'translate(-50%, -10px)', zIndex: 10, pointerEvents: 'none',
+                  background: 'rgba(22,22,24,0.97)', border: '1px solid #2e2e35', borderRadius: 9,
+                  padding: '7px 13px', whiteSpace: 'nowrap', textAlign: 'center',
+                  boxShadow: '0 10px 30px rgba(0,0,0,0.55)', backdropFilter: 'blur(8px)',
+                  animation: 'fadeIn .12s ease both',
+                }}>
+                  <div style={{ color: '#5a5a66', fontSize: 10, fontFamily: 'Inter, sans-serif', marginBottom: 2 }}>{d.label}</div>
+                  <div style={{ color: '#f2f2f2', fontSize: 14, fontWeight: 800, fontFamily: 'Space Grotesk, sans-serif' }}>{prefix}{d.value.toLocaleString()}</div>
+                  {/* arrow */}
+                  <div style={{ position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)', width: 0, height: 0, borderLeft: '5px solid transparent', borderRight: '5px solid transparent', borderTop: '5px solid #2e2e35' }} />
+                </div>
+              )}
+            </div>
           </div>
         ))}
       </div>
       <div style={{ display: 'flex', gap: 3, marginTop: 7 }}>
         {data.map((d, i) => (
-          <div key={i} style={{ flex: 1, textAlign: 'center', color: '#5a5a66', fontSize: 9, overflow: 'visible', whiteSpace: 'nowrap', fontFamily: 'Inter, sans-serif' }}>
+          <div key={i} style={{ flex: 1, textAlign: 'center', color: hover === i ? '#8a8a99' : '#5a5a66', fontSize: 9, overflow: 'visible', whiteSpace: 'nowrap', fontFamily: 'Inter, sans-serif', transition: 'color .15s' }}>
             {d.showLabel ? d.label : ''}
           </div>
         ))}
