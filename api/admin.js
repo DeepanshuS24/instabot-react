@@ -67,7 +67,14 @@ module.exports = async function handler(req, res) {
           'limit': '1000',
           'select': 'created_at,license_key,post_url,comment,status'
         })
-        return res.status(200).json({ keys: keys || [], usage: usage || [] })
+        // Real payments recorded by the webhook (table may not exist yet — treat errors as empty)
+        let purchases = await sbGet('purchases', {
+          'order': 'created_at.desc',
+          'limit': '1000',
+          'select': '*'
+        })
+        if (!Array.isArray(purchases)) purchases = []
+        return res.status(200).json({ keys: keys || [], usage: usage || [], purchases })
       }
 
       case 'create': {

@@ -145,6 +145,24 @@ module.exports = async function handler(req, res) {
       console.log('New key created:', key, 'for', email, country ? '(' + country + ')' : '')
     }
 
+    // Record the purchase for real revenue tracking (top-ups included).
+    // Never let this block key delivery — log and continue on failure.
+    try {
+      const PLAN_PRICES = { starter: 12, growth: 49, pro: 99 }
+      await sbPost('purchases', {
+        email,
+        license_key: key,
+        plan,
+        amount: PLAN_PRICES[plan] || 0,
+        country: country,
+        payment_id: payment.payment_id || null,
+        is_topup: isTopUp,
+        created_at: new Date().toISOString()
+      })
+    } catch (e) {
+      console.error('Purchase record failed (non-fatal):', e.message)
+    }
+
     return res.status(200).json({ ok: true, key, isTopUp })
 
   } catch (err) {

@@ -137,6 +137,7 @@ export default function Admin() {
   const [password, setPassword] = useState('')
   const [keys, setKeys]         = useState([])
   const [usage, setUsage]       = useState([])
+  const [purchases, setPurchases] = useState([])
   const [loading, setLoading]   = useState(false)
   const [page, setPage]         = useState('overview')
   const [modal, setModal]       = useState(null)
@@ -188,6 +189,7 @@ export default function Admin() {
       if (data.error) { toast('Session expired — please log in again', 'error'); setAuthed(false); return }
       setKeys(data.keys || [])
       setUsage(data.usage || [])
+      setPurchases(data.purchases || [])
     } finally { setLoading(false) }
   }
 
@@ -199,6 +201,7 @@ export default function Admin() {
     setLoginMsg('')
     setKeys(data.keys || [])
     setUsage(data.usage || [])
+    setPurchases(data.purchases || [])
     setAuthed(true)
   }
 
@@ -207,6 +210,7 @@ export default function Admin() {
     setAdminPwd('')
     setKeys([])
     setUsage([])
+    setPurchases([])
   }
 
   async function createKey() {
@@ -277,14 +281,15 @@ export default function Admin() {
     const activeUsers = keys.filter(k => !k.revoked && k.last_used && (now - new Date(k.last_used).getTime()) < 7 * DAY).length
     const paidUsers   = keys.filter(k => isPaid(k) && !k.revoked).length
     const trialUsers  = keys.filter(k => !isPaid(k) && !k.revoked).length
-    const revenueAll  = keys.filter(isPaid).reduce((s, k) => s + PRICES[k.plan], 0)
+    // Revenue comes from the purchases table — real recorded payments only (test keys don't count)
+    const revenueAll  = purchases.reduce((s, p) => s + (Number(p.amount) || 0), 0)
     const monthStart  = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime()
-    const revenueMonth = keys.filter(k => isPaid(k) && k.created_at && new Date(k.created_at).getTime() >= monthStart)
-      .reduce((s, k) => s + PRICES[k.plan], 0)
+    const revenueMonth = purchases.filter(p => p.created_at && new Date(p.created_at).getTime() >= monthStart)
+      .reduce((s, p) => s + (Number(p.amount) || 0), 0)
     const commentsTotal = keys.reduce((s, k) => s + (k.success_count || 0), 0)
     const commentsWeek  = usage.filter(u => u.status === 'success' && (now - new Date(u.created_at).getTime()) < 7 * DAY).length
     return { activeUsers, paidUsers, trialUsers, revenueAll, revenueMonth, commentsTotal, commentsWeek }
-  }, [keys, usage])
+  }, [keys, usage, purchases])
 
   const dailyRevenue = useMemo(() => {
     const days = Array.from({ length: 30 }, (_, i) => {
@@ -292,13 +297,13 @@ export default function Admin() {
       return { key: d.toDateString(), label: `${d.getDate()}/${d.getMonth() + 1}`, value: 0, showLabel: i % 5 === 4 }
     })
     const map = Object.fromEntries(days.map(d => [d.key, d]))
-    keys.forEach(k => {
-      if (!PRICES[k.plan] || !k.created_at) return
-      const bucket = map[new Date(k.created_at).toDateString()]
-      if (bucket) bucket.value += PRICES[k.plan]
+    purchases.forEach(p => {
+      if (!p.created_at) return
+      const bucket = map[new Date(p.created_at).toDateString()]
+      if (bucket) bucket.value += Number(p.amount) || 0
     })
     return days
-  }, [keys])
+  }, [purchases])
 
   const monthlyRevenue = useMemo(() => {
     const months = Array.from({ length: 6 }, (_, i) => {
@@ -306,14 +311,14 @@ export default function Admin() {
       return { key: `${d.getFullYear()}-${d.getMonth()}`, label: d.toLocaleDateString([], { month: 'short' }), value: 0, showLabel: true }
     })
     const map = Object.fromEntries(months.map(m => [m.key, m]))
-    keys.forEach(k => {
-      if (!PRICES[k.plan] || !k.created_at) return
-      const d = new Date(k.created_at)
+    purchases.forEach(p => {
+      if (!p.created_at) return
+      const d = new Date(p.created_at)
       const bucket = map[`${d.getFullYear()}-${d.getMonth()}`]
-      if (bucket) bucket.value += PRICES[k.plan]
+      if (bucket) bucket.value += Number(p.amount) || 0
     })
     return months
-  }, [keys])
+  }, [purchases])
 
   const countryStats = useMemo(() => {
     const counts = {}
@@ -532,8 +537,8 @@ export default function Admin() {
               <div style={{ color: '#5a5a66', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700 }}>Revenue & Activity</div>
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12, marginBottom: 16 }}>
                 {[
-                  { label: 'Revenue · All Time', value: '$' + stats.revenueAll.toLocaleString(), sub: 'estimated', color: '#fbbf24' },
-                  { label: 'Revenue · This Month', value: '$' + stats.revenueMonth.toLocaleString(), sub: 'estimated', color: '#fbbf24' },
+                  { label: 'Revenue · All Time', value: '$' + stats.revenueAll.toLocaleString(), sub: `${purchases.length} recorded payments`, color: '#fbbf24' },
+                  { label: 'Revenue · This Month', value: '$' + stats.revenueMonth.toLocaleString(), sub: 'from recorded payments', color: '#fbbf24' },
                   { label: 'Comments · Total', value: stats.commentsTotal.toLocaleString(), sub: 'successfully posted', color: '#a78bfa' },
                   { label: 'Comments · This Week', value: stats.commentsWeek.toLocaleString(), sub: 'last 7 days', color: '#a78bfa' },
                 ].map((s, i) => (
@@ -550,7 +555,7 @@ export default function Admin() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22, flexWrap: 'wrap', gap: 10 }}>
                   <div>
                     <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 16 }}>Revenue Trend</div>
-                    <div style={{ color: '#5a5a66', fontSize: 11, marginTop: 2 }}>estimated from key purchases · top-ups not included</div>
+                    <div style={{ color: '#5a5a66', fontSize: 11, marginTop: 2 }}>real recorded payments · includes top-ups</div>
                   </div>
                   <div style={{ display: 'flex', gap: 6 }}>
                     <Chip active={revMode === 'daily'} label={isMobile ? 'Daily · 14d' : 'Daily · 30d'} onClick={() => setRevMode('daily')} />
