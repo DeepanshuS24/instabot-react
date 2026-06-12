@@ -151,12 +151,6 @@ input, textarea { font-family: 'Inter', sans-serif; outline: none; }
   100% { background-position:  200% center; }
 }
 
-/* Hanging free-trial tag swing (pivots from the thread's attachment point) */
-@keyframes swingTag {
-  0%, 100% { transform: rotate(2.5deg); }
-  50%      { transform: rotate(-2.5deg); }
-}
-
 /* ─── Utility classes ────────────────────────────────────── */
 
 .fade-up { animation: fadeUp 0.7s var(--ease-out-quart) both; }

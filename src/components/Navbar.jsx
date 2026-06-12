@@ -1,8 +1,135 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../useAuth.js'
 
 const NAV_LINKS = [['Features','#features'],['Pricing','#pricing'],['How it works','#how-it-works'],['FAQ','#faq']]
+const STORE_URL = 'https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo'
+
+/* Hanging free-trial tag on a physically simulated thread (verlet rope).
+   The thread hangs freely under gravity, sways in an idle breeze, and is
+   pushed around by the cursor. The card hangs from the rope's end. */
+function TrialTag({ isMobile }) {
+  const wrapRef = useRef(null)
+  const pathRef = useRef(null)
+  const cardRef = useRef(null)
+
+  useEffect(() => {
+    const segLen = isMobile ? 7 : 8.5
+    const segCount = isMobile ? 9 : 13
+    const AX = 100, AY = 2 // rope anchor inside the container (sits under the "o")
+    const pts = Array.from({ length: segCount + 1 }, (_, i) => ({
+      x: AX, y: AY + i * segLen, px: AX, py: AY + i * segLen,
+    }))
+    const mouse = { x: -9999, y: -9999 }
+    let raf
+    let t = Math.random() * 10
+
+    const onMove = ev => {
+      const r = wrapRef.current?.getBoundingClientRect()
+      if (!r) return
+      mouse.x = ev.clientX - r.left
+      mouse.y = ev.clientY - r.top
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+
+    const step = () => {
+      t += 0.016
+      const n = pts.length
+
+      // integrate
+      for (let i = 1; i < n; i++) {
+        const p = pts[i]
+        const vx = (p.x - p.px) * 0.975
+        const vy = (p.y - p.py) * 0.975
+        p.px = p.x; p.py = p.y
+        p.x += vx + Math.sin(t * 1.2 + i * 0.4) * 0.015 // idle breeze
+        p.y += vy + (i >= n - 2 ? 0.7 : 0.45)           // card end is heavier
+
+        // cursor push (large reach near the card so the card itself reacts)
+        const reach = i === n - 1 ? 70 : 34
+        const dx = p.x - mouse.x
+        const dy = p.y - mouse.y
+        const dist = Math.hypot(dx, dy)
+        if (dist < reach && dist > 0.01) {
+          const f = (1 - dist / reach) * 2.6
+          p.x += (dx / dist) * f
+          p.y += (dy / dist) * f * 0.35
+        }
+      }
+
+      // satisfy rope constraints
+      for (let k = 0; k < 4; k++) {
+        pts[0].x = AX; pts[0].y = AY
+        for (let i = 0; i < n - 1; i++) {
+          const a = pts[i], b = pts[i + 1]
+          const dx = b.x - a.x, dy = b.y - a.y
+          const d = Math.hypot(dx, dy) || 1e-6
+          const diff = (d - segLen) / d
+          const wA = i === 0 ? 0 : 0.5
+          const wB = i === 0 ? 1 : 0.5
+          a.x += dx * diff * wA; a.y += dy * diff * wA
+          b.x -= dx * diff * wB; b.y -= dy * diff * wB
+        }
+      }
+
+      // draw smooth thread through the points
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`
+      for (let i = 1; i < n - 1; i++) {
+        const xc = (pts[i].x + pts[i + 1].x) / 2
+        const yc = (pts[i].y + pts[i + 1].y) / 2
+        d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${xc.toFixed(1)} ${yc.toFixed(1)}`
+      }
+      const end = pts[n - 1], prev = pts[n - 2]
+      d += ` L ${end.x.toFixed(1)} ${end.y.toFixed(1)}`
+      pathRef.current?.setAttribute('d', d)
+
+      // card follows the rope end, tilting with the last segment
+      if (cardRef.current) {
+        const deg = Math.max(-16, Math.min(16, Math.atan2(end.x - prev.x, end.y - prev.y) * 57.3 * 0.6))
+        cardRef.current.style.transform = `translate(${end.x.toFixed(1)}px, ${end.y.toFixed(1)}px) rotate(${deg.toFixed(1)}deg)`
+      }
+
+      raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('pointermove', onMove)
+    }
+  }, [isMobile])
+
+  return (
+    // container anchored so x=100 inside it lands under the "o" of Komently (logo 30 + gap 10 + K ≈ 13 + o/2 ≈ 58)
+    <div ref={wrapRef} style={{ position: 'absolute', top: 21, left: -42, width: 320, height: 280, pointerEvents: 'none', zIndex: 99 }}>
+      <svg width="320" height="280" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+        <circle cx="100" cy="2" r="1.8" fill="#a3e635" />
+        <path ref={pathRef} stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" />
+      </svg>
+      <a ref={cardRef} href={STORE_URL} target="_blank" rel="noreferrer" title="Get 300 free credits"
+        style={{ position: 'absolute', top: 0, left: 0, transformOrigin: '0 0', textDecoration: 'none', pointerEvents: 'auto', willChange: 'transform' }}>
+        <span style={{
+          display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2,
+          transform: 'translateX(-50%)',
+          background: '#a3e635', color: '#080808',
+          fontFamily: 'Space Grotesk, sans-serif',
+          padding: isMobile ? '8px 13px 9px' : '10px 16px 11px', borderRadius: 11, whiteSpace: 'nowrap',
+          boxShadow: '0 10px 32px rgba(163,230,53,0.38)',
+        }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 9, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.7 }}>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#080808" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 12v9H4v-9" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" />
+              <path d="M12 7s-2-5-5-5-2.5 5 0 5h5z" /><path d="M12 7s2-5 5-5 2.5 5 0 5h-5z" />
+            </svg>
+            Free Trial
+          </span>
+          <span style={{ fontSize: isMobile ? 13 : 14, fontWeight: 800, letterSpacing: '-0.01em', lineHeight: 1.2 }}>Get 300 free credits</span>
+          <span style={{ fontSize: isMobile ? 10.5 : 11, fontWeight: 600, opacity: 0.78, lineHeight: 1.2 }}>Install the extension →</span>
+        </span>
+      </a>
+    </div>
+  )
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -49,84 +176,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {isLanding && (
-          <a
-            href="https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo"
-            target="_blank" rel="noreferrer" title="Get 300 free credits"
-            style={{
-              // knot lands under the "o" of Komently (text starts at 40px; K ≈ 13px, o-center ≈ 58px)
-              // card attaches near its top-left corner so it extends rightward, not off-screen
-              position: 'absolute', top: 21, left: 48,
-              display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
-              textDecoration: 'none', transformOrigin: '10px 0',
-              animation: 'swingTag 3.4s ease-in-out infinite', zIndex: 99,
-            }}
-            onMouseMove={e => {
-              // tag tilts away from the cursor like being pushed — pivot stays at the knot
-              const el = e.currentTarget
-              const r = el.getBoundingClientRect()
-              const ratio = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2))
-              el.style.animation = 'none'
-              el.style.transition = 'transform 0.35s cubic-bezier(0.22,1,.36,1)'
-              el.style.transform = `rotate(${(-ratio * 9).toFixed(1)}deg)`
-            }}
-            onMouseLeave={e => {
-              const el = e.currentTarget
-              el.style.transition = 'transform 0.6s cubic-bezier(0.22,1,.36,1)'
-              el.style.transform = 'rotate(2.5deg)'
-              setTimeout(() => {
-                el.style.transition = ''
-                el.style.transform = ''
-                el.style.animation = 'swingTag 4s ease-in-out infinite'
-              }, 600)
-            }}
-          >
-            {/* thread — loose slack string draping down to the center of the card */}
-            {isMobile ? (
-              <svg width="110" height="60" viewBox="0 0 110 60" fill="none" style={{ display: 'block', marginBottom: -2 }}>
-                <path stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" d="M10 2 C12 26, 50 36, 90 58">
-                  <animate
-                    attributeName="d"
-                    values="M10 2 C12 26, 50 36, 90 58; M10 2 C4 30, 42 44, 88 58; M10 2 C12 26, 50 36, 90 58"
-                    keyTimes="0; 0.5; 1"
-                    calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
-                    dur="4s" repeatCount="indefinite" />
-                </path>
-                <circle cx="10" cy="2.5" r="1.8" fill="#a3e635" />
-              </svg>
-            ) : (
-              <svg width="110" height="120" viewBox="0 0 110 120" fill="none" style={{ display: 'block', marginBottom: -2 }}>
-                <path stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" d="M10 2 C14 50, 55 68, 90 116">
-                  <animate
-                    attributeName="d"
-                    values="M10 2 C14 50, 55 68, 90 116; M10 2 C2 54, 45 78, 88 116; M10 2 C14 50, 55 68, 90 116"
-                    keyTimes="0; 0.5; 1"
-                    calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
-                    dur="4s" repeatCount="indefinite" />
-                </path>
-                <circle cx="10" cy="2.5" r="1.8" fill="#a3e635" />
-              </svg>
-            )}
-            {/* banner */}
-            <span style={{
-              display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2,
-              background: '#a3e635', color: '#080808',
-              fontFamily: 'Space Grotesk, sans-serif',
-              padding: '10px 16px 11px', borderRadius: 11, whiteSpace: 'nowrap',
-              boxShadow: '0 10px 32px rgba(163,230,53,0.38)',
-            }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 9, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.7 }}>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#080808" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 12v9H4v-9" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" />
-                  <path d="M12 7s-2-5-5-5-2.5 5 0 5h5z" /><path d="M12 7s2-5 5-5 2.5 5 0 5h-5z" />
-                </svg>
-                Free Trial
-              </span>
-              <span style={{ fontSize: 14, fontWeight: 800, letterSpacing: '-0.01em', lineHeight: 1.2 }}>Get 300 free credits</span>
-              <span style={{ fontSize: 11, fontWeight: 600, opacity: 0.78, lineHeight: 1.2 }}>Install the extension →</span>
-            </span>
-          </a>
-        )}
+        {isLanding && <TrialTag isMobile={isMobile} />}
       </div>
 
       {/* Center nav links — desktop only, absolutely centered */}
