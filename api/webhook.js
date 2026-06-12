@@ -92,6 +92,7 @@ module.exports = async function handler(req, res) {
     const productId = payment.product_cart?.[0]?.product_id
     const plan      = PRODUCT_PLAN_MAP[productId] || 'starter'
     const credits   = PLAN_CREDITS[plan]
+    const country   = payment.billing?.country || null
 
     // Check if user already has an existing key
     const existing = await sbGet('license_keys', {
@@ -123,7 +124,7 @@ module.exports = async function handler(req, res) {
       // New user — create fresh key
       key = generateKey()
 
-      await sbPost('license_keys', {
+      const row = {
         license_key:       key,
         email:             email,
         plan:              plan,
@@ -133,9 +134,15 @@ module.exports = async function handler(req, res) {
         success_count:     0,
         revoked:           false,
         created_at:        new Date().toISOString()
-      })
+      }
 
-      console.log('New key created:', key, 'for', email)
+      // Include billing country; if the column doesn't exist yet, retry without it
+      let result = await sbPost('license_keys', country ? { ...row, country } : row)
+      if (result?.code && country) {
+        result = await sbPost('license_keys', row)
+      }
+
+      console.log('New key created:', key, 'for', email, country ? '(' + country + ')' : '')
     }
 
     return res.status(200).json({ ok: true, key, isTopUp })

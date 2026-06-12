@@ -60,11 +60,11 @@ module.exports = async function handler(req, res) {
       case 'list': {
         const keys = await sbGet('license_keys', {
           'order': 'created_at.desc',
-          'select': 'license_key,email,plan,credits_remaining,credits_total,credits_used,success_count,last_used,revoked,created_at'
+          'select': '*'
         })
         const usage = await sbGet('usage_log', {
           'order': 'created_at.desc',
-          'limit': '200',
+          'limit': '1000',
           'select': 'created_at,license_key,post_url,comment,status'
         })
         return res.status(200).json({ keys: keys || [], usage: usage || [] })
