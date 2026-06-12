@@ -61,16 +61,33 @@ export default function Navbar() {
               textDecoration: 'none', transformOrigin: '10px 0',
               animation: 'swingTag 3.4s ease-in-out infinite', zIndex: 99,
             }}
-            onMouseEnter={e => { e.currentTarget.style.animationPlayState = 'paused' }}
-            onMouseLeave={e => { e.currentTarget.style.animationPlayState = 'running' }}
+            onMouseMove={e => {
+              // tag tilts away from the cursor like being pushed — pivot stays at the knot
+              const el = e.currentTarget
+              const r = el.getBoundingClientRect()
+              const ratio = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2))
+              el.style.animation = 'none'
+              el.style.transition = 'transform 0.35s cubic-bezier(0.22,1,.36,1)'
+              el.style.transform = `rotate(${(-ratio * 9).toFixed(1)}deg)`
+            }}
+            onMouseLeave={e => {
+              const el = e.currentTarget
+              el.style.transition = 'transform 0.6s cubic-bezier(0.22,1,.36,1)'
+              el.style.transform = 'rotate(2.5deg)'
+              setTimeout(() => {
+                el.style.transition = ''
+                el.style.transform = ''
+                el.style.animation = 'swingTag 4s ease-in-out infinite'
+              }, 600)
+            }}
           >
-            {/* thread — loose slack string that sways freely */}
+            {/* thread — loose slack string draping down to the center of the card */}
             {isMobile ? (
-              <svg width="40" height="60" viewBox="0 0 40 60" fill="none" style={{ display: 'block', marginBottom: -2 }}>
-                <path stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" d="M10 2 C22 16, 2 36, 14 58">
+              <svg width="110" height="60" viewBox="0 0 110 60" fill="none" style={{ display: 'block', marginBottom: -2 }}>
+                <path stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" d="M10 2 C12 26, 50 36, 90 58">
                   <animate
                     attributeName="d"
-                    values="M10 2 C22 16, 2 36, 14 58; M10 2 C2 18, 22 38, 12 58; M10 2 C22 16, 2 36, 14 58"
+                    values="M10 2 C12 26, 50 36, 90 58; M10 2 C4 30, 42 44, 88 58; M10 2 C12 26, 50 36, 90 58"
                     keyTimes="0; 0.5; 1"
                     calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
                     dur="4s" repeatCount="indefinite" />
@@ -78,11 +95,11 @@ export default function Navbar() {
                 <circle cx="10" cy="2.5" r="1.8" fill="#a3e635" />
               </svg>
             ) : (
-              <svg width="40" height="120" viewBox="0 0 40 120" fill="none" style={{ display: 'block', marginBottom: -2 }}>
-                <path stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" d="M10 2 C26 30, 0 72, 16 118">
+              <svg width="110" height="120" viewBox="0 0 110 120" fill="none" style={{ display: 'block', marginBottom: -2 }}>
+                <path stroke="#a3e635" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" fill="none" d="M10 2 C14 50, 55 68, 90 116">
                   <animate
                     attributeName="d"
-                    values="M10 2 C26 30, 0 72, 16 118; M10 2 C2 32, 26 74, 13 118; M10 2 C26 30, 0 72, 16 118"
+                    values="M10 2 C14 50, 55 68, 90 116; M10 2 C2 54, 45 78, 88 116; M10 2 C14 50, 55 68, 90 116"
                     keyTimes="0; 0.5; 1"
                     calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
                     dur="4s" repeatCount="indefinite" />
