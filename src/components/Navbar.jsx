@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../useAuth.js'
 
@@ -8,9 +8,24 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 860 : false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [tagPos, setTagPos] = useState(null)
+  const brandRef = useRef(null)
   const { user, signOut } = useAuth()
   const location = useLocation()
   const isLanding = location.pathname === '/'
+
+  // Anchor the hanging tag to the actual rendered "y" of "Komently":
+  // measure the brand text once fonts are loaded, then pin the thread to its end.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = brandRef.current
+      if (!el) return
+      // end of the word minus ~half the width of the final "y", minus half the svg width (10)
+      setTagPos({ left: el.offsetLeft + el.offsetWidth - 15, top: el.offsetTop + el.offsetHeight - 7 })
+    }
+    measure()
+    if (document.fonts?.ready) document.fonts.ready.then(measure)
+  }, [isLanding])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -44,17 +59,17 @@ export default function Navbar() {
       <div style={{ position: 'relative' }}>
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }} onClick={() => setMenuOpen(false)}>
           <img src="/logo.png" alt="Komently" style={{ width: 30, height: 30, borderRadius: 8, objectFit: 'cover', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 18, letterSpacing: '-0.01em' }}>
+          <span ref={brandRef} style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 18, letterSpacing: '-0.01em' }}>
             Komently
           </span>
         </Link>
 
-        {isLanding && (
+        {isLanding && tagPos && (
           <a
             href="https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo"
             target="_blank" rel="noreferrer" title="Get 300 free credits"
             style={{
-              position: 'absolute', top: 'calc(100% - 5px)', left: 104,
+              position: 'absolute', top: tagPos.top, left: tagPos.left,
               display: 'flex', flexDirection: 'column', alignItems: 'center',
               textDecoration: 'none', transformOrigin: 'top center',
               animation: 'swingTag 3.4s ease-in-out infinite', zIndex: 99,
