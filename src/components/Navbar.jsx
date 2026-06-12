@@ -54,7 +54,7 @@ export default function Navbar() {
             href="https://chromewebstore.google.com/detail/komently/kgfjfhakaffigheaioakfngggomgmhjo"
             target="_blank" rel="noreferrer" title="Get 300 free credits"
             style={{
-              position: 'absolute', top: 'calc(100% + 2px)', left: 38,
+              position: 'absolute', top: 'calc(100% - 5px)', left: 104,
               display: 'flex', flexDirection: 'column', alignItems: 'center',
               textDecoration: 'none', transformOrigin: 'top center',
               animation: 'swingTag 3.4s ease-in-out infinite', zIndex: 99,
@@ -62,17 +62,33 @@ export default function Navbar() {
             onMouseEnter={e => { e.currentTarget.style.animationPlayState = 'paused' }}
             onMouseLeave={e => { e.currentTarget.style.animationPlayState = 'running' }}
           >
-            {/* attachment knot */}
-            <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#a3e635', boxShadow: '0 0 6px rgba(163,230,53,0.8)', flexShrink: 0 }} />
-            {/* thread */}
-            <span style={{ width: 1.5, height: 16, background: 'linear-gradient(180deg, rgba(163,230,53,0.9), rgba(163,230,53,0.35))', flexShrink: 0 }} />
+            {/* thread — curved string that flexes as the tag swings */}
+            <svg width="20" height="26" viewBox="0 0 20 26" fill="none" style={{ display: 'block', marginBottom: -1 }}>
+              <path stroke="#a3e635" strokeWidth="1.4" strokeLinecap="round" opacity="0.85" fill="none" d="M10 1 C6 8, 14 15, 10 25">
+                <animate
+                  attributeName="d"
+                  values="M10 1 C6 8, 14 15, 10 25; M10 1 C14 8, 6 15, 10 25; M10 1 C6 8, 14 15, 10 25"
+                  keyTimes="0; 0.5; 1"
+                  calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+                  dur="3.4s" repeatCount="indefinite" />
+              </path>
+              {/* knot at the attachment point */}
+              <circle cx="10" cy="1.5" r="2" fill="#a3e635" />
+            </svg>
             {/* banner */}
             <span style={{
+              display: 'inline-flex', alignItems: 'center', gap: 6,
               background: '#a3e635', color: '#080808',
               fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 11,
               letterSpacing: '0.02em', padding: '5px 12px', borderRadius: 7, whiteSpace: 'nowrap',
               boxShadow: '0 6px 20px rgba(163,230,53,0.35)',
-            }}>🎁 Free Trial</span>
+            }}>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#080808" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 12v9H4v-9" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" />
+                <path d="M12 7s-2-5-5-5-2.5 5 0 5h5z" /><path d="M12 7s2-5 5-5 2.5 5 0 5h-5z" />
+              </svg>
+              Free Trial
+            </span>
           </a>
         )}
       </div>
