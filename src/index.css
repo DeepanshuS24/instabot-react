@@ -198,3 +198,25 @@ input, textarea { font-family: 'Inter', sans-serif; outline: none; }
   background: var(--accent);
   flex-shrink: 0;
 }
+
+/* ─── Mobile responsiveness ──────────────────────────────── */
+
+@media (max-width: 768px) {
+  /* Inline styles use 48px side padding on desktop sections — too wide on phones */
+  section {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  footer > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  /* Hero comment-preview mockup has minWidth 320; keep it inside tiny screens */
+  section > div > div[style*="min-width"] {
+    min-width: 0 !important;
+    width: 100%;
+  }
+}
