@@ -326,6 +326,7 @@ export default function Landing() {
   ]
 
   const faqs = [
+    { q: 'Is there a free trial? How do I get free credits?', a: 'Yes! Every new user gets 300 free credits. Just install the extension, open the Settings tab, and click Read Instagram Session while logged into Instagram in Chrome. Your free trial license is created automatically and 300 credits are added. No card or signup required.' },
     { q: 'Is Komently safe to use?',                    a: "Komently uses Instagram's official mobile API with human-like delays between actions. We recommend keeping delay at 15+ seconds between comments to stay safe. Use responsibly." },
     { q: 'How do credits work?',                        a: '1 credit = 1 successfully posted comment. Credits never expire. You only pay once and use them whenever you want.' },
     { q: 'What happens when I run out of credits?',     a: 'The extension will notify you when your balance is low. You can purchase more credits anytime from this page.' },
@@ -447,6 +448,14 @@ export default function Landing() {
               onMouseLeave={e => { e.currentTarget.style.borderColor = '#1a1a1e'; e.currentTarget.style.color = '#8a8a99'; e.currentTarget.style.background = 'rgba(255,255,255,0.02)'; e.currentTarget.style.transform = 'none' }}
             >Check balance</Link>
           </div>
+
+          {/* Free trial note */}
+          <p style={{
+            marginTop: -40, marginBottom: 56, fontSize: 13, color: '#8a8a99', fontFamily: 'Inter, sans-serif',
+            animation: 'fadeUp .9s cubic-bezier(0.22,1,.36,1) .52s both',
+          }}>
+            <span style={{ color: '#a3e635', fontWeight: 600 }}>Free trial:</span> get 300 free credits when you install the extension and connect your Instagram. No card required.
+          </p>
 
           {/* Live comment preview — fades in then floats */}
           <div style={{
@@ -597,7 +606,7 @@ export default function Landing() {
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.55), transparent)' }} />
                 <div style={{ position: 'absolute', top: -4, right: 14, fontFamily: 'Space Grotesk, sans-serif', fontWeight: 900, fontSize: 100, color: 'rgba(163,230,53,0.07)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}>01</div>
                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, marginBottom: 10, marginTop: 4, letterSpacing: '-0.02em', lineHeight: 1.25 }}>Install the Extension</div>
-                <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Add Komently to Chrome in under a minute. One click from our website, no coding required.</div>
+                <div style={{ color: '#8a8a99', fontSize: 13, lineHeight: 1.9 }}>Add Komently to Chrome in under a minute. Then open Settings, click Read Instagram Session, and you instantly get <span style={{ color: '#a3e635', fontWeight: 600 }}>300 free trial credits</span>. No card required.</div>
                 {/* Chrome store mockup */}
                 <div style={{ background: '#080808', border: '1px solid #1f1f24', borderRadius: 14, padding: 16, marginTop: 24 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
