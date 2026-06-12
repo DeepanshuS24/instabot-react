@@ -702,8 +702,8 @@ export default function Landing() {
           PRICING
       ════════════════════════════════════════════════════ */}
       <section id="pricing" style={{ padding: '64px 48px', maxWidth: 1100, margin: '0 auto' }}>
-        <div ref={pricingRef}>
-          <div style={{
+        <div ref={pricingRef} className="pricing-stack">
+          <div className="pricing-head" style={{
             textAlign: 'center', marginBottom: 36,
             opacity:   pricingVis ? 1 : 0,
             transform: pricingVis ? 'none' : 'translateY(28px)',
@@ -728,8 +728,8 @@ export default function Landing() {
             After purchase, your license key is shown on the confirmation page. Paste it in the extension Settings tab to activate.
           </p>
 
-          {/* ── Free trial banner ── */}
-          <div style={{
+          {/* ── Free trial banner (moves above the cards on mobile via .trial-banner) ── */}
+          <div className="trial-banner" style={{
             marginTop: 28,
             background: 'linear-gradient(135deg, rgba(163,230,53,0.08), rgba(163,230,53,0.03))',
             border: '1px solid rgba(163,230,53,0.18)',

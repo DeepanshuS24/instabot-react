@@ -211,6 +211,21 @@ input, textarea { font-family: 'Inter', sans-serif; outline: none; }
     padding-left: 20px !important;
     padding-right: 20px !important;
   }
+
+  /* Pricing: stack as a column and surface the free-trial banner above the cards
+     (heading stays first, then banner, then the cards) */
+  .pricing-stack {
+    display: flex;
+    flex-direction: column;
+  }
+  .pricing-stack .pricing-head {
+    order: -2;
+  }
+  .pricing-stack .trial-banner {
+    order: -1;
+    margin-top: 0 !important;
+    margin-bottom: 28px;
+  }
 }
 
 @media (max-width: 380px) {
