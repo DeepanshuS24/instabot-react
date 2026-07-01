@@ -4,18 +4,24 @@ const ADMIN_SECRET = process.env.ADMIN_SECRET
 
 const PLAN_CREDITS = { starter: 1000, growth: 5000, pro: 10000 }
 
-function sbHeaders() {
-  return {
+function sbHeaders(range) {
+  const h = {
     'apikey': SUPABASE_KEY,
     'Authorization': 'Bearer ' + SUPABASE_KEY,
     'Content-Type': 'application/json',
-    'Prefer': 'return=representation'
+    'Prefer': 'return=representation',
   }
+  if (range) h['Range'] = range
+  return h
+}
+
+function sbGetHeaders() {
+  return { ...sbHeaders(), 'Range': '0-4999', 'Range-Unit': 'items' }
 }
 
 async function sbGet(table, params) {
   const qs = Object.entries(params).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&')
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${qs}`, { headers: sbHeaders() })
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${qs}`, { headers: sbGetHeaders() })
   return r.json()
 }
 
@@ -60,17 +66,18 @@ module.exports = async function handler(req, res) {
       case 'list': {
         const keys = await sbGet('license_keys', {
           'order': 'created_at.desc',
+          'limit': '5000',
           'select': '*'
         })
         const usage = await sbGet('usage_log', {
           'order': 'created_at.desc',
-          'limit': '1000',
+          'limit': '5000',
           'select': 'created_at,license_key,post_url,comment,status'
         })
         // Real payments recorded by the webhook (table may not exist yet — treat errors as empty)
         let purchases = await sbGet('purchases', {
           'order': 'created_at.desc',
-          'limit': '1000',
+          'limit': '5000',
           'select': '*'
         })
         if (!Array.isArray(purchases)) purchases = []

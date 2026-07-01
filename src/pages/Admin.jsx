@@ -275,13 +275,12 @@ export default function Admin() {
 
   /* ── Derived stats ──────────────────────────────────── */
 
-  const now = Date.now()
   const stats = useMemo(() => {
+    const now = Date.now()
     const isPaid = k => !!PRICES[k.plan]
     const activeUsers = keys.filter(k => !k.revoked && k.last_used && (now - new Date(k.last_used).getTime()) < 7 * DAY).length
     const paidUsers   = keys.filter(k => isPaid(k) && !k.revoked).length
     const trialUsers  = keys.filter(k => !isPaid(k) && !k.revoked).length
-    // Revenue comes from the purchases table — real recorded payments only (test keys don't count)
     const revenueAll  = purchases.reduce((s, p) => s + (Number(p.amount) || 0), 0)
     const monthStart  = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime()
     const revenueMonth = purchases.filter(p => p.created_at && new Date(p.created_at).getTime() >= monthStart)
@@ -292,6 +291,7 @@ export default function Admin() {
   }, [keys, usage, purchases])
 
   const dailyRevenue = useMemo(() => {
+    const now = Date.now()
     const days = Array.from({ length: 30 }, (_, i) => {
       const d = new Date(now - (29 - i) * DAY)
       return { key: d.toDateString(), label: `${d.getDate()}/${d.getMonth() + 1}`, value: 0, showLabel: i % 5 === 4 }
@@ -356,15 +356,19 @@ export default function Admin() {
   const pagedKeys = filteredKeys.slice((keysPage - 1) * PER_KEYS, keysPage * PER_KEYS)
 
   const PER_USAGE = 50
-  const rangeMs = { week: 7 * DAY, month: 30 * DAY }
   const filteredUsage = usage.filter(u => {
     const q = usageSearch.toLowerCase()
     const matchQ = !q || u.license_key?.toLowerCase().includes(q) || u.comment?.toLowerCase().includes(q)
     let matchR = true
+    const ts = new Date(u.created_at).getTime()
+    const now = Date.now()
     if (usageRange === 'today') {
       matchR = new Date(u.created_at).toDateString() === new Date().toDateString()
-    } else if (rangeMs[usageRange]) {
-      matchR = (now - new Date(u.created_at).getTime()) < rangeMs[usageRange]
+    } else if (usageRange === 'week') {
+      matchR = (now - ts) < 7 * DAY
+    } else if (usageRange === 'month') {
+      const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime()
+      matchR = ts >= monthStart
     }
     return matchQ && matchR
   })
