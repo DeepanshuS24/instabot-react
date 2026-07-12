@@ -418,7 +418,7 @@ export default function Landing() {
             lineHeight: 1.8, fontFamily: 'Inter, sans-serif',
             animation: 'fadeUp .9s cubic-bezier(0.22,1,.36,1) .32s both',
           }}>
-            Post rotating comments on hundreds of Instagram posts automatically. Grow your reach while you sleep.
+            Komently comments on hundreds of Instagram posts for you — rotating your messages automatically so you reach more people and grow your following on autopilot.
           </p>
 
           {/* CTAs */}
@@ -535,7 +535,7 @@ export default function Landing() {
               Everything you need to<br />grow on Instagram
             </h2>
             <p style={{ color: '#8a8a99', fontSize: 15, maxWidth: 440, margin: '0 auto', lineHeight: 1.8 }}>
-              Built for creators, agencies, and brands who want real engagement at scale.
+              Built for creators who want more reach and engagement — without commenting on hundreds of posts by hand.
             </p>
           </div>
 
@@ -845,7 +845,7 @@ export default function Landing() {
                 <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.01em', color: '#f2f2f2' }}>Komently</span>
               </a>
               <p style={{ color: '#6a6a77', fontSize: 13, lineHeight: 1.9, marginBottom: 22 }}>
-                Automate your Instagram growth with rotating comments. Built for creators, agencies, and brands.
+                Automate your Instagram growth with rotating comments. Built for creators who want real engagement at scale.
               </p>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(163,230,53,0.05)', border: '1px solid rgba(163,230,53,0.1)', borderRadius: 100, padding: '6px 14px' }}>
                 <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#a3e635', boxShadow: '0 0 6px rgba(163,230,53,0.8)', animation: 'pulse 2s infinite' }} />
