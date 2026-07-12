@@ -11,22 +11,41 @@ export default function Success() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (status === 'succeeded' && email) {
-      setTimeout(async () => {
-        try {
-          const res  = await fetch('/api/license', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, keyOnly: true })
-          })
-          const data = await res.json()
-          if (data.found) setKey(data.license.license_key)
-        } catch (e) { console.error(e) }
-        setLoading(false)
-      }, 3000)
-    } else {
-      setLoading(false)
+    if (status !== 'succeeded' || !email) { setLoading(false); return }
+
+    let cancelled = false
+    // The webhook may still be writing the key when this page loads.
+    // Poll every 2s (up to ~20s) until the key appears instead of a single shot.
+    const MAX_ATTEMPTS = 10
+    const DELAY = 2000
+
+    async function fetchKey() {
+      try {
+        const res  = await fetch('/api/license', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, keyOnly: true })
+        })
+        const data = await res.json()
+        if (data.found) return data.license.license_key
+      } catch (e) { console.error(e) }
+      return null
     }
+
+    async function poll() {
+      for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+        await new Promise(r => setTimeout(r, DELAY))
+        if (cancelled) return
+        const found = await fetchKey()
+        if (cancelled) return
+        if (found) { setKey(found); setLoading(false); return }
+      }
+      // Gave up — fall back to the "check your Dashboard" message
+      if (!cancelled) setLoading(false)
+    }
+
+    poll()
+    return () => { cancelled = true }
   }, [])
 
   function copyKey() {
