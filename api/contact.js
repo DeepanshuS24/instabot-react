@@ -12,17 +12,19 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'All fields are required.' })
   }
 
+  const esc = s => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
   const html = `
     <div style="font-family:sans-serif;max-width:520px;margin:0 auto;background:#080808;color:#f2f2f2;border-radius:16px;overflow:hidden">
       <div style="background:#0e0e0e;padding:32px 40px;border-bottom:1px solid #1f1f24">
-        <div style="font-size:22px;font-weight:800;margin-bottom:4px">insta<span style="color:#5a5a66">bot</span> &mdash; Contact Form</div>
+        <div style="font-size:22px;font-weight:800;margin-bottom:4px">Komently &mdash; Contact Form</div>
       </div>
       <div style="padding:40px">
         <p style="color:#8a8a99;font-size:13px;margin:0 0 6px">From</p>
-        <p style="font-size:15px;font-weight:700;margin:0 0 4px">${name}</p>
-        <p style="color:#8a8a99;font-size:14px;margin:0 0 28px">${email}</p>
+        <p style="font-size:15px;font-weight:700;margin:0 0 4px">${esc(name)}</p>
+        <p style="color:#8a8a99;font-size:14px;margin:0 0 28px">${esc(email)}</p>
         <div style="background:#111113;border:1px solid #1f1f24;border-radius:10px;padding:20px;white-space:pre-wrap;font-size:14px;line-height:1.7;color:#d4d4e0">
-          ${message.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+          ${esc(message)}
         </div>
       </div>
     </div>

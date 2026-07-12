@@ -309,7 +309,7 @@ export default function Landing() {
     { title: 'Lightning Fast',     desc: 'Posts comments in under a second per post. Process hundreds of posts in minutes with smart rate limiting.' },
     { title: 'Rotating Comments',  desc: 'Add dozens of comment variants. Komently rotates them automatically so they never look spammy.' },
     { title: 'Precise Targeting',  desc: 'Add any post or reel to your queue via URL, right-click, or straight from your Instagram feed.' },
-    { title: 'Safe & Undetected',  desc: "Human-like delays and jitter between comments. Uses Instagram's official mobile API." },
+    { title: 'Human-like Pacing',  desc: "Randomized delays and jitter between comments so your activity looks natural, not robotic." },
     { title: 'Full Analytics',     desc: 'Track every comment: success, failures, timestamps. Export to CSV at any time.' },
     { title: 'Smart Scheduling',   desc: 'Schedule runs at specific times every day. Set it once, let it run on autopilot forever.' },
   ]
@@ -418,7 +418,7 @@ export default function Landing() {
             lineHeight: 1.8, fontFamily: 'Inter, sans-serif',
             animation: 'fadeUp .9s cubic-bezier(0.22,1,.36,1) .32s both',
           }}>
-            Komently comments on hundreds of Instagram posts for you — rotating your messages automatically so you reach more people and grow your following on autopilot.
+            Komently posts rotating comments across hundreds of Instagram posts for you — so you reach more people and grow while you sleep.
           </p>
 
           {/* CTAs */}
@@ -614,8 +614,8 @@ export default function Landing() {
                     <div>
                       <div style={{ color: '#f2f2f2', fontSize: 13, fontWeight: 600, fontFamily: 'Space Grotesk, sans-serif', marginBottom: 3 }}>Komently</div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{ color: '#a3e635', fontSize: 11 }}>★★★★★</span>
-                        <span style={{ color: '#3a3a44', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>4.9 · 2.4k users</span>
+                        <span style={{ color: '#a3e635', fontSize: 11 }}>Free</span>
+                        <span style={{ color: '#3a3a44', fontSize: 11, fontFamily: 'Inter, sans-serif' }}>· Chrome Web Store</span>
                       </div>
                     </div>
                   </div>
@@ -811,7 +811,7 @@ export default function Landing() {
             Ready to grow<br /><span className="gradient-text">on autopilot?</span>
           </h2>
           <p style={{ color: '#8a8a99', fontSize: 15, marginBottom: 48, lineHeight: 1.8 }}>
-            Join thousands of creators using Komently to grow their Instagram presence automatically.
+            Join the creators using Komently to grow their Instagram presence automatically.
           </p>
           <a href="#pricing" style={{
             background: '#a3e635', color: '#080808', padding: '17px 44px',
